@@ -1231,7 +1231,7 @@ final class ArenaBattle {
         ArenaLadder ladder = ArenaLadderRule.ladderOf(ArenaModule.rules());
         int cleared = reached(ladder);
         wantDesigns(cleared);
-        var limits = com.moddingfromamod.world.WorldWishes.Limits.of(ladder.limits(cleared));
+        var limits = ArenaWishLimits.wave(ladder, cleared);
         int i = 0;
         int count = 0;
         int asDesigns = 0;
@@ -1289,10 +1289,8 @@ final class ArenaBattle {
                 ? centre : ArenaSpawns.pick(place, players, 1, level.random.nextLong()).get(0);
         try {
             com.moddingfromamod.world.WorldWishes.creature(level, wishModule, wished.mob(b.mob(), 0),
-                    spot[0] + 0.5, place.floorY(), spot[1] + 0.5, wished.bossUncapped()
-                            ? com.moddingfromamod.world.WorldWishes.Limits.UNCAPPED
-                            : com.moddingfromamod.world.WorldWishes.Limits.of(ArenaLadderRule.ladderOf(
-                                    ArenaModule.rules()).limits(reached())),
+                    spot[0] + 0.5, place.floorY(), spot[1] + 0.5,
+                    ArenaWishLimits.boss(wished.bossUncapped(), ArenaLadderRule.ladderOf(ArenaModule.rules()), reached()),
                     false, m -> {
                         markWave(m);
                         bossStats(m, b, difficultyHealth);

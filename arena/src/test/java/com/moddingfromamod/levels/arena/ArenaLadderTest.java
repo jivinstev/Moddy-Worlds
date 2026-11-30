@@ -296,7 +296,8 @@ class ArenaLadderTest {
         assertEquals(MakeView.State.LOCKED, m.view(tornado, ask).state(), "the next battle: locked again");
         on[0] = false;    // prep: made at the first step's limits, so it can go on his hotbar; it is locked when fired
         assertEquals(MakeView.ALLOWED, m.view(tornado, ask), "in prep a locked kind is made (fitted), never locked");
-        assertEquals(WorldLimits.NONE, m.limits(null));
+        // asked with no player (a world's own creature, core #258): the battle's limits, the same as for any fighter
+        assertEquals(m.limits(HIM), m.limits(null), "a world creature is held to the battle's limits, as a fighter is");
         assertEquals(MakeView.ALLOWED, m.view(tornado, null));
     }
 

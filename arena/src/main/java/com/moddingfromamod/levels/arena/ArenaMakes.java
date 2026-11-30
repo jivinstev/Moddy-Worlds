@@ -82,11 +82,12 @@ final class ArenaMakes implements WorldMakes {
         return MakeView.ALLOWED;   // the limits below fit it
     }
 
+    /**
+     * The ladder's limits at this point of the battle: the same for every fighter, and for a creature the arena wished
+     * that asked to be held to the world's limits (the core asks with a null player, #258).
+     */
     @Override
     public WorldLimits limits(UUID player) {
-        if (player == null) {
-            return WorldLimits.NONE;
-        }
         ArenaLadder l = ladder.get();
         int b = reached.getAsInt();
         return new WorldLimits(l.limits(b), l.stamp(b));
