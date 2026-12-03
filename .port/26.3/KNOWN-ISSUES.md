@@ -1,25 +1,37 @@
 # Known issues at Minecraft 26.3
 
-## KI-26.3-1 (S2, upgrade-only, open): Scarcity Isle is not released on 26.3, blocked on its third-party packs
+## KI-26.3-1 (S2, upgrade-only, open): Scarcity Isle is OFF on 26.3 until its third-party SkyBlock packs are ported
+
+**The owner's decision (2026-12-03): the Isle does not support Minecraft 26.3 until its SkyBlock data packs are
+ported. The Arena keeps 26.3.** So on this branch the Isle is not built, gated or released:
+
+- its Port CI workflow (`.github/workflows/port-ci-isle.yml`) is removed from `neoforge-26.3`, so no push, pull request,
+  tag or dependent gate runs the Isle here (every other version keeps its own);
+- `.port/26.3/worlds-off.txt` lists `isle`: `ci.yml`'s world matrix leaves it out and `release.yml` refuses it, for
+  worlds whose own `minecraft_version` is 26.3 (a branch made from this one inherits nothing).
 
 The Isle's world is made by three third-party MIT data packs (BPR02's SkyVoid collection, `isle/datapacks.lock.json`).
-Their upstream has no 26.3 build yet; the newest is 26.2 (format 107.1), and the Isle on this branch pins those.
-
-Measured 2026-11-24 in a real 26.3 client (NeoForge 26.3.0.117, core `moddingfromamod-1.0.8-mc26.3`, the Isle jar of
-`neoforge-26.3` @ 6e92f71), each pack enabled in-game with `/datapack enable`:
+Their upstream has no 26.3 build yet; the newest is 26.2 (format 107.1), and the Isle on this branch pins those. What
+fails on 26.3:
 
 | pack | 26.2 build | on 26.3 |
 |---|---|---|
-| Standard SkyBlock (void world, starter island) | 2.1.8 | loads, no error |
+| Standard SkyBlock (void world, starter island) | 2.1.8 | its noise settings fail to load on a server: `IllegalStateException: No key material_rule` (the weekly round's dependent gate, 2026-12-03), and Gate B's `shifted_noise` and block-state `Name` errors (#57). 26.3 changed the noise-settings keys, density functions (`left`/`right` arguments), `configured_feature` (now `worldgen/feature`) and biome spawners, and the pack overrides 66 biomes |
 | Sky Void Additions | 1.6.0 | registry loading errors: `No key type` in its advancement conditions, predicates and loot conditions (the 26.3 condition syntax), then its wandering-trader tags fail |
 | SkyBlock Advancements (read by the Isle's challenge ladder) | 1.0.13 | registry loading errors: `minecraft:nether/find_bastion` fails to parse |
 
-So an Isle world on 26.3 would fail its data-pack load. The Isle jar builds and passes its unit tests here (129/0), but
-it is not released on 26.3. The Arena does not depend on these packs and is released on 26.3.
+(An earlier in-client check, 2026-11-24, enabling each pack with `/datapack enable` in an existing world, saw
+Standard SkyBlock load with no error: its noise settings are read only when a world is created, which that check never
+did.)
 
-**It closes when** BPR02 publishes 26.3 builds (re-pin `isle/datapacks.lock.json` and release), or when the owner decides
-to ship converted copies of the two packs that fail (their MIT licence allows it; this repository's rule that packs are
-unpacked unmodified would change).
+The Isle jar builds and passes its unit tests here (129/0), but an Isle world on 26.3 fails its data-pack load. The
+Arena does not depend on these packs and is released on 26.3. The port is issue #57.
+
+**It closes when** the packs work on 26.3 (BPR02 publishes 26.3 builds and `isle/datapacks.lock.json` is re-pinned, or
+the owner decides to ship converted copies: their MIT licence allows it, with the notice and a `THIRD_PARTY` row, but
+this repository's rule that packs are unpacked unmodified would change), the Isle's 26.3 gates pass, and the rung is
+turned back on: delete `isle` from `.port/26.3/worlds-off.txt` and restore `.github/workflows/port-ci-isle.yml`
+(MMVU's `tools/fork-branches.py ci` renders it for this branch).
 
 ## KI-26.3-2 (S2, upgrade-only, open): on 26.3, the "My wishes" button in the Make a Wish dialog opens nothing in playtests
 
