@@ -1,0 +1,9 @@
+# Mods (here: worlds) this version branch does not build, gate or release: one folder name per line, `#` starts the reason.
+# The format is MMVU's (mc-mod-version-upgrade, tools/rung-off.py): `<folder>  # why` is off until a person deletes the
+# line; `<folder> until modrinth:<project>@<loader> ...  # why` is off while an upstream artefact has no build for this
+# Minecraft version. The weekly plan re-checks each one on Modrinth; once every one has a release build for 26.3, the
+# round turns the world back on by itself (rung-off.py on: the line out, the world's lock re-pinned with its sha1 and
+# licence checked, its Port CI workflow rendered again) and gates and releases it like any rung.
+# Read at this version only (the world's own minecraft_version): .github/workflows/ci.yml leaves it out of its matrix,
+# release.yml refuses it, and MMVU renders no Port CI workflow for it here.
+isle until modrinth:standard-skyblock@datapack modrinth:sky-void-additions@datapack modrinth:skyblock-advancements@datapack  # KI-26.3-1 (#57): its SkyBlock data packs (isle/datapacks.lock.json) have no 26.3 build upstream yet; owner's decision 2026-12-03: no in-house port

@@ -1,14 +1,17 @@
 # Known issues at Minecraft 26.3
 
-## KI-26.3-1 (S2, upgrade-only, open): Scarcity Isle is OFF on 26.3 until its third-party SkyBlock packs are ported
+## KI-26.3-1 (S2, upgrade-only, open): Scarcity Isle is OFF on 26.3 until its SkyBlock packs have official 26.3 builds
 
-**The owner's decision (2026-12-03): the Isle does not support Minecraft 26.3 until its SkyBlock data packs are
-ported. The Arena keeps 26.3.** So on this branch the Isle is not built, gated or released:
+**The owner's decision (2026-12-03): we do not port the SkyBlock data packs ourselves.** The Isle stays off on
+Minecraft 26.3 until the packs' own author publishes 26.3 builds on Modrinth; then the version ladder turns it back on
+by itself, the way it handles any dependency that has no build for a version yet. The Arena keeps 26.3. So on this
+branch the Isle is not built, gated or released:
 
-- its Port CI workflow (`.github/workflows/port-ci-isle.yml`) is removed from `neoforge-26.3`, so no push, pull request,
+- its Port CI workflow (`.github/workflows/port-ci-isle.yml`) is not on `neoforge-26.3`, so no push, pull request,
   tag or dependent gate runs the Isle here (every other version keeps its own);
-- `.port/26.3/worlds-off.txt` lists `isle`: `ci.yml`'s world matrix leaves it out and `release.yml` refuses it, for
-  worlds whose own `minecraft_version` is 26.3 (a branch made from this one inherits nothing).
+- `.port/26.3/mods-off.txt` lists `isle` with the three packs it waits for (`until modrinth:<project>@datapack ...`):
+  `ci.yml`'s world matrix leaves it out and `release.yml` refuses it, for worlds whose own `minecraft_version` is 26.3
+  (a branch made from this one inherits nothing), and MMVU's tools render no Port CI workflow for it here.
 
 The Isle's world is made by three third-party MIT data packs (BPR02's SkyVoid collection, `isle/datapacks.lock.json`).
 Their upstream has no 26.3 build yet; the newest is 26.2 (format 107.1), and the Isle on this branch pins those. What
@@ -25,13 +28,15 @@ Standard SkyBlock load with no error: its noise settings are read only when a wo
 did.)
 
 The Isle jar builds and passes its unit tests here (129/0), but an Isle world on 26.3 fails its data-pack load. The
-Arena does not depend on these packs and is released on 26.3. The port is issue #57.
+Arena does not depend on these packs and is released on 26.3. The tracking issue is #57.
 
-**It closes when** the packs work on 26.3 (BPR02 publishes 26.3 builds and `isle/datapacks.lock.json` is re-pinned, or
-the owner decides to ship converted copies: their MIT licence allows it, with the notice and a `THIRD_PARTY` row, but
-this repository's rule that packs are unpacked unmodified would change), the Isle's 26.3 gates pass, and the rung is
-turned back on: delete `isle` from `.port/26.3/worlds-off.txt` and restore `.github/workflows/port-ci-isle.yml`
-(MMVU's `tools/fork-branches.py ci` renders it for this branch).
+**It closes automatically when upstream publishes 26.3 builds, with no in-house port.** Each week the plan re-checks the
+three Modrinth projects for a release build tagged 26.3 (data-pack loader). Once all three have one, the round turns
+the Isle back on at 26.3: it takes `isle` out of `.port/26.3/mods-off.txt`, re-pins those packs in
+`isle/datapacks.lock.json` (url, sha1, size, file, version; the download's sha1 and each pack's MIT licence checked),
+renders `.github/workflows/port-ci-isle.yml` again, and gates the Isle like any rung; it is released only if those
+gates pass, and the entry is then closed. A field the tools cannot know (each pack's `packFormats`) is named for the
+round's review to update. If the gates fail on the new packs, the failure is a new finding, not this entry.
 
 ## KI-26.3-2 (S2, upgrade-only, open): on 26.3, the "My wishes" button in the Make a Wish dialog opens nothing in playtests
 

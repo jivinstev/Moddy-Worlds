@@ -85,22 +85,22 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ -n "$BASE" ]; then list="$(python3 tools/changed-worlds.py --base "$BASE")"; else list="$(python3 tools/changed-worlds.py --all)"; fi
-          # a world turned off at its Minecraft version (.port/<mc>/worlds-off.txt) is not built, gated or released here
-          cat > "$RUNNER_TEMP/worlds-off.py" <<'PY'
+          # a world turned off at its Minecraft version (.port/<mc>/mods-off.txt, MMVU's format) is not built, gated or released here
+          cat > "$RUNNER_TEMP/mods-off.py" <<'PY'
           import os, pathlib, re
-          def off(w):  # .port/<mc>/worlds-off.txt at the world's own minecraft_version: the line that turns it off, or None
+          def off(w):  # .port/<mc>/mods-off.txt at the world's own minecraft_version: the line that turns it off, or None
               p = pathlib.Path(w, "gradle.properties")
               m = re.search(r"(?m)^\s*minecraft_version\s*=\s*(\S+)", p.read_text(encoding="utf-8")) if p.is_file() else None
-              f = pathlib.Path(".port", m.group(1), "worlds-off.txt") if m else None
+              f = pathlib.Path(".port", m.group(1), "mods-off.txt") if m else None
               for line in (f.read_text(encoding="utf-8").splitlines() if f and f.is_file() else []):
                   name, _, note = line.partition("#")
-                  if name.strip() == w:
+                  if name.split()[:1] == [w]:  # `<world>` or `<world> until modrinth:...`
                       return f"{f.as_posix()}: {note.strip()}"
               return None
           import json
           print(json.dumps([w for w in json.loads(os.environ["LIST"]) if not off(w)]))
           PY
-          list="$(LIST="$list" python3 "$RUNNER_TEMP/worlds-off.py")"
+          list="$(LIST="$list" python3 "$RUNNER_TEMP/mods-off.py")"
           echo "worlds to build: $list"
           echo "list=$list" >> "$GITHUB_OUTPUT"
 
