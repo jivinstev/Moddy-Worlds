@@ -1,6 +1,0 @@
-# Worlds this version branch does not build, gate or release (one folder name per line; # starts a comment).
-# Read by .github/workflows/ci.yml (its world matrix leaves them out) and release.yml (refuses them), for the worlds whose
-# own minecraft_version is 26.3, so a branch made from this one inherits nothing. Each world's own
-# Port CI workflow (.github/workflows/port-ci-<world>.yml) is also removed from this branch. To turn a world back on:
-# delete its line, restore its Port CI workflow (tools/fork-branches.py ci from MMVU renders it), and close its known issue.
-isle    # owner's decision 2026-12-03: off on 26.3 until its SkyBlock data packs are ported (KI-26.3-1, issue #57)

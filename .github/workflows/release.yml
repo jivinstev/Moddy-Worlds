@@ -71,13 +71,13 @@ jobs:
           if os.environ["LEVEL"] not in worlds:
               sys.exit(f"::error::'{os.environ['LEVEL']}' is not a world here; the worlds are: {', '.join(worlds)}")
           import pathlib, re
-          def off(w):  # .port/<mc>/worlds-off.txt at the world's own minecraft_version: the line that turns it off, or None
+          def off(w):  # .port/<mc>/mods-off.txt at the world's own minecraft_version: the line that turns it off, or None
               p = pathlib.Path(w, "gradle.properties")
               m = re.search(r"(?m)^\s*minecraft_version\s*=\s*(\S+)", p.read_text(encoding="utf-8")) if p.is_file() else None
-              f = pathlib.Path(".port", m.group(1), "worlds-off.txt") if m else None
+              f = pathlib.Path(".port", m.group(1), "mods-off.txt") if m else None
               for line in (f.read_text(encoding="utf-8").splitlines() if f and f.is_file() else []):
                   name, _, note = line.partition("#")
-                  if name.strip() == w:
+                  if name.split()[:1] == [w]:  # `<world>` or `<world> until modrinth:...`
                       return f"{f.as_posix()}: {note.strip()}"
               return None
           if off(os.environ["LEVEL"]):
