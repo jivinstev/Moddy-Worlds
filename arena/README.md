@@ -75,7 +75,8 @@ prep room." on his action bar; it never costs a life. A wave's monster that fall
 
 **No mob comes on its own.** When an arena world is first built, its game rule `doMobSpawning` is set to false, once
 (the arena floor and the ground round it are dark at night, so without it monsters, phantoms and patrols would turn
-up). It is this world's rule only, and a player may set it back; the arena never sets it again.
+up). It is this world's rule only, and a player may set it back; the arena never sets it again. `keepInventory` is set
+to true the same way, once (Items between battles, below).
 Mob spawners, spawn eggs, `/summon`, breeding and wished creatures are not affected.
 
 ## The battle arena control panel
@@ -541,10 +542,13 @@ battle. A wished creature that walked into the prep room is not touched, nor is 
 in Minecraft so people can still go and re-collect their armor etc"). The arena takes nothing away, ever (`ArenaTidy`,
 pure, and its test):
 
-- **Knocked out with lives left, or out of his last life**: exactly what Minecraft does on a death (the game rule
-  `keepInventory` is left as the world has it, off by default): his armour and items fall where he fell; only his hotbar
-  wishes are kept, back in their slots when he is on his feet (the core does that). The arena never deletes what fell:
-  every item a player drops when he dies is noted as his (the game's drop event), and so is what he throws.
+- **Knocked out with lives left, or out of his last life**: he keeps everything, his armour, his items and his hotbar
+  wishes, because an arena world turns the game rule `keepInventory` on, once (owner, 2026-12-04, replacing the earlier
+  "dropped as normally happens in Minecraft": since core 1.0.20 a held wish drops at a death like any item unless
+  `keepInventory` is on, and a fighter is knocked out often). It is this world's rule only; a player may set it back,
+  the arena never sets it again, and then his things fall where he fell as Minecraft drops them. A site built in
+  another world never changes that world's rules. The arena never deletes what fell: every item a player drops when he
+  dies is noted as his (the game's drop event), and so is what he throws.
 - **Between waves** (the mend) his dropped and thrown things stay where they lie, for him to go and get in the break;
   so does an arrow or trident he can pick up again. Wave monsters never pick up loot in the arena, so a monster removed
   (a lost battle, one that left the arena) cannot carry his chestplate off with it.
@@ -956,9 +960,9 @@ back to the first step and he is told once, and the next battle starts at the fi
 again, the meteor locked again; on the way, three wished stand-ins' role signs read from about 5 and 20 blocks),
 `19-creative-not-recorded` (in Creative the panel's best line says his runs are not recorded; a battle started in
 Creative, one he switches to Creative in and back, and one he turns to Spectator in are each told once in chat and not
-recorded; a Survival battle is), `20-items-kept` (a block he throws in a wave and the iron chestplate he drops when
-knocked out with lives left lie in the arena through the mend and are carried to the prep room when the battle is won;
-knocked out of his last life, his chestplate is in the prep room after the tidy too) and
+recorded; a Survival battle is), `20-items-kept` (knocked out with lives left he still wears his iron chestplate and none
+lies in the arena; a block he throws in a wave lies there through the mend and is carried to the prep room when the
+battle is won; knocked out of his last life, he still wears his golden chestplate) and
 `21-hotbar-items-and-the-ladder` (a meteor pinned in prep is told locked until wave 5, a rock golem pinned is told
 weaker at first; the strongest sword made in prep keeps its hit when a step opens, its hotbar wish fired after the step
 makes a second sword as strong as the first, and his own netherite sword hits as hard at the next battle's first step)

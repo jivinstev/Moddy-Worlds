@@ -333,7 +333,8 @@ public final class ArenaSites extends SavedData {
         state.markBuilt(place);
         for (String u : List.of(ArenaPlace.UPGRADE_START_CONTROL, ArenaPlace.UPGRADE_CONTROL_PANEL,
                 ArenaPlace.UPGRADE_CHAMPIONS, ArenaPlace.UPGRADE_BASE, ArenaPlace.UPGRADE_LADDER_BOARD,
-                ArenaPlace.UPGRADE_HAND_OVER_SPOT, ArenaPlace.UPGRADE_NO_NATURAL_SPAWNS)) {
+                ArenaPlace.UPGRADE_HAND_OVER_SPOT, ArenaPlace.UPGRADE_NO_NATURAL_SPAWNS,
+                ArenaPlace.UPGRADE_KEEP_INVENTORY)) {
             state.markUpgraded(u);   // built whole; and a site never changes the world's game rules
         }
         ArenaSites reg = of(src.getServer());
