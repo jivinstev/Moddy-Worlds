@@ -43,6 +43,9 @@ give @s minecraft:iron_sword
 @expect chat Knocked out! 2 lives left within 180s
 @expect actionbar 2 lives left. Back into the arena in 3 within 10s
 @wait 1s
+# a knock-out clears his effects, as any death does: resistance from here on, or the stronger waves knock him out
+# again by themselves while the test waits, and the later knock-outs it counts come early
+effect give @s minecraft:resistance 900 4 true
 # he respawns at the arena's home, the prep room, and the wave is still on
 @assert execute if entity @s[x=-4,y=63,z=17,dx=8,dy=3,dz=8]
 @repeat 60 until execute if entity @e[tag=moddyarena_wave]

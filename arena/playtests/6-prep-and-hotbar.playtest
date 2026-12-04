@@ -7,6 +7,8 @@
 # the makes, and the hotbar replays the kept make's recipe.
 # A resistance effect keeps him on his feet (setup: a safety guard); every monster is beaten by his own hits: he turns
 # to it, walks toward it, and clicks the mouse (a click out of reach swings at the air, as it does for a player).
+# He hops as he steps toward a monster, so a block or a pillar's foot does not stop him short of it, and has up to 120
+# swings for each: the waves are stronger since core 1.0.13, and a monster he cannot reach in time fails the test.
 # play-timeout: 1500
 @intent in prep a player makes a thing from the prep room into the arena and puts one of his makes on his hotbar from its page; in a battle the hotbar fires it, it rests between fires, and new wishes are refused; after the battle the hotbar wish is still there
 @world flat seed=1
@@ -165,8 +167,9 @@ moddy apprentice a cozy house
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
+@repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
 @aim entity {it}
+@key key.jump
 @key key.forward hold 6t
 @aim entity {it}
 @key key.mouse.left
@@ -180,8 +183,9 @@ moddy apprentice a cozy house
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
+@repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
 @aim entity {it}
+@key key.jump
 @key key.forward hold 6t
 @aim entity {it}
 @key key.mouse.left
@@ -194,8 +198,9 @@ moddy apprentice a cozy house
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
+@repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
 @aim entity {it}
+@key key.jump
 @key key.forward hold 6t
 @aim entity {it}
 @key key.mouse.left
@@ -208,8 +213,9 @@ moddy apprentice a cozy house
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
+@repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
 @aim entity {it}
+@key key.jump
 @key key.forward hold 6t
 @aim entity {it}
 @key key.mouse.left
@@ -222,8 +228,9 @@ moddy apprentice a cozy house
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
+@repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
 @aim entity {it}
+@key key.jump
 @key key.forward hold 6t
 @aim entity {it}
 @key key.mouse.left
