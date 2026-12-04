@@ -63,6 +63,9 @@ moddy apprentice a fire sword
 @assert execute if entity @e[tag=moddyarena_wave]
 @expect chat Knocked out! 2 lives left within 180s
 @wait 1s
+# a knock-out clears his effects, as any death does: resistance from here on, or the stronger waves knock him out
+# again by themselves while the test waits, and the later knock-outs it counts come early
+effect give @s minecraft:resistance 900 4 true
 
 @step back in the prep room, with the hotbar wish back in its slot, and the battle goes on
 # (for 3 seconds: then he is taken back into the arena, 5-battle-lost)

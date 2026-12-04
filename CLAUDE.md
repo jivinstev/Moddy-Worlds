@@ -70,5 +70,9 @@ restarted the machine and lost the work. So:
 - **A playtest that passes alone and fails in the full run** is usually the machine being busy: check nothing else
   heavy was running before calling it a flake or a bug.
 - **`-PcoreJar=<jar>` builds against an unreleased core** and marks the jar; it is for trying a core change, and such
-  a jar is never released. The pin (`tools/core-pins.py --set`) is the only way a world moves to a new core.
+  a jar is never released.
+- **On `main` the core is a COMMIT** (`core-commit.lock`, README "On `main`, the core is a commit"): every build and
+  playtest there uses that commit's core, built from source, and is never released. A RELEASE pin
+  (`tools/core-pins.py --set`) is what the release line builds and releases against; there `core-commit.lock` keeps an
+  empty `core_commit`. `CORE_PIN=release` builds against the release pin anywhere.
 - **Work lands on `main`.** `neoforge-1.21.8` is the release branch: `main` plus port-only commits (the Port CI workflows, `.port/`, the README Ports block). `release-line.yml` refuses any other commit not on `main`.

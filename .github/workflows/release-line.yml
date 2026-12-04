@@ -47,6 +47,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: The release line pins core releases, never a core commit (core-commit.lock is main's)
+        run: |
+          # main pins a commit on the core's main (core-commit.lock); here core_commit must be EMPTY, so every world
+          # builds and releases against the core RELEASE its <world>/core.lock pins. .gitattributes (merge=ours) keeps
+          # this copy on a merge of main; the first merge brings main's in, and this step says to empty it.
+          if [ -f core-commit.lock ] && grep -Eq '^core_commit=[0-9a-f]{40}' core-commit.lock; then
+            echo "::error::core-commit.lock names a core commit on the release line: empty its core_commit= (keep the file), so the worlds build against their core.lock release pins"
+            exit 1
+          fi
       - name: Every release-line commit's patch is on main
         run: |
           set -euo pipefail
@@ -62,6 +71,8 @@ jobs:
               case "$f" in
                 .github/workflows/port-ci*.yml) ;;
                 .port/*) ;;
+                # main's commit pin on the core: the release line drops it and pins a core release instead
+                core-commit.lock) ;;
                 README.md)
                   python3 - "$sha" <<'PY' || return 1
           import re, subprocess, sys
@@ -98,10 +109,10 @@ jobs:
                 continue
               fi
               if port_only "$sha"; then
-                echo "allowed: $sha changes only port-only files (Port CI workflows, .port/, the README Ports block)"
+                echo "allowed: $sha changes only port-only files (Port CI workflows, .port/, core-commit.lock, the README Ports block)"
                 continue
               fi
-              echo "::error::$(git log -1 --format='%h %s' "$sha") changes code and is on the release line but not on main. Land it on main first, then merge main into the release line or cherry-pick it down. Only port-only files (Port CI workflows, .port/, the README Ports block) may change on the release line alone."
+              echo "::error::$(git log -1 --format='%h %s' "$sha") changes code and is on the release line but not on main. Land it on main first, then merge main into the release line or cherry-pick it down. Only port-only files (Port CI workflows, .port/, core-commit.lock, the README Ports block) may change on the release line alone."
               bad=1
             done
           fi

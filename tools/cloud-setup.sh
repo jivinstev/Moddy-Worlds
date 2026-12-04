@@ -27,6 +27,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+# core-commit.lock keeps the release line's own copy on a merge of main (.gitattributes merge=ours): git needs the driver
+git -C "$REPO" config merge.ours.driver true 2>/dev/null || true
 say() { printf '[setup] %s\n' "$*"; }
 die() { say "FAILED: $*"; exit 2; }
 T0=$SECONDS; took() { printf '%ss' "$((SECONDS - ${1:-$T0}))"; }

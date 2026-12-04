@@ -293,6 +293,25 @@ workflow is rendered, so its pre-release notes say "**<mod id>** for NeoForge ..
 never "Unofficial port". `"auto": false`: promoting a release does not upload it to Modrinth or CurseForge; no store
 project exists yet, and the listings stay with the owner.
 
+## On `main`, the core is a commit (`core-commit.lock`)
+
+`main` builds, tests and plays every world against a **commit on the core's `main`**, named in the repository-root
+`core-commit.lock` (`core_repo`, `core_commit`), so a world keeps up with the core every day instead of waiting for a
+core release. `tools/fetch-core.sh` builds that commit's store jar from source (once per commit, in `.core-main/`, the
+decompile capped for a 4-CPU machine), and `shared/level.gradle` uses it: the jar is marked `Moddy-Unpinned-Core`, so a
+world built this way is **never released**. A daily job moves `core_commit` to the core's newest `main` commit, builds
+every world and runs every playtest, and lands it on green.
+
+**Releases still match public core releases.** `<world>/core.lock` stays the release pin (below), kept on `main` at the
+newest core release. On the release line, `neoforge-1.21.8`, `core-commit.lock` keeps an EMPTY `core_commit`, so
+every world there builds and releases against its `core.lock`: `.gitattributes` (`merge=ours`, driver set by
+`tools/cloud-setup.sh`) keeps that copy on every merge of `main`, and `release-line.yml` fails a release line whose copy
+names a commit (the first merge brings `main`'s in: empty it). To build against the release pin on `main`:
+`CORE_PIN=release ./gradlew -p <world> build`.
+
+So a world release needs a core release that holds what `main` was tested against: cut the core release first (an
+integrate and a version bump on the core), bump `<world>/core.lock` to it here, then integrate this repository.
+
 ## Bumping the core pin
 
 Each world's core pin is written in exactly one place: the `--dep-jar` step of its Port CI workflow, which downloads

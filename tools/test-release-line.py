@@ -17,7 +17,7 @@ WORKFLOW = os.path.join(ROOT, ".github", "workflows", "release-line.yml")
 # Must match MMVU's round records (jivinstev/mc-mod-version-upgrade issue 354): what the weekly round commits straight
 # to a release line is the known-issues ledger (under .port/), the README Ports block, and the regenerated Port CI
 # workflows. Change this list and MMVU's together.
-EXPECTED_PORT_ONLY = [".github/workflows/port-ci*.yml", ".port/*", "README.md"]
+EXPECTED_PORT_ONLY = [".github/workflows/port-ci*.yml", ".port/*", "core-commit.lock", "README.md"]
 
 
 def workflow_text():
