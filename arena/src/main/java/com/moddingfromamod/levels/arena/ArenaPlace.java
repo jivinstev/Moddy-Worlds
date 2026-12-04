@@ -558,8 +558,14 @@ public record ArenaPlace(int arenaSize, int prepSize, int wallHeight, int floorY
     /** Every upgrade, in the order a world gets them. A new world gets them all when it is built. */
     /** The hand-over spot in the prep room's floor ({@link #handOverFills}). */
     public static final String UPGRADE_HAND_OVER_SPOT = "hand-over-spot";
+    /**
+     * The upgrade that turns {@code keepInventory} on in an arena world, once: a fighter is knocked out often, and with
+     * it his hotbar (his wishes and his sword) comes back with him. Without it the core drops held wishes like any item.
+     */
+    public static final String UPGRADE_KEEP_INVENTORY = "keep-inventory";
     public static final List<String> UPGRADES = List.of(UPGRADE_START_CONTROL, UPGRADE_NO_NATURAL_SPAWNS,
-            UPGRADE_CONTROL_PANEL, UPGRADE_CHAMPIONS, UPGRADE_BASE, UPGRADE_LADDER_BOARD, UPGRADE_HAND_OVER_SPOT);
+            UPGRADE_CONTROL_PANEL, UPGRADE_CHAMPIONS, UPGRADE_BASE, UPGRADE_LADDER_BOARD, UPGRADE_HAND_OVER_SPOT,
+            UPGRADE_KEEP_INVENTORY);
 
     /** The upgrades a world that has had {@code done} still needs, in order. Pure. */
     public static List<String> pendingUpgrades(Set<String> done) {
