@@ -123,14 +123,47 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      # The Gradle cache (tools/port-ci.py, gradle_cache_steps): a public repository's cache is readable by any fork's
+      # pull request ("forks of a repository can create pull requests on the base branch and access caches on the base
+      # branch", GitHub's docs, Dependency caching), so the main cache never keeps anything derived from Minecraft, on
+      # any repository (a private one may be made public later); a private repository keeps those in the mc- cache.
+      # Before making a private repository public, delete its Actions caches (the mc- keys above all).
+      - name: Gradle cache (restore)
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          key: port-gradle-isle-${{ runner.os }}-${{ hashFiles('isle/settings.gradle', 'isle/build.gradle', 'isle/gradle.properties', 'settings.gradle', 'build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: port-gradle-isle-${{ runner.os }}-
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+      - name: Gradle cache, Minecraft-derived files (restore; private repository only)
+        id: gradle-cache-mc
+        if: ${{ github.event.repository.private }}
+        uses: actions/cache/restore@v4
+        with:
+          key: mc-port-gradle-isle-${{ runner.os }}-${{ hashFiles('isle/settings.gradle', 'isle/build.gradle', 'isle/gradle.properties', 'settings.gradle', 'build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: mc-port-gradle-isle-${{ runner.os }}-
+          path: |
+            ~/.gradle/caches/neoformruntime
+            ~/.gradle/caches/minecraft*
+            ~/.gradle/caches/jars-*
+            ~/.gradle/caches/transforms-*
+            ~/.gradle/caches/*/transforms
+            ~/.gradle/caches/modules-2/files-2.1/com.mojang
+            ~/.gradle/caches/modules-2/files-2.1/net.minecraft
+            ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoform*
+            ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge*
+      - name: Gradle cache (artifacts before the build)
+        run: echo "PORT_CACHE_BEFORE=$(find ~/.gradle/caches/modules-2/files-2.1 -type f 2>/dev/null | wc -l)" >> "$GITHUB_ENV"
       - name: Software OpenGL for the client gate
         run: sudo apt-get update && sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri
-      - name: moddingfromamod 1.0.12 from the moddingfromamod-1.0.12-mc1.21.8 release into mavenLocal (pinned by sha256)
+      - name: moddingfromamod 1.0.19 from the moddingfromamod-1.0.19-mc1.21.8 release into mavenLocal (pinned by sha256)
         run: |
-          mkdir -p "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.12"
-          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.12/moddingfromamod-1.0.12.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.12-mc1.21.8/moddingfromamod-1.0.12+mc1.21.8.jar"
-          echo "7ddc98c38fdcd802b75f375d88b90da14fa5c637ef0795b49983dbbfa0e81b98  $HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.12/moddingfromamod-1.0.12.jar" | sha256sum -c -
-          echo '<project><modelVersion>4.0.0</modelVersion><groupId>com.moddingfromamod</groupId><artifactId>moddingfromamod</artifactId><version>1.0.12</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.12/moddingfromamod-1.0.12.pom"
+          mkdir -p "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.19"
+          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.19/moddingfromamod-1.0.19.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.19-mc1.21.8/moddingfromamod-1.0.19+mc1.21.8.jar"
+          echo "61056380fb6a9bd93290748a3afad3dba99eec973d5bf167644d0fa679a41713  $HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.19/moddingfromamod-1.0.19.jar" | sha256sum -c -
+          echo '<project><modelVersion>4.0.0</modelVersion><groupId>com.moddingfromamod</groupId><artifactId>moddingfromamod</artifactId><version>1.0.19</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.19/moddingfromamod-1.0.19.pom"
       - name: Dependent gate -- candidate dependency jars instead of the pinned ones (dep_override)
         if: ${{ inputs.dep_override }}
         env:
@@ -198,6 +231,47 @@ jobs:
           git fetch --no-tags origin "main"
           python3 .port-tools/tools/ci-gates.py --repo isle --modid "moddyisle" --base "origin/main" \
             --gatec "launch,spawn" --env "${{ matrix.env }}" --work-dir "$RUNNER_TEMP/port-ci" --summary "$RUNNER_TEMP/gates.md" --port-ci
+      - name: Gradle cache record (hit, partial or miss; artifacts downloaded)
+        if: always()
+        env:
+          HIT: ${{ steps.gradle-cache.outputs.cache-hit }}
+          MATCHED: ${{ steps.gradle-cache.outputs.cache-matched-key }}
+          KEY: port-gradle-isle-${{ runner.os }}-${{ hashFiles('isle/settings.gradle', 'isle/build.gradle', 'isle/gradle.properties', 'settings.gradle', 'build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          after=$(find ~/.gradle/caches/modules-2/files-2.1 -type f 2>/dev/null | wc -l)
+          n=$(( after - ${PORT_CACHE_BEFORE:-0} )); [ "$n" -lt 0 ] && n=0
+          if [ "$HIT" = "true" ]; then o=hit; elif [ -n "$MATCHED" ]; then o=partial; else o=miss; fi
+          echo "cache: $o, $n artifacts downloaded" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/port-ci"
+          printf '{"job": "%s", "outcome": "%s", "downloaded": %s, "key": "%s", "matched_key": "%s", "private": %s}\n' \
+            "$GITHUB_JOB" "$o" "$n" "$KEY" "$MATCHED" "${PRIVATE:-false}" > "$RUNNER_TEMP/port-ci/cache-record.json"
+      - name: Gradle cache, Minecraft-derived files (save; private repository only)
+        if: ${{ always() && github.event.repository.private && steps.gradle-cache-mc.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          key: mc-port-gradle-isle-${{ runner.os }}-${{ hashFiles('isle/settings.gradle', 'isle/build.gradle', 'isle/gradle.properties', 'settings.gradle', 'build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          path: |
+            ~/.gradle/caches/neoformruntime
+            ~/.gradle/caches/minecraft*
+            ~/.gradle/caches/jars-*
+            ~/.gradle/caches/transforms-*
+            ~/.gradle/caches/*/transforms
+            ~/.gradle/caches/modules-2/files-2.1/com.mojang
+            ~/.gradle/caches/modules-2/files-2.1/net.minecraft
+            ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoform*
+            ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge*
+      - name: Gradle cache, leave out what is derived from Minecraft (every repository)
+        if: always()
+        run: rm -rf ~/.gradle/caches/modules-2/files-2.1/com.mojang ~/.gradle/caches/modules-2/files-2.1/net.minecraft ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoform* ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge*
+      - name: Gradle cache (save)
+        if: ${{ always() && steps.gradle-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          key: port-gradle-isle-${{ runner.os }}-${{ hashFiles('isle/settings.gradle', 'isle/build.gradle', 'isle/gradle.properties', 'settings.gradle', 'build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
       - name: Gate summary
         if: always()
         run: cat "$RUNNER_TEMP/gates.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
@@ -208,6 +282,7 @@ jobs:
           path: |
             ${{ runner.temp }}/port-ci/*.log
             ${{ runner.temp }}/port-ci/*.jsonl
+            ${{ runner.temp }}/port-ci/cache-record.json
             ${{ runner.temp }}/port-ci/gate-c-out/
             ${{ runner.temp }}/gates.md
             ${{ runner.temp }}/built-tree.txt
