@@ -75,6 +75,22 @@ if (project.hasProperty('coreJar')) {
     unpinned = "-PcoreJar=${coreJar.name}"
     logger.warn("${levelId}: WARNING: building against ${coreJar} (-PcoreJar), NOT the pinned core (core.lock); " +
             "the jar is marked Moddy-Unpinned-Core and is never released")
+} else if (rootProject.file('../core-commit.lock').isFile() && System.getenv('CORE_PIN') != 'release'
+        && rootProject.file('../core-commit.lock').readLines().any { it ==~ /core_commit=[0-9a-f]{40}/ }) {
+    // ON MAIN: the core is a COMMIT on the core's main (core-commit.lock), built from source by tools/fetch-core.sh.
+    // Marked like -PcoreJar, so a jar built this way is never released: the release line pins a core RELEASE.
+    def out = new StringBuilder(), err = new StringBuilder()
+    def p = new ProcessBuilder('bash', rootProject.file('../tools/fetch-core.sh').absolutePath, levelId)
+            .directory(rootProject.file('..')).start()
+    p.waitForProcessOutput(out, err)
+    if (p.exitValue() != 0) {
+        throw new GradleException("${levelId}: tools/fetch-core.sh could not build the core core-commit.lock pins:\n${err}")
+    }
+    coreJar = file(out.toString().trim().readLines().last())
+    def commit = rootProject.file('../core-commit.lock').readLines().find { it.startsWith('core_commit=') }?.substring(12)
+    unpinned = "core-commit.lock ${commit?.take(12)}"
+    logger.lifecycle("${levelId}: the core is core main @ ${commit?.take(12)} (core-commit.lock), built from source; " +
+            "this jar is marked Moddy-Unpinned-Core and is never released (the release line pins a core release)")
 } else if (m2Jar != null && m2Jar.isFile() && depOverride.contains(coreGa)) {
     coreJar = m2Jar
     unpinned = "PORT_CI_DEP_OVERRIDE=${coreGa}"

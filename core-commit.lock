@@ -1,0 +1,9 @@
+# MAIN'S CORE PIN: a commit on the core's main (jivinstev/ModdyTheWishWatch), which every world on this branch builds,
+# tests and plays against (tools/fetch-core.sh builds it from source, once per commit). A jar built against it is marked
+# Moddy-Unpinned-Core and is never released. On the release line (neoforge-1.21.8) core_commit is EMPTY (its copy is
+# kept on every merge of main: .gitattributes, merge=ours) and every world builds against the core RELEASE its
+# <world>/core.lock pins (tools/core-pins.py --set); on main, <world>/core.lock is kept at the newest core release so
+# an integrate always carries one. CORE_PIN=release builds against it here too. Moved forward by a daily job: core_commit to core main's newest commit, then the
+# worlds' builds and playtests.
+core_repo=jivinstev/ModdyTheWishWatch
+core_commit=ebd6e6ac1cdc2de837bc973cd81456d3508bf113
