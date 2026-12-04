@@ -41,6 +41,9 @@ kill @s
 @wait 2s
 @assert execute unless entity @e[type=minecraft:item,x=-15,y=63,z=-15,dx=30,dy=10,dz=30,nbt={Item:{id:"minecraft:iron_chestplate"}}]
 @assert execute if items entity @s armor.chest minecraft:iron_chestplate
+# a knock-out clears his effects, as any death does: give the resistance back, or the later, stronger waves knock him
+# out by themselves and the battle is lost before it can be won
+effect give @s minecraft:resistance 900 4 true
 @wait 5s
 @aim pos 8.5 64 -10.5
 @wait 1s
