@@ -822,6 +822,37 @@ public final class IslandService implements Bases {
         return "island";
     }
 
+    // ── a server's upkeep through Bases: a server names Bases, never this class ──────────────────
+
+    /** The service island, made by a server's own upkeep (a canary wish) through {@link Bases#reserveService}. */
+    @Override
+    public void reserveService(UUID service) {
+        ensureServiceIsland(service);
+    }
+
+    /** Hold, reset to bare, and stand on the service island, once it is built. */
+    @Override
+    public Bases.ServiceStand readyService(UUID service) {
+        Island own = islandOf(service);
+        if (own == null || !built(service)) {
+            return null;
+        }
+        holdServiceChunks();
+        boolean reset = resetServiceIsland();
+        BlockPos at = stand(own);
+        return new Bases.ServiceStand(at.getX(), at.getY(), at.getZ(), reset);
+    }
+
+    @Override
+    public void holdService(UUID service) {
+        holdServiceChunks();
+    }
+
+    @Override
+    public String rest(UUID owner, long nowMs) {
+        return restOne(owner, nowMs);
+    }
+
     @Override
     public Base baseOf(UUID player) {
         return registry.grid().base(registry.islandOf(player));

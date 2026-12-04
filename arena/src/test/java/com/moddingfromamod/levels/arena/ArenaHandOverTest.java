@@ -158,7 +158,8 @@ class ArenaHandOverTest {
         assertTrue(ArenaPlace.UPGRADES.contains(ArenaPlace.UPGRADE_HAND_OVER_SPOT));
         Set<String> before = Set.of("start-control", "no-natural-spawns", "control-panel", "champions-board",
                 "ground-base", "ladder-board");
-        assertEquals(List.of(ArenaPlace.UPGRADE_HAND_OVER_SPOT), ArenaPlace.pendingUpgrades(before));
+        assertEquals(List.of(ArenaPlace.UPGRADE_HAND_OVER_SPOT, ArenaPlace.UPGRADE_KEEP_INVENTORY),
+                ArenaPlace.pendingUpgrades(before));
     }
 
     // ── the words ────────────────────────────────────────────────────────────────────────────────────────────────────
