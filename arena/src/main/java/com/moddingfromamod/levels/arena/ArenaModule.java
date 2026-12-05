@@ -236,7 +236,8 @@ public final class ArenaModule implements WorldModule {
      * What a place built earlier still needs, each once and recorded ({@link ArenaPlace#pendingUpgrades}): its battle
      * arena control panel (which replaced the first start control, so a place that never had that gets the panel
      * instead), placed only where the blocks are still as built; and natural mob spawning switched off in this world,
-     * since nothing should come but a battle's waves (the arena's floor is dark at night). Then, on every start, the
+     * since nothing should come but a battle's waves (the arena's floor is dark at night); and {@code keepInventory}
+     * switched on, so a fighter knocked out keeps his hotbar. Then, on every start, the
      * panel's blocks are put back where one is missing (a button knocked off, say), by the same path, which sets nothing
      * when the panel stands whole.
      */
@@ -296,6 +297,11 @@ public final class ArenaModule implements WorldModule {
                     level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
                     LOG.info("Moddy Arena: natural mob spawning switched off in this world (game rule doMobSpawning"
                             + " false), once: only a battle's waves come to the arena");
+                }
+                case ArenaPlace.UPGRADE_KEEP_INVENTORY -> {
+                    level.getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true, server);
+                    LOG.info("Moddy Arena: keepInventory switched on in this world, once: a fighter knocked out comes"
+                            + " back with his hotbar");
                 }
                 default -> {
                     continue;
