@@ -34,7 +34,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.entity.EntityTypeTest;
@@ -1409,7 +1409,11 @@ final class ArenaBattle {
             for (String line : ArenaWords.ladderRose(rise)) {
                 p.sendSystemMessage(Component.literal(line));
             }
-            p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0f, 1.0f);
+            // only he hears it, at his position (ServerPlayer.playNotifySound is gone in 1.21.11; the same packet)
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(
+                    net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(
+                            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, p.getX(), p.getY(), p.getZ(),
+                    1.0f, 1.0f, p.getRandom().nextLong()));
         }
         // after the arena's own lines, so the core's one line about his creatures ("stronger now") follows them
         refitWished("step " + (ladder.stepIndex(now) + 1) + " opened");

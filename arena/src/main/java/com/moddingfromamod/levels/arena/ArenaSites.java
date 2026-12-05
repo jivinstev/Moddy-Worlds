@@ -108,7 +108,7 @@ public final class ArenaSites extends SavedData {
                 handOver::handedOver, handOver::notKept);
         ArenaBases bases = new ArenaBases(place, id -> {
             ServerPlayer p = s.getPlayerList().getPlayer(id);
-            return p == null ? null : new com.moddingfromamod.world.Bases.Pos(p.level().dimension().location()
+            return p == null ? null : new com.moddingfromamod.world.Bases.Pos(p.level().dimension().identifier()
                     .toString(), p.getX(), p.getY(), p.getZ());
         });
         Live live = new Live(name, place, battle, false, charge, makes, bases, handOver);
@@ -278,7 +278,7 @@ public final class ArenaSites extends SavedData {
 
     /** May this source build, take or move arenas: an operator (a singleplayer host with cheats on is one). */
     static boolean operator(CommandSourceStack src) {
-        return src.hasPermission(2);
+        return src.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
     }
 
     /** {@code /moddy arena create <name> [confirm]}: build an arena with its prep room where he stands. */

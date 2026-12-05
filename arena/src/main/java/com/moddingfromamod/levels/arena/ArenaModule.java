@@ -301,7 +301,7 @@ public final class ArenaModule implements WorldModule {
                             + " false), once: only a battle's waves come to the arena");
                 }
                 case ArenaPlace.UPGRADE_KEEP_INVENTORY -> {
-                    level.getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true, server);
+                    level.getGameRules().set(GameRules.KEEP_INVENTORY, true, server);
                     LOG.info("Moddy Arena: keepInventory switched on in this world, once: a fighter knocked out comes"
                             + " back with his hotbar");
                 }

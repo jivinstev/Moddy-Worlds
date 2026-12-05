@@ -166,7 +166,7 @@ final class ArenaLadderBoard {
 
     private void run(ServerLevel level, String command) {
         CommandSourceStack src = server.createCommandSourceStack().withLevel(level).withSuppressedOutput()
-                .withPermission(4);
+                .withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER);
         server.getCommands().performPrefixedCommand(src, command);
     }
 }
