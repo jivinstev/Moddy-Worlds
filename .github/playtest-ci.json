@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "forks": [
+    "jivinstev/moddy-worlds:isle"
+  ],
+  "label": "worlds",
+  "timeout": 900,
+  "legs": {
+    "isle": {
+      "playtests": [
+        "isle/playtests/1-arrive.playtest",
+        "isle/playtests/2-builder-wish.playtest",
+        "isle/playtests/3-wish-bank.playtest",
+        "isle/playtests/10-ladder-crafter.playtest"
+      ],
+      "versions": [
+        "1.21.8"
+      ],
+      "tags": [
+        "isle-"
+      ],
+      "forks": [
+        "jivinstev/moddy-worlds:isle"
+      ],
+      "setup": ".github/playtest-ci/isle.sh",
+      "home_prop": "moddingfromamod.home"
+    },
+    "arena": {
+      "shards": [
+        [
+          "arena/playtests/4-battle-won.playtest",
+          "arena/playtests/7-creature-in-the-arena.playtest",
+          "arena/playtests/16-gate-in-a-wave.playtest",
+          "arena/playtests/18-wish-ladder.playtest",
+          "arena/playtests/21-hotbar-items-and-the-ladder.playtest",
+          "arena/playtests/24-settings-command.playtest"
+        ],
+        [
+          "arena/playtests/1-arrive.playtest",
+          "arena/playtests/2-wish-in-the-arena.playtest",
+          "arena/playtests/6-prep-and-hotbar.playtest",
+          "arena/playtests/8-knocked-out-keeps-hotbar.playtest",
+          "arena/playtests/20-items-kept.playtest",
+          "arena/playtests/23-prep-hand-over.playtest"
+        ],
+        [
+          "arena/playtests/3-wish-outside-refused.playtest",
+          "arena/playtests/9-control-panel.playtest",
+          "arena/playtests/10-boss-waves.playtest",
+          "arena/playtests/12-wishes-per-wave.playtest",
+          "arena/playtests/13-intermission.playtest",
+          "arena/playtests/22-creatures-on-your-side.playtest"
+        ],
+        [
+          "arena/playtests/5-battle-lost.playtest",
+          "arena/playtests/11-champions.playtest",
+          "arena/playtests/14-creature-roles.playtest",
+          "arena/playtests/15-arena-guide.playtest",
+          "arena/playtests/17-on-solid-ground.playtest",
+          "arena/playtests/19-creative-not-recorded.playtest",
+          "arena/playtests/25-respawn-in-battle.playtest"
+        ]
+      ],
+      "versions": [
+        "1.21.8"
+      ],
+      "tags": [
+        "arena-"
+      ],
+      "forks": [
+        "jivinstev/moddy-worlds:arena"
+      ],
+      "setup": ".github/playtest-ci/arena.sh",
+      "home_prop": "moddingfromamod.home"
+    }
+  }
+}
