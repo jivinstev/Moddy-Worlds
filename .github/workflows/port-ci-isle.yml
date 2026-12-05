@@ -161,7 +161,7 @@ jobs:
       - name: moddingfromamod 1.0.23-mc1.21.11 from the moddingfromamod-1.0.23-mc1.21.11 release into mavenLocal (pinned by sha256)
         run: |
           mkdir -p "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc1.21.11"
-          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc1.21.11/moddingfromamod-1.0.23-mc1.21.11.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.23-mc1.21.11/moddingfromamod-1.0.23%2Bmc1.21.11.jar"
+          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc1.21.11/moddingfromamod-1.0.23-mc1.21.11.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.23-mc1.21.11/moddingfromamod-1.0.23+mc1.21.11.jar"
           echo "5236932c10d3e2a6e78d0b8f08e89040bca8e560a2942bc255228afc4e91c4bd  $HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc1.21.11/moddingfromamod-1.0.23-mc1.21.11.jar" | sha256sum -c -
           echo '<project><modelVersion>4.0.0</modelVersion><groupId>com.moddingfromamod</groupId><artifactId>moddingfromamod</artifactId><version>1.0.23-mc1.21.11</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc1.21.11/moddingfromamod-1.0.23-mc1.21.11.pom"
       - name: Dependent gate -- candidate dependency jars instead of the pinned ones (dep_override)
