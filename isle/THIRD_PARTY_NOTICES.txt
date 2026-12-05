@@ -9,11 +9,11 @@ folder also carries its own LICENSE file, which is the text below. The starter i
 (data/moddingfromamod/structure/isle/starter_island.nbt) is copied from the Standard SkyBlock pack
 under the same licence.
 
-  * SkyBlock - Standard (Standard SkyBlock) 2.1.1 — by BluePsychoRanger (BPR02)
+  * SkyBlock - Standard (Standard SkyBlock) 2.1.3 — by BluePsychoRanger (BPR02)
       https://modrinth.com/datapack/standard-skyblock
-  * Sky Void Additions 1.4.1 — by BluePsychoRanger (BPR02)
+  * Sky Void Additions 1.4.3 — by BluePsychoRanger (BPR02)
       https://modrinth.com/datapack/sky-void-additions
-  * SkyBlock Advancements 1.0.9 — credited in the pack to EpyonProjects; its LICENSE names BPR02
+  * SkyBlock Advancements 1.0.10 — credited in the pack to EpyonProjects; its LICENSE names BPR02
       https://modrinth.com/datapack/skyblock-advancements
 
 Each LICENSE was read out of its zip; all three are the same MIT licence:
