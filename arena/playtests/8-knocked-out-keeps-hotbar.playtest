@@ -57,9 +57,15 @@ moddy apprentice a fire sword
 @key key.forward hold 20t
 @key key.hotbar.4
 @wait 1s
+@repeat 60 until execute if entity @e[tag=moddyarena_wave]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[tag=moddyarena_wave]
 @expect chat Knocked out! 2 lives left within 180s
 @wait 1s
+# a knock-out clears his effects, as any death does: resistance from here on, or the stronger waves knock him out
+# again by themselves while the test waits, and the later knock-outs it counts come early
+effect give @s minecraft:resistance 900 4 true
 
 @step back in the prep room, with the hotbar wish back in its slot, and the battle goes on
 # (for 3 seconds: then he is taken back into the arena, 5-battle-lost)
@@ -68,6 +74,9 @@ moddy apprentice a fire sword
 @wait 5t
 @end-repeat
 @assert execute if items entity @s hotbar.3 minecraft:paper
+@repeat 60 until execute if entity @e[tag=moddyarena_wave]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[tag=moddyarena_wave]
 # the wish fires in the battle that goes on: it makes the sword again (a kept thing made again)
 @key key.hotbar.4
