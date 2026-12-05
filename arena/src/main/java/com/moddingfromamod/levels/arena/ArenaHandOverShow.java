@@ -178,7 +178,7 @@ final class ArenaHandOverShow {
     }
 
     private static void tell(ServerPlayer p, String line, boolean first) {
-        p.displayClientMessage(Component.literal(line), true);
+        p.sendOverlayMessage(Component.literal(line));
         if (first) {
             p.sendSystemMessage(Component.literal(ArenaWords.handOverFirst()));
         }
@@ -196,7 +196,7 @@ final class ArenaHandOverShow {
             waiting.add(s.entity());
         }
         for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, box,
-                e -> e.getTags().contains(TAG) && !waiting.contains(e.getUUID()))) {
+                e -> e.entityTags().contains(TAG) && !waiting.contains(e.getUUID()))) {
             e.discard();
         }
     }

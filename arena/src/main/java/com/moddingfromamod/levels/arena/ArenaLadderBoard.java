@@ -69,7 +69,7 @@ final class ArenaLadderBoard {
         ArenaPlace.Box b = panel.ladderWordsBox();
         for (int cx = b.x0() >> 4; cx <= b.x1() >> 4; cx++) {
             for (int cz = b.z0() >> 4; cz <= b.z1() >> 4; cz++) {
-                if (!level.areEntitiesLoaded(ChunkPos.asLong(cx, cz))) {
+                if (!level.areEntitiesLoaded(ChunkPos.pack(cx, cz))) {
                     return;
                 }
             }
@@ -83,11 +83,11 @@ final class ArenaLadderBoard {
         Map<ArenaLadderLayout.Role, Display.TextDisplay> have = new EnumMap<>(ArenaLadderLayout.Role.class);
         int removed = 0;
         for (Display.TextDisplay e : level.getEntities(EntityTypeTest.forClass(Display.TextDisplay.class), box,
-                e -> e.getTags().contains(TAG))) {
+                e -> e.entityTags().contains(TAG))) {
             ArenaLadderLayout.Role role = roleOf(e);
             LadderSlot s = role == null ? null : slots.get(role);
             boolean inPlace = s != null && e.distanceToSqr(s.x(), s.y(), s.z()) < 1.0e-4
-                    && e.getTags().contains(sizeTag(s.scale()));
+                    && e.entityTags().contains(sizeTag(s.scale()));
             if (!inPlace || have.containsKey(role)) {
                 shown.remove(e.getUUID());
                 e.discard();
@@ -104,7 +104,7 @@ final class ArenaLadderBoard {
                         + nbt(s));
                 made++;
                 for (Display.TextDisplay n : level.getEntities(EntityTypeTest.forClass(Display.TextDisplay.class), box,
-                        n -> n.getTags().contains(roleTag(s.role())))) {
+                        n -> n.entityTags().contains(roleTag(s.role())))) {
                     shown.put(n.getUUID(), s.text());
                 }
             } else if (!s.text().equals(shown.get(e.getUUID()))) {
@@ -126,7 +126,7 @@ final class ArenaLadderBoard {
 
     private static ArenaLadderLayout.Role roleOf(Entity e) {
         for (ArenaLadderLayout.Role r : ArenaLadderLayout.Role.values()) {
-            if (e.getTags().contains(roleTag(r))) {
+            if (e.entityTags().contains(roleTag(r))) {
                 return r;
             }
         }

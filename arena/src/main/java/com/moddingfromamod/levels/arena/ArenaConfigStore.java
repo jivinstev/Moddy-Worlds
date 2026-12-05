@@ -28,7 +28,7 @@ public final class ArenaConfigStore extends SavedData {
             }));
 
     static final SavedDataType<ArenaConfigStore> TYPE =
-            new SavedDataType<>(ArenaMod.MODID + "_config", ArenaConfigStore::new, CODEC);
+            new SavedDataType<>(net.minecraft.resources.Identifier.fromNamespaceAndPath(ArenaMod.MODID, "config"), ArenaConfigStore::new, CODEC);
 
     private ArenaConfig config = ArenaConfig.EMPTY;
 

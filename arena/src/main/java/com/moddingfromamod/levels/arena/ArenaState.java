@@ -209,7 +209,7 @@ public final class ArenaState extends SavedData {
             return of(server);
         }
         SavedDataType<ArenaState> type = SITE_TYPES.computeIfAbsent(site,
-                s -> new SavedDataType<>(ArenaMod.MODID + "_place_" + s, ArenaState::new, CODEC));
+                s -> new SavedDataType<>(net.minecraft.resources.Identifier.fromNamespaceAndPath(ArenaMod.MODID, "place_" + s), ArenaState::new, CODEC));
         return server.overworld().getDataStorage().computeIfAbsent(type);
     }
 

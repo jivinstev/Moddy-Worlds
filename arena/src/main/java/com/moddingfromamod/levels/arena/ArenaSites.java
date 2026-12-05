@@ -50,7 +50,7 @@ public final class ArenaSites extends SavedData {
             }));
 
     static final SavedDataType<ArenaSites> TYPE =
-            new SavedDataType<>(ArenaMod.MODID + "_sites", ArenaSites::new, CODEC);
+            new SavedDataType<>(net.minecraft.resources.Identifier.fromNamespaceAndPath(ArenaMod.MODID, "sites"), ArenaSites::new, CODEC);
 
     private final List<String> names = new ArrayList<>();
 
