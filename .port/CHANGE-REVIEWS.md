@@ -145,3 +145,6 @@ commit_current). Written by the keep-current round driver; a union record.
 | `isle/core.lock` | 480289f02633446b653e35120866dee9f504c2c3 | a2089aba1c2ea6c8a65a18fe9d5ca1e72c35a797 | ok | jivinstev/Moddy-Worlds 26.1.2, round 2026-12-04 |
 | `isle/gradle.properties` | 171c503db30e889847e583d62a84ebdec09e29f6 | cd5e1afd5684d5468c34583b9cf18b2e8fd52ea8 | ok | jivinstev/Moddy-Worlds 26.1.2, round 2026-12-04 |
 | `isle/src/main/java/com/moddingfromamod/bank/WishBankService.java` | 215918c5c9466c5efcf9efa7df93202868e0a1ed | 947d82f384819cbf24e1780a2d20ad52b3c391ab | ok | jivinstev/Moddy-Worlds 26.1.2, round 2026-12-04 |
+| `.port/26.1.2/branch.properties` | db7af8b14bf43457ae2d6f8bdddca164ebb2df06 | 95d0582db3db17b0e6e9f5ae24fa657ddd6ae965 | ok | jivinstev/Moddy-Worlds 26.1.2, round 2026-12-04 |
+| `arena/core.lock` | 480289f02633446b653e35120866dee9f504c2c3 | 1160eb55687ec6bb0a177f7eff347e34183f61ff | ok | jivinstev/Moddy-Worlds 26.1.2, round 2026-12-04 |
+| `isle/core.lock` | 480289f02633446b653e35120866dee9f504c2c3 | 1160eb55687ec6bb0a177f7eff347e34183f61ff | ok | jivinstev/Moddy-Worlds 26.1.2, round 2026-12-04 |
