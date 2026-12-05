@@ -2,5 +2,5 @@
 # MMVU's weekly round re-pins it (layer-deps.py resolve --port-release, fork-branches.py ci --run), then runs tools/core-pins.py --write
 core_repo=jivinstev/ModdyTheWishWatch
 core_tag=moddingfromamod-1.0.23-mc1.21.10
-core_asset=moddingfromamod-1.0.23+mc1.21.10.jar
+core_asset=moddingfromamod-1.0.23%2Bmc1.21.10.jar
 core_sha256=8c8a4d73b3a2bfc6b7171190853b871f382918e7310440e1c93c339255ae538b
