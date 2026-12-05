@@ -365,9 +365,9 @@ prefix), `tools/play.sh` is the supported way to install the core and one or mor
 | 1.21.8 | [`neoforge-1.21.8`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.8) | [`isle-0.1.8-mc1.21.8`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc1.21.8) (pre-release) | head |
 | 1.21.10 | [`neoforge-1.21.10`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.10) | [`isle-0.1.8-mc1.21.10`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc1.21.10) (pre-release) | not done |
 | 1.21.11 | [`neoforge-1.21.11`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.11) | [`isle-0.1.8-mc1.21.11`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc1.21.11) (pre-release) | not done |
-| 26.1.2 | [`neoforge-26.1.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.1.2) | [`arena-0.1.6-mc26.1.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/arena-0.1.6-mc26.1.2) (pre-release) | not done |
-| 26.2 | [`neoforge-26.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.2) | [`arena-0.1.6-mc26.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/arena-0.1.6-mc26.2) (pre-release) | not done |
-| 26.3 | [`neoforge-26.3`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.3) | [`arena-0.1.6-mc26.3`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/arena-0.1.6-mc26.3) (pre-release) | not done |
+| 26.1.2 | [`neoforge-26.1.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.1.2) | [`isle-0.1.8-mc26.1.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc26.1.2) (pre-release) | not done |
+| 26.2 | [`neoforge-26.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.2) | [`isle-0.1.8-mc26.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc26.2) (pre-release) | not done |
+| 26.3 | [`neoforge-26.3`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.3) | [`arena-0.1.9-mc26.3`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/arena-0.1.9-mc26.3) (pre-release) | not done |
 
 Known issues: [`.port/KNOWN-ISSUES.json` on `neoforge-1.21.8`](https://github.com/jivinstev/Moddy-Worlds/blob/neoforge-1.21.8/.port/KNOWN-ISSUES.json)
 <!-- ports:end -->
