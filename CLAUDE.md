@@ -75,4 +75,4 @@ restarted the machine and lost the work. So:
   playtest there uses that commit's core, built from source, and is never released. A RELEASE pin
   (`tools/core-pins.py --set`) is what the release line builds and releases against; there `core-commit.lock` keeps an
   empty `core_commit`. `CORE_PIN=release` builds against the release pin anywhere.
-- **Work lands on `main`.** `neoforge-1.21.8` is the release branch: `main` plus port-only commits (the Port CI workflows, `.port/`, the README Ports block). `release-line.yml` refuses any other commit not on `main`.
+- **Work lands on `main`.** `neoforge-1.21.8` is the release branch: `main` plus port-only commits (the Port CI workflows, `.port/`, each world's release pin `<world>/core.lock`, the README Ports block). `release-line.yml` refuses any other commit not on `main`.
