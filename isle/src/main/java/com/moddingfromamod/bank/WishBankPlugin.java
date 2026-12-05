@@ -29,6 +29,16 @@ public final class WishBankPlugin implements ModdyPlugin {
     @Override
     public void register(Plugins plugins) {
         plugins.add(WishCharge.class, CHARGE);
+        // the bank's book is re-read after a server re-keys a player's id (the server moves its file itself)
+        plugins.add(com.moddingfromamod.store.PlayerRekey.class, new com.moddingfromamod.store.PlayerRekey() {
+            @Override
+            public void reload(net.minecraft.server.MinecraftServer server) {
+                var book = WishBankService.book();
+                if (book != null) {
+                    book.store().load();
+                }
+            }
+        });
     }
 
     /** The bank's charge, for the Isle's world module to hand out as its own ({@code WorldModule.charge}, #2750). */
@@ -104,11 +114,6 @@ public final class WishBankPlugin implements ModdyPlugin {
         @Override
         public boolean refusesAtSubmit(ServerPlayer player, boolean distress, String text, boolean recipe) {
             return WishBankService.refusesAtSubmit(player, distress, text, recipe);
-        }
-
-        @Override
-        public void waiveIfEmpty(ServerPlayer player, UUID wishId) {
-            WishBankService.waiveIfEmpty(player, wishId);
         }
 
         @Override
