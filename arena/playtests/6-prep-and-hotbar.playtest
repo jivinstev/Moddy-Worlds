@@ -1,6 +1,6 @@
 # Moddy Arena: the prep phase and a battle's wishes. In prep, an Apprentice make from the prep room lands in the arena
-# ahead of him; an Apprentice item (a Fire Sword, a Builder make) is put
-# on his hotbar from its own page in My wishes (his watch, then the page's "Add to hotbar" tile), and shows there with
+# ahead of him; an Apprentice item (a Fire Sword, a Builder make, made in the arena) is put
+# on his hotbar from his Wish Bag (his watch, then My Wish Bag: a copy of its wish to a hotbar slot), and shows there with
 # the Moddy badge. In the battle the hotbar makes it again with one click, a second click at once is refused with the
 # seconds left, and a new make is refused with the arena's words. He wins the battle with that sword. After the battle
 # the wish is still on his hotbar and new makes work again. No model anywhere: the Apprentice's local matcher offers
@@ -46,13 +46,19 @@ moddy apprentice a stone well
 teleport @s 0.5 64 21.5 180 0
 @wait 1s
 
-@step an Apprentice sword in the prep room
+@step an Apprentice sword, made standing in the arena
+# a sword made in the prep room is only the real item (handed over); made in the arena it lands and its wish goes in
+# his Wish Bag, where the hotbar wish now comes from (the core's Wish Bag replaced My wishes and its "Add to hotbar")
+teleport @s 0.5 64 14.5 180 12
+@wait 2s
 moddy apprentice a fire sword
 @expect screen Container within 10s
 @click slot 0
-@expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
+@expect chat /Fire Sword( [0-9]+)? is in your Wish Bag now/ within 60s
 @wait 3s
 @assert execute if items entity @s hotbar.2 *
+teleport @s 0.5 64 21.5 180 0
+@wait 1s
 @shot the-sword
 
 @step into the arena
@@ -71,28 +77,24 @@ moddy apprentice a fire sword
 @assert execute if entity @s[z=-15,dz=30]
 @shot in-the-arena
 
-@step the Fire Sword goes on his hotbar from its page
-# his watch, My wishes, the Fire Sword (one of his makes: its page opens), "Add to hotbar": the core puts its hotbar
-# wish in the first empty slot (slot 4: the watch, the Wish Bag and the sword are in the first three)
+@step the Fire Sword goes on his hotbar from his Wish Bag
+# his watch, My Wish Bag, the Fire Sword's wish: he takes a copy and puts it in hotbar slot 4 (menu slot 84 of the
+# bag's 9x6 chest; the watch, the Wish Bag and the sword are in the first three). The core's thing page and its "Add to
+# hotbar" tile are gone: the Wish Bag replaced My wishes.
 @key key.hotbar.1
 @key key.use
 @expect screen /make a wish/ within 10s
-@click button "My wishes"
-@expect screen My wishes within 10s
-@shot my-wishes
-@click item "Fire Sword"
-@expect screen Fire Sword within 10s
-@wait 1s
-@shot its-page
-@click item "Add to hotbar"
-@expect chat On your hotbar, slot 4 within 10s
+@click button "My Wish Bag"
+@expect screen Wish Bag within 10s
+@shot my-wish-bag
+@click item "Wish: Fire Sword"
+@wait 5t
+@click slot 84
 @wait 1s
 @assert execute if items entity @s hotbar.3 minecraft:paper
 # the Moddy badge: the hotbar wish wears Moddy's own hotbar model
 @assert execute if items entity @s hotbar.3 minecraft:paper[minecraft:item_model="wishpack:hotbar"]
-# every screen closed (the page, and the watch it came from)
-@key key.keyboard.escape
-@wait 10t
+# the bag closed
 @key key.keyboard.escape
 @wait 10t
 @expect screen none within 3s
