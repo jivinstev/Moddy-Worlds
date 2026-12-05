@@ -28,16 +28,24 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * difficulty, waves AND size, are kept by difficulty and waves, each player's best at each ({@link
  * ArenaChampions#migrate}). A record without them reads them as the defaults (5 waves, no champions), and everything
  * else in it is kept. A saved difficulty this jar does not know reads as the default too, and the log says so.
+ * Version 5 added who has been told the prep room's hand-over ({@code handOverTold}, {@link ArenaHandOver}): a record
+ * without it reads as nobody told yet. Version 6 added where the place stands (its built record's {@code ox}, {@code
+ * oz}, Moddy-Worlds#58): a record without them is a place centred on (0, 0), where every place stood before.
  */
 public final class ArenaState extends SavedData {
 
-    /** The built sizes: arenaSize, prepSize, wallHeight, floorY. */
-    private record Built(int arenaSize, int prepSize, int wallHeight, int floorY) {
+    /**
+     * The built sizes: arenaSize, prepSize, wallHeight, floorY, and the arena's centre (ox, oz). A record saved before
+     * a place could stand anywhere has no ox/oz and reads as (0, 0); a place at (0, 0) saves none, as before.
+     */
+    private record Built(int arenaSize, int prepSize, int wallHeight, int floorY, int ox, int oz) {
         static final Codec<Built> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.fieldOf("arenaSize").forGetter(Built::arenaSize),
                 Codec.INT.fieldOf("prepSize").forGetter(Built::prepSize),
                 Codec.INT.fieldOf("wallHeight").forGetter(Built::wallHeight),
-                Codec.INT.fieldOf("floorY").forGetter(Built::floorY)).apply(i, Built::new));
+                Codec.INT.fieldOf("floorY").forGetter(Built::floorY),
+                Codec.INT.optionalFieldOf("ox", 0).forGetter(Built::ox),
+                Codec.INT.optionalFieldOf("oz", 0).forGetter(Built::oz)).apply(i, Built::new));
     }
 
     /** One champion entry, as saved. */
@@ -56,9 +64,10 @@ public final class ArenaState extends SavedData {
 
     /**
      * This record's version: 2 added the panel's settings, 3 the number of waves and the champions, 4 dropped the
-     * monsters size (from the settings and the champions' keys).
+     * monsters size (from the settings and the champions' keys), 5 added who has been told the hand-over, 6 where the
+     * place stands (ox, oz).
      */
-    static final int VERSION = 4;
+    static final int VERSION = 6;
 
     static final Codec<ArenaState> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("v", 1).forGetter(s -> VERSION),
@@ -71,7 +80,9 @@ public final class ArenaState extends SavedData {
             Codec.STRING.optionalFieldOf("difficulty").forGetter(s -> Optional.of(s.settings.difficulty().id())),
             Codec.INT.optionalFieldOf("waveCount").forGetter(s -> Optional.of(s.settings.waves())),
             ENTRY.listOf().optionalFieldOf("champions", List.of()).forGetter(s -> s.champions),
-            Codec.LONG.optionalFieldOf("runs", 0L).forGetter(s -> s.runs))
+            Codec.LONG.optionalFieldOf("runs", 0L).forGetter(s -> s.runs),
+            UUIDUtil.STRING_CODEC.listOf().optionalFieldOf("handOverTold", List.of())
+                    .forGetter(s -> new ArrayList<>(s.handOverTold)))
             .apply(i, ArenaState::new));
 
     static final SavedDataType<ArenaState> TYPE =
@@ -80,6 +91,8 @@ public final class ArenaState extends SavedData {
     private Built built;
     private final Set<UUID> arrived = new LinkedHashSet<>();
     private final Set<String> upgrades = new LinkedHashSet<>();
+    /** Who has read the hand-over's longer line (the difference between a wish and an item). */
+    private final Set<UUID> handOverTold = new LinkedHashSet<>();
     private boolean battleOn;
     private ArenaSettings settings = ArenaSettings.DEFAULT;
     /** The version this record was read as (1 for one saved before the panel), for the log. */
@@ -95,7 +108,7 @@ public final class ArenaState extends SavedData {
 
     private ArenaState(int v, Optional<Built> built, List<UUID> arrived, List<String> upgrades, boolean battleOn,
                        Optional<String> difficulty, Optional<Integer> waveCount,
-                       List<ArenaChampions.Entry> champions, long runs) {
+                       List<ArenaChampions.Entry> champions, long runs, List<UUID> handOverTold) {
         this.readVersion = v;
         this.built = built.orElse(null);
         this.arrived.addAll(arrived);
@@ -104,6 +117,7 @@ public final class ArenaState extends SavedData {
         this.settings = ArenaSettings.of(difficulty.orElse(null), waveCount.orElse(null));
         this.champions = List.copyOf(v < 4 ? ArenaChampions.migrate(champions) : champions);
         this.runs = runs;
+        this.handOverTold.addAll(handOverTold);
         if (difficulty.isPresent() && ArenaDifficulty.byId(difficulty.get()) == null) {
             unknownDifficulty = difficulty.get();
         }
@@ -185,26 +199,49 @@ public final class ArenaState extends SavedData {
         return server.overworld().getDataStorage().computeIfAbsent(TYPE);
     }
 
+    /** One record per built-on-demand arena (Moddy-Worlds#58): {@code data/moddyarena_place_<name>.dat}. */
+    private static final java.util.Map<String, SavedDataType<ArenaState>> SITE_TYPES =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The record of the arena {@code site}; {@code main} is the arena world's own, {@link #of(MinecraftServer)}. */
+    static ArenaState of(MinecraftServer server, String site) {
+        if (site == null || site.equals(ArenaSiteRules.MAIN)) {
+            return of(server);
+        }
+        SavedDataType<ArenaState> type = SITE_TYPES.computeIfAbsent(site,
+                s -> new SavedDataType<>(net.minecraft.resources.Identifier.fromNamespaceAndPath(ArenaMod.MODID, "place_" + s), ArenaState::new, CODEC));
+        return server.overworld().getDataStorage().computeIfAbsent(type);
+    }
+
     /** The place as it was built here, or null when nothing has been built yet (or the record is unreadable). */
     ArenaPlace built() {
         if (built == null) {
             return null;
         }
         try {
-            return new ArenaPlace(built.arenaSize, built.prepSize, built.wallHeight, built.floorY);
+            return new ArenaPlace(built.arenaSize, built.prepSize, built.wallHeight, built.floorY, built.ox, built.oz);
         } catch (IllegalArgumentException e) {
             return null;
         }
     }
 
     void markBuilt(ArenaPlace p) {
-        built = new Built(p.arenaSize(), p.prepSize(), p.wallHeight(), p.floorY());
+        built = new Built(p.arenaSize(), p.prepSize(), p.wallHeight(), p.floorY(), p.ox(), p.oz());
         setDirty();
     }
 
     /** Records his first arrival; true when it was his first. */
     boolean arrive(UUID player) {
         boolean first = arrived.add(player);
+        if (first) {
+            setDirty();
+        }
+        return first;
+    }
+
+    /** Records that he was told the hand-over's longer line; true the first time (say it then, and only then). */
+    boolean tellHandOver(UUID player) {
+        boolean first = handOverTold.add(player);
         if (first) {
             setDirty();
         }
