@@ -51,6 +51,27 @@ public final class IslePlugin implements ModdyPlugin {
             }
         });
         plugins.add(ChildBranch.class, IslePlugin::islandBranch);
+        plugins.add(com.moddingfromamod.store.PlayerRekey.class, new IslandRekey());   // a re-keyed player's island
+    }
+
+    /** A player's island moves with him when a server re-keys his id (the core's {@code PlayerRekey} hook). */
+    static final class IslandRekey implements com.moddingfromamod.store.PlayerRekey {
+        @Override
+        public java.util.Set<String> ownFiles() {
+            return IslandService.live() == null ? java.util.Set.of() : java.util.Set.of(IslandStore.FILE);
+        }
+
+        @Override
+        public boolean holdsAnythingOf(java.util.UUID old) {
+            IslandService isle = IslandService.live();
+            return isle != null && isle.holdsAnythingOf(old);
+        }
+
+        @Override
+        public java.util.Set<String> rekey(java.util.UUID old, java.util.UUID key) {
+            IslandService isle = IslandService.live();
+            return isle != null && isle.rekey(old, key) ? java.util.Set.of(IslandStore.FILE) : java.util.Set.of();
+        }
     }
 
     /** START OVER (#2179): a fresh island. Bare asks first (a dialog); its button runs `confirm`. */

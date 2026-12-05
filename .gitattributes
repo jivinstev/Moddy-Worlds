@@ -1,0 +1,3 @@
+# core-commit.lock: main's commit pin on the core. The release line keeps its own copy (core_commit empty) on every
+# merge of main; tools/cloud-setup.sh sets the 'ours' merge driver (git config merge.ours.driver true).
+core-commit.lock merge=ours
