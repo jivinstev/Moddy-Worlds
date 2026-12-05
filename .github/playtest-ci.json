@@ -75,7 +75,7 @@
     },
     "isle-real-wish": {
       "playtests": [
-        "isle/playtests/11m-ladder-magician-muse.playtest"
+        "isle/playtests/11-magician-on-the-isle.playtest"
       ],
       "versions": [
         "1.21.8"
