@@ -42,6 +42,9 @@ moddy wishes
 @click item /Use my Claude subscription|Use API keys/
 @expect chat /the magician is on/ within 600s
 @wait 2s
+# the Magician check grants one real test wish as him, and the Isle's bank charges it like any wish (by design)
+moddy wishes
+@expect chat Your wishes: 9/10 within 10s
 @shot magician-on
 
 @step a wish from the Isle's guide: some oak planks, one wish from his bank
@@ -55,7 +58,7 @@ moddy wishes
 @wait 3s
 @assert execute if items entity @s container.* minecraft:oak_planks
 moddy wishes
-@expect chat Your wishes: 9/10 within 10s
+@expect chat Your wishes: 8/10 within 10s
 @shot planks
 
 @step a big gift, kept modest: at most one stack
@@ -71,7 +74,7 @@ moddy wishes
 execute store result score #cobble pt run clear @s minecraft:cobblestone 0
 @assert execute if score #cobble pt matches 1..64
 moddy wishes
-@expect chat Your wishes: 8/10 within 10s
+@expect chat Your wishes: 7/10 within 10s
 @shot cobblestone
 
 @step a wish the Isle refuses, said and free: make it night
@@ -87,7 +90,7 @@ moddy wishes
 execute store result score #time pt run time query daytime
 @assert execute if score #time pt matches 5000..7000
 moddy wishes
-@expect chat Your wishes: 8/10 within 10s
+@expect chat Your wishes: 7/10 within 10s
 @shot refused
 
 @step a guide wish typed with /wish: two cows
@@ -96,5 +99,5 @@ wish two cows
 @wait 3s
 @assert execute if entity @e[type=minecraft:cow,distance=..24]
 moddy wishes
-@expect chat Your wishes: 7/10 within 10s
+@expect chat Your wishes: 6/10 within 10s
 @shot cows
