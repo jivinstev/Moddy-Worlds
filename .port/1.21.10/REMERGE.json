@@ -65,22 +65,6 @@
    "source": "authors"
   },
   {
-   "overlay": "arena/src/main/java/com/moddingfromamod/levels/arena/ArenaMod.java",
-   "digest": "0fc59f6be14412aa7d9215be7c53444534928fe9ede900759e621a9c53f8412d",
-   "reason": "a conflict with 1.21.10's own change: kept as 1.21.10 had it, a default decision",
-   "since": "fea5831d1516..0fe950a9a213",
-   "from": "fea5831d1516ee87929b1265e19334141ad11337",
-   "to": "0fe950a9a213d4f4bfdfa93f23cd5af372c87cd7",
-   "diff": "diff --git a/arena/src/main/java/com/moddingfromamod/levels/arena/ArenaMod.java b/arena/src/main/java/com/moddingfromamod/levels/arena/ArenaMod.java\nindex 181fff5..fb577a0 100644\n--- a/arena/src/main/java/com/moddingfromamod/levels/arena/ArenaMod.java\n+++ b/arena/src/main/java/com/moddingfromamod/levels/arena/ArenaMod.java\n@@ -19,6 +19,22 @@ public final class ArenaMod {\n \n     public ArenaMod(IEventBus modBus) {\n         LevelPacks.register(modBus, LEVEL);\n+        // a player's dropped things are his: kept by the arena's tidying (in an arena world only; ArenaModule)\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ArenaModule::onDrops);\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ArenaModule::onExperience);\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ArenaModule::onToss);\n+        // a wished creature is on the players' side in the arena: it never hurts or targets one there\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ArenaModule::onIncomingDamage);\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ArenaModule::onChangeTarget);\n+        // a fighter knocked out in a battle comes back in the prep room, only while the battle is on (Moddy-Worlds#60)\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ArenaSites::onRespawnPosition);\n+        // arenas built with /moddy arena create, in any world (Moddy-Worlds#58): opened, ticked and closed here\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(\n+                (net.neoforged.neoforge.event.server.ServerStartedEvent e) -> ArenaSites.started(e.getServer()));\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(\n+                (net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> ArenaSites.tick());\n+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(\n+                (net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> ArenaSites.stopped());\n         if (FMLEnvironment.dist.isClient()) {\n             LevelWorldType.register(LEVEL);\n         }\n",
-   "id": "a97751f54134",
-   "class": "authors-fix",
-   "escalate": false,
-   "default": "take the authors' change through the rows, our change re-applied around it",
-   "choice": "patch",
-   "reasoning": "their fix, adapted through the rows (the authors' design intent)",
-   "source": "authors"
-  },
-  {
    "overlay": "isle/core.lock",
    "digest": "4152ea589a9245a18e4f74e81a768280c09cbb77e635597cf2311e3d8a883c57",
    "reason": "a conflict with 1.21.10's own change: kept as 1.21.10 had it, a default decision",
