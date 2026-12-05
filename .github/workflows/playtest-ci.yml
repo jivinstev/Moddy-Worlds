@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TAG: ${{ inputs.tag || github.event.release.tag_name || 'isle-0.1.8-mc1.21.8' }}   # TEMPORARY default
+  TAG: ${{ inputs.tag || github.event.release.tag_name || 'arena-0.1.9-mc1.21.8' }}   # TEMPORARY default
   KIT_REPO: jivinstev/mc-mod-version-upgrade
   KIT_REF: 96f9fc2cdf0b4ac7113c1e0c550220324917fc8e
   MESA_VERSION: 26.2.4          # the kit's windows.yml Gate C pin
