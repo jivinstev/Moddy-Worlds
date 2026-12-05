@@ -1,4 +1,4 @@
-# Port CI: proves this unofficial port builds, loads and runs, and publishes the JAR on a version tag.
+# Port CI: proves this mod builds, loads and runs, and publishes the JAR on a version tag.
 #
 # Installed by tools/port-ci.py into a fork's port branch, as a commit of its own so it can be dropped if
 # the port is ever offered upstream. It runs the author's own build, then the same gates the port was held
@@ -158,12 +158,12 @@ jobs:
         run: echo "PORT_CACHE_BEFORE=$(find ~/.gradle/caches/modules-2/files-2.1 -type f 2>/dev/null | wc -l)" >> "$GITHUB_ENV"
       - name: Software OpenGL for the client gate
         run: sudo apt-get update && sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri
-      - name: moddingfromamod 1.0.9 from the moddingfromamod-1.0.9-mc26.1.2 release into mavenLocal (pinned by sha256)
+      - name: moddingfromamod 1.0.23-mc26.1.2 from the moddingfromamod-1.0.23-mc26.1.2 release into mavenLocal (pinned by sha256)
         run: |
-          mkdir -p "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.9"
-          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.9/moddingfromamod-1.0.9.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.9-mc26.1.2/moddingfromamod-1.0.9+mc26.1.2.jar"
-          echo "ca68a3b580a82d41973cb97bf98919df2f518fc458dbf395d0dd1c3fe12390e7  $HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.9/moddingfromamod-1.0.9.jar" | sha256sum -c -
-          echo '<project><modelVersion>4.0.0</modelVersion><groupId>com.moddingfromamod</groupId><artifactId>moddingfromamod</artifactId><version>1.0.9</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.9/moddingfromamod-1.0.9.pom"
+          mkdir -p "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2"
+          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2/moddingfromamod-1.0.23-mc26.1.2.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.23-mc26.1.2/moddingfromamod-1.0.23%2Bmc26.1.2.jar"
+          echo "32c20a66846167a14462e9ac767a37c9dbb1f0f7caff7a142bb0249781d9aef6  $HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2/moddingfromamod-1.0.23-mc26.1.2.jar" | sha256sum -c -
+          echo '<project><modelVersion>4.0.0</modelVersion><groupId>com.moddingfromamod</groupId><artifactId>moddingfromamod</artifactId><version>1.0.23-mc26.1.2</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2/moddingfromamod-1.0.23-mc26.1.2.pom"
       - name: Dependent gate -- candidate dependency jars instead of the pinned ones (dep_override)
         if: ${{ inputs.dep_override }}
         env:
@@ -442,8 +442,8 @@ jobs:
             exit 1
           fi
           {
-            echo "**Unofficial port** of the original to NeoForge 26.1.2.130 (Minecraft 26.1.2)."
-            echo "Same licence and credits as the original; not an official release by the author."
+            echo "**moddyisle** for NeoForge 26.1.2.130 (Minecraft 26.1.2), built by this repository's own CI."
+            echo "Same licence and credits as the source in this repository."
             echo
             for e in full minimal; do
               cat "logs/gate-logs-isle-$e/gates.md" 2>/dev/null || echo "(gate summary for the $e environment missing)"
@@ -459,7 +459,7 @@ jobs:
             n=$(basename "$d"); cp "${d}gates.md" "gate-assets/gates-${n#gate-logs-isle-}.md"; gates+=("gate-assets/gates-${n#gate-logs-isle-}.md")
           done
           gh release create "$TAG" jars/*.jar ${gates[@]+"${gates[@]}"} --repo "${{ github.repository }}" --prerelease \
-            --title "$TAG (unofficial NeoForge 26.1.2.130 (Minecraft 26.1.2) port)" --notes-file notes.md --target "${{ github.sha }}"
+            --title "$TAG (NeoForge 26.1.2.130 (Minecraft 26.1.2))" --notes-file notes.md --target "${{ github.sha }}"
 
   promote:
     # A person played this pre-release: make it a full Release. Inputs reach the script only through env, never
