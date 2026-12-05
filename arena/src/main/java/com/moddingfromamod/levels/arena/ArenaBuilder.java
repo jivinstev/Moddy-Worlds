@@ -42,11 +42,13 @@ final class ArenaBuilder {
             case PANEL_SELECT -> Blocks.CONCRETE.lightBlue().defaultBlockState();
             case PANEL_START -> Blocks.CONCRETE.lime().defaultBlockState();
             // the Champions board on the prep room's back wall
-            case CHAMPIONS_BOARD -> Blocks.CONCRETE.black().defaultBlockState();
+            case CHAMPIONS_BOARD, LADDER_BOARD -> Blocks.CONCRETE.black().defaultBlockState();
             // the base the place stands on: ground round it, a layer a blast can break, bedrock under that
             case GROUND -> Blocks.GRASS_BLOCK.defaultBlockState();
             case BASE_FILL -> Blocks.STONE.defaultBlockState();
             case BASE_BEDROCK -> Blocks.BEDROCK.defaultBlockState();
+            // the hand-over spot in the prep room's floor, where a finished make shows before it goes to him
+            case HAND_OVER_SPOT -> Blocks.GOLD_BLOCK.defaultBlockState();
             // on the board to its north, facing into the prep room
             case SELECT_BUTTON, START_BUTTON -> Blocks.STONE_BUTTON.defaultBlockState()
                     .setValue(ButtonBlock.FACE, AttachFace.WALL).setValue(ButtonBlock.FACING, Direction.SOUTH);
@@ -194,6 +196,46 @@ final class ArenaBuilder {
             }
         }
         return set;
+    }
+
+    /**
+     * Adds the wish ladder board to a place built before it (its west wall's glass beside the control panel turned to
+     * the board), only where that glass still stands as built; -1 (nothing set) when something else stands there.
+     */
+    static int addLadderBoard(ServerLevel level, ArenaPlace place) {
+        Box b = place.panel().ladderBoard();
+        for (int z = b.z0(); z <= b.z1(); z++) {
+            for (int y = b.y0(); y <= b.y1(); y++) {
+                BlockState now = level.getBlockState(new BlockPos(b.x0(), y, z));
+                if (!now.is(Blocks.GLASS) && !now.is(Blocks.CONCRETE.black())) {
+                    return -1;
+                }
+            }
+        }
+        int set = 0;
+        for (int z = b.z0(); z <= b.z1(); z++) {
+            for (int y = b.y0(); y <= b.y1(); y++) {
+                set += put(level, new BlockPos(b.x0(), y, z), ArenaPlace.Kind.LADDER_BOARD, Block.UPDATE_ALL) ? 1 : 0;
+            }
+        }
+        return set;
+    }
+
+    /**
+     * Sets the hand-over spot in the prep room's floor ({@link ArenaPlace#handOverSpot}), only where the floor is still
+     * as built (oak planks) or is the spot already: the blocks set (0 or 1), or -1 when something else stands there.
+     */
+    static int addHandOverSpot(ServerLevel level, ArenaPlace place) {
+        int[] h = place.handOverSpot();
+        BlockPos at = new BlockPos(h[0], h[1], h[2]);
+        BlockState now = level.getBlockState(at);
+        if (now.is(Blocks.GOLD_BLOCK)) {
+            return 0;
+        }
+        if (!now.is(Blocks.OAK_PLANKS)) {
+            return -1;
+        }
+        return put(level, at, ArenaPlace.Kind.HAND_OVER_SPOT, Block.UPDATE_ALL) ? 1 : 0;
     }
 
     /** Puts back the floor under the world spawn (the arrival spot) if it is missing; true when it was. */

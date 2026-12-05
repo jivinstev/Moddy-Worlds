@@ -1096,7 +1096,7 @@ final class ArenaBattle {
 
     /** A champion waiting for its design: it arrives last, once the design is made, or as its stand-in at the deadline. */
     private record Held(ArenaWishedWaves.Plan plan, int[] spot, com.moddingfromamod.world.WorldWishes.Limits limits,
-                        Consumer<LivingEntity> arrived, long deadline) {
+                        java.util.function.Consumer<LivingEntity> arrived, long deadline) {
     }
 
     private final List<Held> held = new ArrayList<>();
@@ -1243,7 +1243,7 @@ final class ArenaBattle {
         int waiting = 0;
         for (ArenaWishedWaves.Plan plan : wished.plan(wave, cleared, picks)) {
             int[] s = spots.get(i++);
-            Consumer<LivingEntity> arrived = m -> {
+            java.util.function.Consumer<LivingEntity> arrived = m -> {
                 markWave(m);
                 if (plan.champion()) {
                     m.addTag(CHAMPION_TAG);
