@@ -55,6 +55,8 @@ moddy wishes
 @type "some oak planks"
 @click button "Make my wish"
 @expect chat /It's here/ within 300s
+# the wish's last words: until they are said, the next wish waits for this one to settle
+@expect chat /wishes left/ within 60s
 @wait 3s
 @assert execute if items entity @s container.* minecraft:oak_planks
 moddy wishes
@@ -69,6 +71,8 @@ moddy wishes
 @type "ten stacks of cobblestone"
 @click button "Make my wish"
 @expect chat /It's here/ within 300s
+# the wish's last words: until they are said, the next wish waits for this one to settle
+@expect chat /wishes left/ within 60s
 @wait 3s
 # read: how much cobblestone he holds (clear with a count of 0 removes nothing)
 execute store result score #cobble pt run clear @s minecraft:cobblestone 0
@@ -96,6 +100,8 @@ moddy wishes
 @step a guide wish typed with /wish: two cows
 wish two cows
 @expect chat /It's here/ within 300s
+# the wish's last words: until they are said, the next wish waits for this one to settle
+@expect chat /wishes left/ within 60s
 @wait 3s
 @assert execute if entity @e[type=minecraft:cow,distance=..24]
 moddy wishes
