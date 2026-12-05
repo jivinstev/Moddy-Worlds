@@ -1,9 +1,9 @@
 # Moddy Arena: the break between two waves. Before the battle he makes a house in the arena (a wish that changes the
-# arena) and a Fire Sword he puts on his hotbar. He sets WAVES to 10 and starts a battle. When a wave is cleared there
+# arena) and a Fire Sword. He sets WAVES to 10 and starts a battle. When a wave is cleared there
 # is a break: the boss bar counts it down (15 seconds after a wave, 45 after the boss wave), the board's start button
 # reads READY and its state line is the break's timer, and the arena mends itself: the house is gone, a hole in the
 # floor is filled, an arrow left lying is tidied, and a creature in it stays. Pressing READY ends the break in 3
-# seconds. In the longer break after the boss wave he changes his hotbar from My wishes (the house goes on it), presses
+# seconds. In the longer break after the boss wave he changes his hotbar from his Wish Bag (the house goes on it), presses
 # READY, and the house's hotbar wish fires in the next wave.
 # Each wave takes him into the arena and shuts the gate behind him; in each break the gate is open and he is back at the
 # board (by command, to keep it short) to press READY. A resistance effect keeps him on his feet; the monsters are not
@@ -56,24 +56,14 @@ teleport @s 0.5 64 19.5 180 0
 teleport @s 0.5 64 21.5 180 12
 @wait 10t
 
-@step a Fire Sword, on his hotbar from its page
+@step a Fire Sword, in his inventory
+# the core's thing page and its "Add to hotbar" tile are gone (the Wish Bag replaced My wishes); a sword made in the
+# prep room is the real item, handed over, so it stays the real item here
 moddy apprentice a fire sword
 @expect screen Container within 10s
 @click slot 0
 @expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
 @wait 2s
-@key key.hotbar.1
-@key key.use
-@expect screen /make a wish/ within 10s
-@click button "My wishes"
-@expect screen My wishes within 10s
-@click item "Fire Sword"
-@expect screen Fire Sword within 10s
-@click item "Add to hotbar"
-@expect chat On your hotbar, slot 4 within 10s
-@wait 1s
-@key key.keyboard.escape
-@wait 10t
 @key key.keyboard.escape
 @wait 10t
 @expect screen none within 3s
@@ -201,7 +191,7 @@ kill @e[tag=moddyarena_wave]
 @wait 1s
 @shot the-longer-break
 
-@step in the break he changes his hotbar: the house goes on it from My wishes
+@step in the break he changes his hotbar: the house goes on it from his Wish Bag
 # the boss wave took him into the arena, just inside the gate; he goes back to the prep room (by command) and turns
 # from the board, or his click opens the gate or presses READY instead of his watch
 teleport @s 0.5 64 19.5 0 30
@@ -211,16 +201,15 @@ teleport @s 0.5 64 19.5 0 30
 @key key.hotbar.1
 @key key.use
 @expect screen /make a wish/ within 10s
-@click button "My wishes"
-@expect screen My wishes within 10s
+# the house made in the arena is a wish in his Wish Bag (the core's Wish Bag replaced My wishes and its "Add to
+# hotbar" tile): he takes a copy from the bag and puts it in hotbar slot 5 (menu slot 85 of the bag's 9x6 chest)
+@click button "My Wish Bag"
+@expect screen Wish Bag within 10s
 @click item "Cozy House"
-@expect screen Cozy House within 10s
-@click item "Add to hotbar"
-@expect chat On your hotbar, slot 5 within 10s
+@wait 5t
+@click slot 85
 @wait 1s
 @assert execute if items entity @s hotbar.4 minecraft:paper
-@key key.keyboard.escape
-@wait 10t
 @key key.keyboard.escape
 @wait 10t
 @expect screen none within 3s
