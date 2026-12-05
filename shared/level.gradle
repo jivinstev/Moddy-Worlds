@@ -61,7 +61,11 @@ def m2Jars = coreVersion ? [coreVersion, "${coreVersion}${coreTagSuffix}".toStri
     new File(System.getProperty('user.home'),
             ".m2/repository/${coreGa.replace(':', '/').replace('.', '/')}/${v}/moddingfromamod-${v}.jar")
 }.findAll { it.isFile() } : []
-def m2Jar = depOverride.contains(coreGa) ? m2Jars.max { it.lastModified() } : (m2Jars ? m2Jars[0] : null)
+// Without the override, the candidate holding the pinned bytes wins: on one machine a <version> left by another
+// Minecraft version's build (its own core jar, the same core version) must not shadow this version's
+// <version>-mc<minecraft>.
+def m2Jar = depOverride.contains(coreGa) ? m2Jars.max { it.lastModified() } :
+        (m2Jars.find { digestOf(it, 'SHA-256') == lock.core_sha256 } ?: (m2Jars ? m2Jars[0] : null))
 if (depOverride.contains(coreGa) && m2Jar == null && !project.hasProperty('coreJar')) {
     throw new GradleException("${levelId}: PORT_CI_DEP_OVERRIDE names ${coreGa}, but mavenLocal holds no candidate under " +
             "${coreVersion} or ${coreVersion}${coreTagSuffix} (core.lock's ${lock.core_tag}): refusing to build against " +
