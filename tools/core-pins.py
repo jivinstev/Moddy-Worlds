@@ -260,10 +260,36 @@ def in_range(version, spec):
 
 
 # ── --check / --write ────────────────────────────────────────────────────────────────────────────────────────────────
+def mod_off(world, root=ROOT):
+    """The .port/<mc>/mods-off.txt line (its note) that turns the world off at its own minecraft_version, or None.
+    MMVU's format (tools/rung-off.py): `<world>  # why` or `<world> until modrinth:<project>@<loader> ...  # why`, as
+    .github/workflows/ci.yml and release.yml read it. MMVU renders no Port CI workflow for a world that is off."""
+    mc = read_props(pathlib.Path(root) / world / "gradle.properties").get("minecraft_version", "")
+    f = pathlib.Path(root) / ".port" / mc / "mods-off.txt" if mc else None
+    for line in (f.read_text(encoding="utf-8").splitlines() if f and f.is_file() else []):
+        name, _, note = line.partition("#")
+        if name.split()[:1] == [world]:
+            return f"{f.relative_to(root).as_posix()}: {note.strip()}"
+    return None
+
+
 def world_problems(world, root=ROOT):
     """(the core.lock text --write would write, or None; [what is wrong])."""
     d = pathlib.Path(root) / world
     wf = workflow_of(world, root)
+    if not wf.is_file() and mod_off(world, root):
+        # turned off at this version (no Port CI workflow by design): on a version branch its core.lock still takes
+        # the branch's pin, so the world's build, fetch-core.sh and play.sh agree with the other worlds'
+        try:
+            bpin = branch_pin(root)
+        except ValueError as e:
+            return None, [f"{world}: {e}"]
+        if bpin is not None:
+            src = branch_props_file(root).relative_to(root).as_posix()
+            want = lock_text(world, bpin, src)
+            have = (d / "core.lock").read_text(encoding="utf-8") if (d / "core.lock").is_file() else ""
+            return want, ([] if have.replace("\r\n", "\n") == want else
+                          [f"{world}: core.lock is not {src}'s pin: run tools/core-pins.py --write"])
     if not wf.is_file():
         return None, [f"{world}: no {wf.relative_to(root).as_posix()} (generate it with MMVU's tools/port-ci.py --mod-dir "
                       f"{world} ... --dep-jar ..., or tools/core-pins.py --set {world} <core tag>)"]
@@ -670,6 +696,20 @@ def self_test_version_branch():
         assert any("not the core 1.0.8" in b for b in world_problems("arena", root)[1])
         bp.write_text(props().replace(sha, sha2).replace(f"{url} {sha2}", url), encoding="utf-8")
         assert any("is not `<release asset URL> <sha256>`" in b for b in world_problems("arena", root)[1])
+        # a world turned off at this version (.port/<mc>/mods-off.txt) has no workflow: its core.lock takes the
+        # branch's pin, and --write/--check pass; a world with no workflow that is not off is still refused
+        bp.write_text(props().replace(sha, sha2), encoding="utf-8")
+        workflow_of("isle", root).unlink()
+        assert any("no .github/workflows/port-ci-isle.yml" in b for b in world_problems("isle", root)[1])
+        (root / ".port" / mc / "mods-off.txt").write_text(
+            "# off\nisle until modrinth:x@datapack  # no build yet\n", encoding="utf-8")
+        assert mod_off("isle", root) and not mod_off("arena", root)
+        (root / "isle" / "core.lock").write_text("core_repo=old\n", encoding="utf-8")
+        assert run_check(root, quiet, quiet) == 1, "a stale core.lock of a world that is off"
+        assert run_write(root, out=quiet, err=quiet) == 0 and run_check(root, quiet, quiet) == 0
+        assert read_props(root / "isle" / "core.lock")["core_sha256"] == sha2
+        (root / ".port" / mc / "mods-off.txt").unlink()
+        workflow_of("isle", root).write_text(wf(s=sha2), encoding="utf-8")
         # --set and --regenerate refuse, naming MMVU's re-pin
         for call in (lambda: run_set("all", tag, root=root), lambda: run_regenerate("all", root=root)):
             try:
