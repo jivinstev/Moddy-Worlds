@@ -1,5 +1,12 @@
-# Release: build a level jar from main (or a version branch neoforge-<mc>) and publish it as a GitHub (pre-)release, by hand only
-# (Actions -> Release -> Run workflow). It is the only way a release is made: nothing else here can create one.
+# Release (KEPT FOR NOW): build a level jar from the release branch neoforge-1.21.8 (or a version branch
+# neoforge-<mc>) and publish it as a GitHub (pre-)release, by hand only (Actions -> Release -> Run workflow).
+#
+# A world's releases are cut by its Port CI workflow (.github/workflows/port-ci-<world>.yml: a tag
+# <world>-<version>-mc<minecraft>, or Run workflow with release = true; promote = <tag> once a person has played it).
+# This workflow stays until Port CI also does what only it does today: SHA256SUMS beside the jar (tools/play.sh checks
+# it), release notes naming the core release and sha256 to install beside the jar, the World Type and
+# <level>/RELEASE-NOTES.md, the jar's leak scan with the private forbidden list, and wording for this repository's own
+# mods (Port CI's notes call a release an "unofficial port"). Never run it for a version Port CI already released.
 #
 # It builds against the PUBLIC core exactly as <level>/core.lock pins it (never a -PcoreJar override), runs the unit
 # tests, checks the jar holds only the level's own packages, resources and packs (tools/check-level-jar.py), scans
@@ -46,17 +53,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Only from main or this Minecraft's version branch
-        # A version branch neoforge-<mc> (.port/<mc>/branch.properties) releases its own Minecraft version; main
-        # releases the base one. Anything else is refused.
+      - name: Only from the release branch or this Minecraft's version branch
+        # A version branch neoforge-<mc> (.port/<mc>/branch.properties) releases its own Minecraft version; the release
+        # branch neoforge-1.21.8 (main at a release point) releases the base one. Anything else is refused.
         env:
           LEVEL: ${{ inputs.level }}
         run: |
           mc="$(sed -n 's/^minecraft_version=//p' "$LEVEL/gradle.properties" 2>/dev/null | head -1)"
           case "$GITHUB_REF" in
-            refs/heads/main) ;;
+            refs/heads/neoforge-1.21.8) ;;
             "refs/heads/neoforge-$mc") [ -f ".port/$mc/branch.properties" ] || { echo "::error::neoforge-$mc has no .port/$mc/branch.properties"; exit 1; } ;;
-            *) echo "::error::a release is built from main or neoforge-$mc only (this run is on ${GITHUB_REF})"; exit 1 ;;
+            *) echo "::error::a release is built from neoforge-1.21.8 or neoforge-$mc only (this run is on ${GITHUB_REF})"; exit 1 ;;
           esac
       - name: The world is one of this repository's
         # The same discovery CI uses (tools/changed-worlds.py): a world is a top-level folder holding core.lock, so a
@@ -112,18 +119,13 @@ jobs:
           echo "core_repo=$(sed -n 's/^core_repo=//p' "$lock")" >> "$GITHUB_OUTPUT"
           echo "core_asset=$(sed -n 's/^core_asset=//p' "$lock")" >> "$GITHUB_OUTPUT"
           echo "core_sha256=$(sed -n 's/^core_sha256=//p' "$lock")" >> "$GITHUB_OUTPUT"
-      - name: The workflow's core pins match the core.lock files
+      - name: Each world's core.lock is its Port CI workflow's pin, inside its core_version_range
         run: python3 tools/core-pins.py --check
-      # BEGIN core pins: written by tools/core-pins.py from */core.lock; edit core.lock, then tools/core-pins.py --write
-      - name: The pinned public core moddingfromamod-1.0.9-mc1.21.11 (arena, isle)
+      - name: The pinned public core (core.lock, which tools/core-pins.py writes from the world's Port CI workflow)
         env:
+          LEVEL: ${{ inputs.level }}
           GH_TOKEN: ${{ secrets.CORE_READ_TOKEN }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/core"
-          curl -fsSL -o "$RUNNER_TEMP/core/moddingfromamod-1.0.9+mc1.21.11.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.9-mc1.21.11/moddingfromamod-1.0.9+mc1.21.11.jar" || gh release download "moddingfromamod-1.0.9-mc1.21.11" -R "jivinstev/ModdyTheWishWatch" -p "moddingfromamod-1.0.9+mc1.21.11.jar" -D "$RUNNER_TEMP/core" --clobber
-          echo "5c4cb135f43d78fc06e06fd7c870dc556abfb685970c6a0ef31cd4c801f5f8c6  $RUNNER_TEMP/core/moddingfromamod-1.0.9+mc1.21.11.jar" | sha256sum -c -
-          for w in arena isle; do mkdir -p "$w/.core"; cp "$RUNNER_TEMP/core/moddingfromamod-1.0.9+mc1.21.11.jar" "$w/.core/"; done
-      # END core pins
+        run: tools/fetch-core.sh "$LEVEL"
       - name: Unit tests and the jar (against the pinned core only)
         env:
           LEVEL: ${{ inputs.level }}

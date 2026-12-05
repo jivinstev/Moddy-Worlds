@@ -46,6 +46,8 @@ final class ArenaCharge implements WishCharge {
     private final ArenaWishPolicy policy;
     private final Supplier<ArenaWishes> wishes;
     private volatile ArenaWishPolicy.Phase phase = ArenaWishPolicy.Phase.PREP;
+    /** The battle, for where it is on the wish ladder; null in a test. */
+    private volatile ArenaBattle battle;
 
     ArenaCharge(MinecraftServer server, ArenaWishPolicy policy, Supplier<ArenaWishes> wishes) {
         this.server = server;
@@ -56,7 +58,12 @@ final class ArenaCharge implements WishCharge {
     /** The arena's charge in a running world: its tunables are the world's {@code arena_wishes} rule. */
     static ArenaCharge of(MinecraftServer server) {
         return new ArenaCharge(server, new ArenaWishPolicy(),
-                () -> ArenaWishesRule.wishesOf(WorldRulesService.current()));
+                () -> ArenaWishesRule.wishesOf(ArenaModule.rules()));
+    }
+
+    /** The arena's battle, whose wish ladder {@code /moddy wishes} reports. */
+    void battle(ArenaBattle b) {
+        battle = b;
     }
 
     ArenaWishPolicy policy() {
@@ -105,7 +112,7 @@ final class ArenaCharge implements WishCharge {
         ArenaWishPolicy.Kind kind = kindOf(ask);
         ArenaWishPolicy.Phase now = phase;
         ArenaWishes w = wishes.get();
-        ArenaWishPolicy.Decision d = policy.check(ask.player(), now, kind, thingOf(ask), ask.distress(), tick(), w);
+        ArenaWishPolicy.Decision d = policy.check(ask.player(), now, kind, thingOf(ask), tick(), w);
         if (d.allowed()) {
             return Optional.empty();
         }
@@ -129,13 +136,13 @@ final class ArenaCharge implements WishCharge {
         ArenaWishPolicy.Kind kind = kindOf(ask);
         ArenaWishPolicy.Phase now = phase;
         ArenaWishes w = wishes.get();
-        int left = policy.fired(ask.player(), now, kind, thingOf(ask), ask.distress(), tick(), w);
-        if (now != ArenaWishPolicy.Phase.BATTLE || kind != ArenaWishPolicy.Kind.REPLAY || ask.distress()) {
+        int left = policy.fired(ask.player(), now, kind, thingOf(ask), tick(), w);
+        if (now != ArenaWishPolicy.Phase.BATTLE || kind != ArenaWishPolicy.Kind.REPLAY) {
             return Paid.FREE;
         }
         if (left < 0) {
             // two fires in one tick on the last wish: the second is refused here, where the first was counted
-            ArenaWishPolicy.Decision d = policy.check(ask.player(), now, kind, thingOf(ask), false, tick(), w);
+            ArenaWishPolicy.Decision d = policy.check(ask.player(), now, kind, thingOf(ask), tick(), w);
             String line = d.refused() == ArenaWishPolicy.Reason.RESTING ? ArenaWords.resting(d.secondsLeft())
                     : ArenaWords.outOfWishes(w.wishesPerWave());
             return new Paid(true, () -> line);
@@ -176,11 +183,6 @@ final class ArenaCharge implements WishCharge {
     private String nameOf(UUID id) {
         ServerPlayer p = server == null || id == null ? null : server.getPlayerList().getPlayer(id);
         return p == null ? String.valueOf(id) : p.getScoreboardName();
-    }
-
-    @Override
-    public void waiveIfEmpty(ServerPlayer player, UUID wishId) {
-        policy.waive(wishId);
     }
 
     // ── the Magician's pickup ───────────────────────────────────────────────────────────────────────────────────────
@@ -241,17 +243,26 @@ final class ArenaCharge implements WishCharge {
     /** The Arena Guide's numbers, from the rules in force when the core gives the book. */
     @Override
     public Map<String, String> guideValues() {
-        return ArenaGuide.values(ArenaWavesRule.wavesOf(WorldRulesService.current()), wishes.get());
+        return ArenaGuide.values(ArenaWavesRule.wavesOf(ArenaModule.rules()), wishes.get(),
+                ArenaLadderRule.ladderOf(ArenaModule.rules()));
     }
 
     @Override
     public List<String> wishesCommand(UUID player) {
         ArenaWishes w = wishes.get();
+        List<String> out = new java.util.ArrayList<>();
         if (phase == ArenaWishPolicy.Phase.BATTLE) {
-            return ArenaWords.battleWishes(w.cooldownSeconds(), policy.firesLeft(player, w), w.wishesPerWave());
+            out.addAll(ArenaWords.battleWishes(w.cooldownSeconds(), policy.firesLeft(player, w), w.wishesPerWave()));
+        } else {
+            out.add(ArenaWords.magicianLeft(policy.left(player, w), w.magicianWishes()));
+            out.add(ArenaWords.prepWishes(w.wishesPerWave()));
         }
-        return List.of(ArenaWords.magicianLeft(policy.left(player, w), w.magicianWishes()),
-                ArenaWords.prepWishes(w.wishesPerWave()));
+        ArenaBattle b = battle;
+        if (b != null) {   // the wish ladder: the limits every fighter's makes are fitted to now, and what is next
+            ArenaLadder ladder = ArenaModule.ladder();
+            out.addAll(ArenaWords.ladderWishes(ladder, b.ladderOn(), b.reached(ladder)));
+        }
+        return out;
     }
 
     @Override
