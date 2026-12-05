@@ -1,0 +1,1641 @@
+{
+  "schema": 1,
+  "tag": "arena-0.1.9-mc1.21.8",
+  "mc": "1.21.8",
+  "run": "https://github.com/jivinstev/Moddy-Worlds/actions/runs/47524171047",
+  "at": "2026-12-05T13:43:34Z",
+  "green": false,
+  "missing": [],
+  "failed": [
+    "arena/16-gate-in-a-wave",
+    "arena/21-hotbar-items-and-the-ladder",
+    "arena/4-battle-won",
+    "arena/7-creature-in-the-arena",
+    "arena/6-prep-and-hotbar",
+    "arena/11-champions",
+    "arena/14-creature-roles",
+    "arena/15-arena-guide",
+    "arena/17-on-solid-ground",
+    "arena/19-creative-not-recorded",
+    "arena/25-respawn-in-battle",
+    "arena/5-battle-lost"
+  ],
+  "legs": {
+    "arena": {
+      "1": {
+        "16-gate-in-a-wave": {
+          "script": "repo\\arena\\playtests\\16-gate-in-a-wave.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "0/10 steps; result D:\\a\\_temp\\out\\16-gate-in-a-wave\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "he presses START and waits in the prep room",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 3,
+                  "name": "the wave comes: he is taken inside, facing in, and the gate is iron bars",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 4,
+                  "name": "he cannot open the bars, nor walk through them",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 5,
+                  "name": "a monster in the prep room is put back in the arena",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 6,
+                  "name": "the picture: the shut gate seen from the prep room",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 7,
+                  "name": "in the break the gate is open, and he walks back into the prep room",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 8,
+                  "name": "the next wave takes him in again and the gate shuts",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 9,
+                  "name": "knocked out with lives left: back in the prep room, a count, and back in while the wave is on",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 10,
+                  "name": "out of lives he stays in the prep room; the battle is lost and the gate is the fence gate again",
+                  "verdict": "SKIPPED"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "57d4bc5c22b442a8a13a6b82cee52fe73dc36c1942c467436c9d9e1d5f4c36ce",
+                "02-step-1-end.png": "57d4bc5c22b442a8a13a6b82cee52fe73dc36c1942c467436c9d9e1d5f4c36ce"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "18-wish-ladder": {
+          "script": "repo\\arena\\playtests\\18-wish-ladder.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "16/16 steps; result D:\\a\\_temp\\out\\18-wish-ladder\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives: wishes are fitted to the first step",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "the WISH LADDER board beside the control panel says it in big words, read from where he stands",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "a giant dragon is made smaller for this world, and he is told once",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "a rock golem is made in prep, its health held to the first step, and left hurt in the prep room",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "the strongest sword comes out as the strongest the first step allows",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "a tornado in prep is made at the first step's size",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "the dragon and a meteor (an event) go on his hotbar",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 8,
+                  "name": "he sets ten waves and starts the battle",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 9,
+                  "name": "wave 1: the hotbar dragon comes out small, and the meteor is locked with the arena's words",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 10,
+                  "name": "clearing wave 2 raises the ladder, as a moment at the start of the break",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 11,
+                  "name": "the rock golem made in prep is stronger now, without being made again, and just as hurt",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 12,
+                  "name": "after wave 4 the hotbar dragon is fitted to the step the battle is on",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 13,
+                  "name": "clearing the boss wave opens events, and the hotbar meteor fires",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 14,
+                  "name": "waves 6 to 10, and the battle is won",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 15,
+                  "name": "after the battle: back at the first step, nothing wished is left in the arena, and the prep room's rock golem is held back again",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 16,
+                  "name": "the next battle starts at the first step again: the hotbar dragon is small and the meteor locked",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "fb2f5cb848fbd2fae08528251738f5b565c863bd418f06464ab1508076c1e137",
+                "02-ladder-board-in-prep-from-the-standing-spot.png": "cf2419073a63c47ec6f8f04d41000019efdf28621c50ba328cabc225483ed8ba",
+                "03-ladder-board-in-prep.png": "1cfc7657a0f427466ae51c134124f510ae59a6bce203c99bc05251e7621a8d06",
+                "04-step-2-end.png": "99bafd741376419cdd394b5623026e383c7879b6531f8c1850ec23235f5a7c2d",
+                "05-dragon-page.png": "418a1dc57d5ca751bf4e61b942fb64bd2c97a1864cdd8f19397a611ca5e4b665",
+                "06-dragon-fitted.png": "b03f2366a86addded2734a6abfbc683593169b0bd46b389e1ffd72f6e96f4e2d",
+                "07-step-3-end.png": "296d8a50b20e325e809500a0a7be932f5f9d3bb7b308e66201466012be891d08",
+                "08-step-4-end.png": "3ad24b87c5d7311b2a7439f017429f50d25b445d38440063b3aacdc186f900d0",
+                "09-step-5-end.png": "6fbba73a8fde6794d5a7e50331d7413e8d2ed40bfa81df30ba6a81880ef7e8fe",
+                "10-tornado-page-in-prep.png": "d2e84389af35919a35668384e5fa42983e57be914f560db35e26e7bce9ebfc4b",
+                "11-step-6-end.png": "de5c8fad0db106098848de77657d92f8550ae283cb677e2177a0a26660635bbe",
+                "12-step-7-end.png": "7432dabccc4e3d3ebc9671e2116009f7054965bbcf437e9fbdf7eeb9fb341f8a",
+                "13-step-8-end.png": "64f8423ac7ff9f5664547e7c0ed793d85baef424179efd888b2002dffd0277bf",
+                "14-role-signs-5-blocks.png": "9a9ae256ab80dde06da11a5d8335657e9bed412dd4287d17954fd2ce0a42869d",
+                "15-role-signs-20-blocks.png": "ddd290c2cc0a67e05489a0f86eb644e2f2665e7de3aee478977409e30b47aa6d",
+                "16-meteor-locked-in-battle.png": "124bf2985939f388e220441e6fec3dbbbeea7be69f2c38e3dcbb4a8f0d4b0214",
+                "17-step-9-end.png": "9acc382104e5597bb6d8d6eddb48c3729193ee71c1666bdb7c41850f879e66d6",
+                "18-moment-after-wave-2.png": "a3caa79de52a3ee503363ab55a0ff9d50bca994772332b66b7e5b5a400ecdcea",
+                "19-step-10-end.png": "314aa55a52754a576c71797c5b88d339449cbd5e2eb52c3f506fe142819fe689",
+                "20-ladder-board-in-battle-from-the-standing-spot.png": "c627b051c134b693b7328c6053d355fdb3dac42d88b584bece25c1f4d6dceab5",
+                "21-ladder-board-in-battle.png": "1f7958981aae93a1360c991b28809aca332582d9e09f6e56e63273b7edce0fb7",
+                "22-step-11-end.png": "1ecdbd28a59bf7cfeecdbee39ad3e6f492ad06d4f591e0bb3f2476280eef8a64",
+                "23-dragon-after-wave-4.png": "044814243bd9f44c9bd7aa3bd103eead9eb20972d42f3e151775aadc50d32ed7",
+                "24-step-12-end.png": "9808b7ae5758e95806de2a65cb176e83d4dcc1987aed539de88fdfa8f84165bb",
+                "25-moment-events-open.png": "d077f956b44bd6118f864f72ff4203831908c19f3d42e86a630dafec10dde852",
+                "26-meteor-in-battle.png": "4a0ab001f8e75e78a96039752e46298e741016f91e259335fe1a72cb2319d08c",
+                "27-step-13-end.png": "f46266eb25406e77ed2b2bb0d833d13380fed27b404debab710c9b34c10acd13",
+                "28-step-14-end.png": "8493c7c35812707eff6820fe84634a9838bcfbb253ad361932647102d4f779a6",
+                "29-ladder-board-after-the-battle.png": "6439968eba12b482a880032bf6c6e2e328f423362af86b0a80b63dbbc1bec04c",
+                "30-step-15-end.png": "8b359b36b96c3b461fff312fb2f847c884fa5f6ae1411374e8df1fb9a03ba36d",
+                "31-step-16-end.png": "496553a38f8f71a11202e2b6645a376be5273859339fdb3f0810e42d99d2081e"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "21-hotbar-items-and-the-ladder": {
+          "script": "repo\\arena\\playtests\\21-hotbar-items-and-the-ladder.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "4/9 steps; result D:\\a\\_temp\\out\\21-hotbar-items-and-the-ladder\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "(1) the strongest sword, made before the battle, is fitted to the first step",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 3,
+                  "name": "a meteor on his hotbar: he is told it is locked in a battle until wave 5",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "a rock golem on his hotbar: he is told it is held back at first (its own health is far over the first step's)",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "the sword's own wish goes on his hotbar too",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "a ten-wave battle: two waves cleared open the second step",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "(3) the sword he holds is the same when the step opens",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 8,
+                  "name": "(2) the sword's hotbar wish fired after the step: a new sword, beside the old one, no stronger",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 9,
+                  "name": "(4) a strong item of his own hits as hard at the next battle's first step",
+                  "verdict": "FAIL"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "155b237dc61efb4953cb72dbfaf8e714a1792a83c0183aa0fe55b0fa3c1041da",
+                "02-step-1-end.png": "155b237dc61efb4953cb72dbfaf8e714a1792a83c0183aa0fe55b0fa3c1041da",
+                "03-step-2-fail.png": "9799a7c643782b087f8dfe018b2f791e0854b1c3c000d7b3d53bb29e3ca372be",
+                "04-step-2-end.png": "9799a7c643782b087f8dfe018b2f791e0854b1c3c000d7b3d53bb29e3ca372be",
+                "05-told-the-meteor-is-locked.png": "ff79341d4e0b413dd549e7ee536b2ee60aed2e0bc39b590fea55178b5cc38db9",
+                "06-step-3-end.png": "c4ea5f73ceca02e82ae935c15ac1a0ad09c6c057acdb96a704cb6b5fff4b98e0",
+                "07-told-the-golem-is-held-back.png": "2ed73ae804cfac76b70fcce2082934602bb788b840ebec42daf0d3579e33910e",
+                "08-step-4-end.png": "4e8098320c1564b2282c75b22407391d5a56e7c5664d8fc92b66d151f3923674",
+                "09-step-5-end.png": "d05c2ccad50ec826fbfd0a0e698ac04478fa2d12b640472c68593ce071185e7d",
+                "10-step-6-end.png": "02f0cbb540bac0f21d6c8190fc72018edd9fade694b5c60559603e41d85d27e3",
+                "11-step-7-fail.png": "8ce00c5a7a8bde09643b68646d9d9d30e5915fe834dbfd3e6615e7f0be80987d",
+                "12-step-7-end.png": "8ce00c5a7a8bde09643b68646d9d9d30e5915fe834dbfd3e6615e7f0be80987d",
+                "13-step-8-fail.png": "9303b6169b20b0f2077c808821c4eaee72e80ac942f7819c5588dd816b326ff2",
+                "14-step-8-end.png": "9303b6169b20b0f2077c808821c4eaee72e80ac942f7819c5588dd816b326ff2",
+                "15-step-9-fail.png": "28c37861f8f41ed1fa599707329744e33c5734ba08bf9b592efd29c849e38f79",
+                "16-step-9-end.png": "28c37861f8f41ed1fa599707329744e33c5734ba08bf9b592efd29c849e38f79"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "24-settings-command": {
+          "script": "repo\\arena\\playtests\\24-settings-command.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "6/6 steps; result D:\\a\\_temp\\out\\24-settings-command\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "the list, then a value for all arenas and one for this arena",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "the battle starts with this arena's countdown",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "during the battle a change is refused, and reading is not",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "the break between waves is this arena's",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "the battle ends, and a reset drops back to the value for all arenas",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "8876d5f02013e80a656e58079898fdfa9c642ab2bc1b3685cd670a1d680ac323",
+                "02-step-2-end.png": "c90c3d82b072970d4792bead7c726d18f2620bc561c264f137feddc05a43b480",
+                "03-step-3-end.png": "c23f7595b67a46a34afcee69fffc5aabee9fa0efa4ed22b4af4f8185e662611e",
+                "04-step-4-end.png": "18e19725033974ac1f253af9719e34555bb98fc23b5f0694db6d4006d48b2819",
+                "05-step-5-end.png": "eb908766b9f496af7c77d607252ac77acef419cab8111fda8e94a146ff47d1d0",
+                "06-step-6-end.png": "3f72fadae7bb3161b24f40c77bef25c55eaa79dc5c9a30e6c78e9404a03114bd"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "4-battle-won": {
+          "script": "repo\\arena\\playtests\\4-battle-won.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "0/10 steps; result D:\\a\\_temp\\out\\4-battle-won\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "a sword from the Apprentice, made in the prep room",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 3,
+                  "name": "a stone well in the arena, made standing in the arena",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 4,
+                  "name": "he presses the start button",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 5,
+                  "name": "wave 1: husks, and the gate shuts with him taken inside",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 6,
+                  "name": "wave 2: more husks",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 7,
+                  "name": "wave 3: husks and pillagers",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 8,
+                  "name": "wave 4: husks, pillagers, a witch and a vindicator",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 9,
+                  "name": "the last wave: a boss, Rumble the Ravager, and its escort; and the win",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 10,
+                  "name": "the arena is tidied",
+                  "verdict": "SKIPPED"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "c14aeb223a3d4c77a0c550c5206a41735420f6146690c318147c038cbafae988",
+                "02-step-1-end.png": "c14aeb223a3d4c77a0c550c5206a41735420f6146690c318147c038cbafae988"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "7-creature-in-the-arena": {
+          "script": "repo\\arena\\playtests\\7-creature-in-the-arena.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "2/3 steps; result D:\\a\\_temp\\out\\7-creature-in-the-arena\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "a creature aimed at the arena floor lands there",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "the same creature aimed outside the place is refused",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "f09a527b29cbc2195995e39b3a93f8f8c035f6839d731f1e0d555a1240467c67",
+                "02-step-1-end.png": "f09a527b29cbc2195995e39b3a93f8f8c035f6839d731f1e0d555a1240467c67",
+                "03-apprentice-page.png": "d697db8c5b57b084ab3625924e4c2cdc947877496b4b0ae1e19ba0f4c46e9586",
+                "04-the-cat-in-the-arena.png": "10251edec51e9568333a5e623f06a8e8647934e8cc036a4bbede6f992770813f",
+                "05-step-2-end.png": "073c403638cef5e029415ce64afa045d17020c781967506db10966b8e11e1a76",
+                "06-refused-outside.png": "38fb7060e132170f35077e865dfb097564a08e1b56f54e37217fe845a322bce2",
+                "07-step-3-end.png": "7248e9cfc1aaf921bc5b94e59a3c22be56dc2d1f0e3475e34582e819a46334f6"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        }
+      },
+      "2": {
+        "1-arrive": {
+          "script": "repo\\arena\\playtests\\1-arrive.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "4/4 steps; result D:\\a\\_temp\\out\\1-arrive\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he joins",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "the prep room",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "the control panel and the arena beyond the gate",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "the Champions board on the back wall",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "6d9ac606d78d01f1d8234967a8190d393a29ca68431e48c2650fcf7cb9efa86c",
+                "02-prep-room.png": "fe01f1c07e75179cc0d030290f8e3f8262ff85dea79abe7c45a72cf8694ade58",
+                "03-step-2-end.png": "b227ec2f2b3da885153288fd90485c3dd405d38e5e24702a88d40d8f5757b6a8",
+                "04-arena-in-view.png": "272caf2e87ab04ad683ed82c0822bd219ac108950d576fe76dd31831bb8542fb",
+                "05-step-3-end.png": "89deb83defc0b1d456754e0fea2e70535041e8614dd81a1f38f3273b604fae9b",
+                "06-champions-board.png": "8ce8e94f1c34322ab07c463604fd1ed8920a71e085bb91ec990b85e0c58a19e8",
+                "07-step-4-end.png": "b61f23c187f514ec16792745997cdbe875252bd3448ec0852cb72b19b74fc102"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "2-wish-in-the-arena": {
+          "script": "repo\\arena\\playtests\\2-wish-in-the-arena.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "4/4 steps; result D:\\a\\_temp\\out\\2-wish-in-the-arena\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "into the arena",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "the Apprentice offers a house",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "he presses the top tile and it lands",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "bab7e645bbf6798e4d4ac9f42b2a65b3776daeba34296847cac3e1db213d62ec",
+                "02-aiming-into-the-arena.png": "5d1bea3d6882a861decae6e951cc99c9ae0d04964fef960ba6efed93a6c8ff30",
+                "03-step-2-end.png": "2baa09dd19fb6c903191f7ee20848fca1fa9d02571741fcafb55221fbc4a1500",
+                "04-apprentice-page.png": "68e471bbb423dbfd1a484b91a62225e7c38e2ef17f02658a64d70673f9d1dd76",
+                "05-step-3-end.png": "fa9f2288bbd8e65eedc8cce59384dfa949babdce239bc5d6d0f8354f8ed8ed9b",
+                "06-the-house-in-the-arena.png": "885f8fc8e8c9e998dd14c56fbcf9bef67b5b7cadca8e83e5a7359394aa83f6b2",
+                "07-step-4-end.png": "73f6dd47baa6fbe6b75e3f7825a2a093c946c471b752e64447a0b5e81b002fa5"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "20-items-kept": {
+          "script": "repo\\arena\\playtests\\20-items-kept.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "7/7 steps; result D:\\a\\_temp\\out\\20-items-kept\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "in wave 1 he throws a block on the arena's far side",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "knocked out with lives left, he still wears his iron chestplate",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "the wave is cleared and the arena mended: his block still lies there",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "he stays away from it; the battle is won and his block is carried to the prep room",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "he picks his block up in the prep room",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "knocked out of his last life: he still wears what he wore",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "81e9141b63007e4c9f0965fbc8f84fac7457d9a24c9b93adbde8589a19fe3203",
+                "02-step-2-end.png": "eef0b909dc005a40c00a406e92cb577129a3dda7d82850c61a227d659f4ed976",
+                "03-his-things-in-the-arena.png": "0b62e922efa61b51f84b7844dbbfa2a19086774eac7afb264b0478444bc8e563",
+                "04-step-3-end.png": "8869888a0d5408480bfa5673845b6e40f9ef3c178b5cd9387c8bb5a748313a10",
+                "05-step-4-end.png": "58e2e1765d851e95c811c0a67826fa8b3044301e3bca965b24eef3671eed448b",
+                "06-his-things-in-the-prep-room.png": "606641c0d6a6f150cd5e3ff62824cdea251a1be95e922c54cdca15963d120fb3",
+                "07-step-5-end.png": "f29ff118e05b1ec1a847f239da3af0d352a1d2ec64a700b1aed7ade3675d612f",
+                "08-step-6-end.png": "1e875aa17efe55fce421a20ce935d2161a3e3ae7c4c60143f9ddfed1bc41e3d7",
+                "09-step-7-end.png": "9d4d5086e1b9ae85af66206fb4e4f5ab62e5424537c8247d17d3af7a01359781"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "23-prep-hand-over": {
+          "script": "repo\\arena\\playtests\\23-prep-hand-over.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "11/11 steps; result D:\\a\\_temp\\out\\23-prep-hand-over\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "the hand-over spot is in the prep room's floor",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "nothing is charged in prep: his Magician wishes are untouched",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "a Builder creature made in prep comes to his hotbar, and is not in the room",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "the first-time line is in his chat",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "a Builder sword made in prep is a real sword in his inventory",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "an Apprentice creature made in prep comes to his hotbar",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 8,
+                  "name": "an Apprentice sword made in prep is the real sword",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 9,
+                  "name": "a make started standing in the arena still lands in the arena",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 10,
+                  "name": "with the hotbar full, it goes to his Wish Bag and the line says so",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 11,
+                  "name": "in a battle a fire of the kept creature costs one of the wave's hotbar wishes",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "db32728d716f21f61d564244dab26b154ff30bb8ce4012860145668e4e11b188",
+                "02-the-hand-over-spot.png": "dd08c399f420cddf888e5414b5c631080d50397ee4d63fac5ee55b8c416ac5e6",
+                "03-step-2-end.png": "bec813f9b96233bfe8aba404ec307129c81a4e2fa4a7dfd771b38bae514a1a79",
+                "04-step-3-end.png": "905df0e659037d7a56328d381ae41cffe1875d6d38bc5fb4ed232125655fcd29",
+                "05-film-01.png": "31e2b318b3636334dbed89ec0af9004f25ea6f436ad8b66090d4094ea9b09ba2",
+                "06-film-02.png": "69832fb7eaa20e836ea6caf0b244f818300712ccc909ab8a233786ebe20eb8bc",
+                "07-film-03.png": "3223a55c38294020f13b0c62ea3c39ff719c8532005d07c8a5ab3a34fdcaeedd",
+                "08-film-04.png": "d05063dac984e93f5481c380bc948710aee334b7b944a280f62b28d4783b996e",
+                "09-film-05.png": "677607d5781800627b5aa5250683e4b56e4f981eeb13bc4b37e9ca252ddf31fa",
+                "10-film-06.png": "0b31bc80b0e7f048851cd8497b477614c5235b850be16b6e6246b2547abd0f1e",
+                "11-film-07.png": "d71bd5fd153a2b42583e765cb1f55c26f156c66d4944e1938f75f68daa172a40",
+                "12-film-08.png": "0cd31984fcf3edeaf9ac99baf82768521865f3527dbf7b1322d45659193a3314",
+                "13-film-09.png": "298ccf6982f1b2f074f91cef2bb6b4a50da221274815562716651e16a31799b8",
+                "14-film-10.png": "d25df0ffa96e553ff4b98a5dfa1cf4d8833d35f282731d465328e3a508f61086",
+                "15-film-11.png": "a8d68502d5026be44176a5ec03a592e3404e666d04a6ed819bef2946cb60329b",
+                "16-film-12.png": "2ad8bb3e295cd9a5a5e559d10f77db7dae5b51470e361c2c7fffd5875cfce840",
+                "17-film-13.png": "c3bef9af24970bd00d30dde3e653530d52605b69352535e14956b9ad4445db10",
+                "18-film-14.png": "27aa434f9613dbd125a1990b98a28c639948740bb40e5736e47f001499d91f69",
+                "19-creature-flew-to-him.png": "bf0107c56a52ac8ae6648dbb6930de3f8fc18fd5f4b9eb94aac4e6bd21791486",
+                "20-step-4-end.png": "628c20f86708684f4337403fd5306659f033091a2e7f5a283a899764a3caea1d",
+                "21-first-time-line.png": "81481b7b9db6b9335798428c2dd5432d6abc74436325fb10ab9794ec6a6faa41",
+                "22-step-5-end.png": "e05e2b3110c93142f1ea11926106fc10c1e81b321ae2eef5a28781bedf7e1e53",
+                "23-builder-into-what.png": "a12b322f605514e720d8ed1f0380f7db66261be5a120134fd40a3072f9668d58",
+                "24-builder-sword.png": "936de18b55b3055211387229ceb0f13b6a7d93493c28f5823cc76983e2238986",
+                "25-step-6-end.png": "329ccdc52eabcb20f33ffcd8747dc1ef6fa18c541289417d22248b0b6aeb0f03",
+                "26-apprentice-cat.png": "51771b14215defd94b4ee7b2cf8d5e740bb7834f9b5411aa78b5ecec8f08c254",
+                "27-step-7-end.png": "d8f6bc2bea86a7ff56b092731fec9977c35675c5c912308f957d92b758fd45ae",
+                "28-apprentice-sword.png": "0c77cc7971ff8a4d69624013e2226d210f3e72328e9064784543783c954d355e",
+                "29-step-8-end.png": "5aac0a9f017b051c6c135ed5471cd2334fd002a2a7289bddf99e67c34b655b27",
+                "30-landed-in-the-arena.png": "a82b39d44d8b5653b6d0683edca0a0732d92c2f64cfabc2962624b0227f4983c",
+                "31-step-9-end.png": "ea43f9357aee3f86a0a7427f439d193dc58b999aff408e2e4be0fe520321cb03",
+                "32-hotbar-full.png": "c579d6a0cb7450bdc71057bbc4981812a09be612a894f1ba3637e7d09fa2ba38",
+                "33-step-10-end.png": "fd9fc74158e682c379f964bbfc5bde688ae932f4d2f2c7d19c803f3dba1c368d",
+                "34-fired-in-the-battle.png": "2e6dbdc64bd47b374ba0df34cf2359b6538e4a59ebc5f4587980873d71461ccf",
+                "35-step-11-end.png": "27dee8d11cbf0d1608981dbdd052f547af87f970506f01427275724c5dc95246"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "6-prep-and-hotbar": {
+          "script": "repo\\arena\\playtests\\6-prep-and-hotbar.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "10/12 steps; result D:\\a\\_temp\\out\\6-prep-and-hotbar\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "what the arena says about wishes in prep",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "a make started in the arena lands in the arena ahead of him",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "an Apprentice sword, made standing in the arena",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "into the arena",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "the Fire Sword goes on his hotbar from his Wish Bag",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "he starts a battle with the button",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 8,
+                  "name": "wave 1, and the hotbar makes the sword again",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 9,
+                  "name": "at once again: it rests, and its slot's sweep shows the arena's rest",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 10,
+                  "name": "a new make in the battle is refused, in one line, before the Apprentice's page opens",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 11,
+                  "name": "he wins the battle with the sword his hotbar made",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 12,
+                  "name": "after the battle the hotbar wish is still there, and new makes work again",
+                  "verdict": "FAIL"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "a0b86f9f63c17460ebc4350e858d154a48dbcb41d010dc94e882b5ee6bf36d17",
+                "02-step-2-end.png": "9fed684e034d1d67614910c67e1c70fa13687ed4397c1e5bc10835f4418b3240",
+                "03-prep-room-apprentice-page.png": "626c8615f9ae62176352d7659c564e984caef8cbe43994bf49d443e1de2961ab",
+                "04-made-in-the-arena.png": "0398c25bdbb47d46bc32709a1da795b3afbfd924c793e6c3c2c4414754af9767",
+                "05-step-3-end.png": "ae75abbb5932dcf5815139369da4df800ddfd5573dad37c9e764fbad16487c53",
+                "06-the-sword.png": "596b2a05b09b7ca6d4fbdbfa06b4959b39d14b42fe7676ff5233f9fb4ec2b206",
+                "07-step-4-end.png": "317a0448394e534133abce3d2aa7bc77cc8f348ecf6e6644fc4aaa645aa156e0",
+                "08-in-the-arena.png": "c3f3c7a0a7e772f4220ebd9bd5e63e94ee849a48ca0f3b97bdec50248a5dc9ed",
+                "09-step-5-end.png": "047acbf03ec357a66ec29c07d459006d402504a8982782026d66ed62c79679a2",
+                "10-my-wish-bag.png": "d24cf40d3c98371204110775d18cff82142bc97fcd276164969030678e17b16e",
+                "11-on-the-hotbar.png": "9c1bc1a65f13e1b8f78286cba5ea7007431a5af8e8915c3f45868c6855f8c08c",
+                "12-step-6-end.png": "fff8bbb74c01148c969a85b589fae81f849c91c7fd319c8ae6f7670ebe1feee3",
+                "13-step-7-end.png": "00e59990b393a8bf6174f7fb23effbda2b332137be837f86937430fed8d53b70",
+                "14-fired-from-the-hotbar.png": "8a7dfdcc41d77d62074bae35d3b0e1c1075274f8001000a3f15f452c11c483ed",
+                "15-step-8-end.png": "c72a1c3662a5c482328106092cbc4c884147edf588f1dd99d821cc50bfc1bfad",
+                "16-resting.png": "caf33423355873304d485154168a0c45a27008f276c5dcd87213095d069f6aa7",
+                "17-step-9-end.png": "cbd141b3f444e4a579822c2557273a33940bd7de3487ec4ca0f3f5f66b97eeef",
+                "18-new-wish-refused.png": "ff91d729aa5bff834b26f47531ca01b41eae3ff5fcc934839e6955d78caf0174",
+                "19-step-10-end.png": "260f180c80ffe35c0e9a10f416c539b358a3a1d8f9d194acb1ae9f3c6b8a48e7",
+                "20-step-11-fail.png": "183a1a32387de99e1dc055f82bcab48256c723d683f919f8ae841d7a8456e500",
+                "21-step-11-end.png": "183a1a32387de99e1dc055f82bcab48256c723d683f919f8ae841d7a8456e500",
+                "22-step-12-fail.png": "77dc396b600588da1db620aa8d063d0e9edd957376075e892e57265c035205d2",
+                "23-step-12-end.png": "77dc396b600588da1db620aa8d063d0e9edd957376075e892e57265c035205d2"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "8-knocked-out-keeps-hotbar": {
+          "script": "repo\\arena\\playtests\\8-knocked-out-keeps-hotbar.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "7/7 steps; result D:\\a\\_temp\\out\\8-knocked-out-keeps-hotbar\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "an Apprentice sword, on his hotbar from his Wish Bag",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "he starts a battle with the button",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "wave 1, and he is knocked out in the arena",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "back in the prep room, with the hotbar wish back in its slot, and the battle goes on",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "out of lives, the battle is lost and the arena is tidied",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "in prep again, the hotbar wish makes the sword",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "87099f9612b83406128f576d5067423301965096baf65c85bfcb05bd189f32ed",
+                "02-on-the-hotbar.png": "785d197fdb128983c81294107b5279c5e4eb5d408125f8956ced27cf40185537",
+                "03-step-2-end.png": "58f13d73da25b0717e7affc8bc79c1c26649546b17133fc81fdea0c8319982db",
+                "04-step-3-end.png": "25c5d05992dbf1920d0b592a53d89c487b4d3f0f4f2544128ac226fcb55f2feb",
+                "05-step-4-end.png": "839f4eb2ce4ccb080ec49a817b733411e014b67bbc0682260bf5cc10c6d5bbec",
+                "06-step-5-end.png": "37e9466090c19080616cecdc670aa266060ec7e378fc4b4f49f41e1c2d93f9b1",
+                "07-back-in-the-prep-room.png": "9c0cb9211beb7c028be2d378566557bb6c26d470828f8c31e33bb0e466c4e431",
+                "08-step-6-end.png": "922da1ac656cef41f4d7eceda07e714c2284ef23848a12f64fcd6223f09afd45",
+                "09-made-again-after.png": "84d2e684fd6ff450f21fb6360d911f2ae1695562f8f8a2a885250c5cdceb6966",
+                "10-step-7-end.png": "bc3f0d2cc827385f7dbe7ff2647d39c1d881d49ce696b162f0eb347dc253b75d"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        }
+      },
+      "3": {
+        "10-boss-waves": {
+          "script": "repo\\arena\\playtests\\10-boss-waves.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "7/7 steps; result D:\\a\\_temp\\out\\10-boss-waves\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives and sets ten waves",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "he starts the battle",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "waves 1 to 4",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "wave 5 is a boss wave: Rumble the Ravager, its health on the boss bar",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "the boss beaten, the bar shows the escort",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "waves 6 to 9 are made by the generator: more monsters, and piglin brutes from wave 7",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "wave 10 is the second boss, Captain Chop, and beating it wins",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "a8b6cb4443dc82c98237a15ca529c0164f31e1030968abaf8bc4ac94ae9bb341",
+                "02-step-2-end.png": "48c368853f6e5147a54e1411e82aa8df1455b32937bc8f46b6711933fcf5972f",
+                "03-step-3-end.png": "dd10fddc0a1395485d0924b65bbf30734b30b280d758cb4f0dea37f2e0009533",
+                "04-boss-wave.png": "f0fb902c3c22a3c2e7b850b866784caf4962c23c52d851ad7bd322024591c2ac",
+                "05-step-4-end.png": "bd2029a9a9047962f0056e5ac7b34ad588d180994163422cd8b1a2b0c911cda1",
+                "06-step-5-end.png": "759212b21eb5d47bc1be6d03073e67fed12917ebce54a4ecf3a19cd2bbcede61",
+                "07-step-6-end.png": "552be5170fb92e539f1944f5cb6eae6e2e3bd770fa49657083f889d6c1960762",
+                "08-step-7-end.png": "d1383eb2540e961f8339501f228d5dc5f3dee987463716c861ba3faeb487770f"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "12-wishes-per-wave": {
+          "script": "repo\\arena\\playtests\\12-wishes-per-wave.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "8/8 steps; result D:\\a\\_temp\\out\\12-wishes-per-wave\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "the panel and /moddy wishes say the hotbar wishes a wave",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "an Apprentice sword, on his hotbar from his Wish Bag",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "he starts a battle, and his bar says 5 of 5",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "the first fire costs one, and clicks while its slot sweeps make nothing",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "rested, it fires again, and again, until the wave's five are used",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "out of wishes: a fire is refused in one line, and the wish stays on his hotbar",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 8,
+                  "name": "the wave is cleared, and the count starts again",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "3ceac88940180b79b92782142d71d416dcdf08d04d5e23b9bfda64e5796ec54a",
+                "02-the-panel.png": "3afe1671161597a71adf6b7375770cc6092b2d63bdac8edff74cc796c2d8f58f",
+                "03-step-2-end.png": "c964db39c2f8ec0b46fa914032f6734b97aa5d4bef2fa8098374ee9a9676fa82",
+                "04-step-3-end.png": "7594e5a5c3b5fd14b1682cd448d294a8be0a96def664dde96cb7c9179915bccb",
+                "05-five-of-five.png": "606006361fca0e236404aa512118bb0662cdcbd75a569fbf537d55ac46d8de6d",
+                "06-step-4-end.png": "54f08e701c0a6f09726a1b911b0495718a7d35e68afdc03bd53e0977f27e9673",
+                "07-still-sweeping.png": "e1a1916ee3b2ad5ca48c5bbceb6beaf0dc293d212d78b5c9ce56df12131513e2",
+                "08-four-of-five.png": "b211b1ba44d6ea6c73163c8bb1d0d709a67cc1280dbe74149698b2c4449ac1e1",
+                "09-step-5-end.png": "bd2cd52436ac36a34147b0d509704e730c2feb88f5f9778ec69b843ec11ff69b",
+                "10-none-left.png": "7e356262f5a8c3abb4852cd896f558ccb6f17d28db6143b35943b4cc079f7dc4",
+                "11-step-6-end.png": "bd417f46fbc1a9d336d4a27dd69f2fcab24929806ab956ee11659f623053e2df",
+                "12-out-of-wishes.png": "0d38683cfa32174e55478258de9c1597019e2e6e0c540bfd8b028b2aa5fb5950",
+                "13-step-7-end.png": "2d294f130d07cc74ad9bacc021be1aa38493ec8dba22fae4e602de54aba3fa0f",
+                "14-five-again.png": "ae0f34bb9611d5cedb778c46e8c40d813a4adcf142dc25378a128a14c92bb6fe",
+                "15-the-next-wave.png": "1424e0ca5ddc265c96bdd70c48b052680a9a258b333be21dbaddcc748bf6da58",
+                "16-step-8-end.png": "c0aef6dd90a4c9472d8ea8471984d1a760b8dcdf613d24d01975da1b707ab048"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "13-intermission": {
+          "script": "repo\\arena\\playtests\\13-intermission.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "10/10 steps; result D:\\a\\_temp\\out\\13-intermission\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "before the battle a house lands in the arena ahead of him",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "a Fire Sword, in his inventory",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "WAVES 10, and he starts the battle",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "wave 1 is cleared: a break with its timer, READY on the board, and the arena mended",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "READY ends the break in 3 seconds",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "waves 2 to 4, each followed by its break",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 8,
+                  "name": "after the boss wave, the longer break",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 9,
+                  "name": "in the break he changes his hotbar: the house goes on it from his Wish Bag",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 10,
+                  "name": "READY, and the new hotbar wish fires in the next wave",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "eaaff1a8538e083c5abbcc6a7d4d8e6c18da52754c01311e6d9cdaa04533a14f",
+                "02-a-house-in-the-arena.png": "cb900dc62b619da1420f2881470b6550ceeb7b7c6187dc48d91119ca0bb7875f",
+                "03-step-2-end.png": "6a2b335bd1c809b1f75455d5c3d56098eb3687480fc7f261b5229bdf00b8b4f0",
+                "04-step-3-end.png": "17596ca7f3646fc16cb7097c456243cd97e47553dabd61882d2ac7db8fecac5e",
+                "05-step-4-end.png": "2f993b732f96a741fdd9793ffd67e528c8e762adc868ce6a857f3ce0dcabe62c",
+                "06-the-break-and-the-arena-mended.png": "9c83746c4990deaee26ffd2d7484f98c52b8fe09208dc304cd80e2558b21262a",
+                "07-ready-on-the-board.png": "74a905eade89df6d30552a1dd1cfd287c78f4d00c0f8404086122ff7bc152b44",
+                "08-step-5-end.png": "bcba21c5160cfe2e1a3fa30ffbc47337817c6adda1e44da40911809630e2ee24",
+                "09-step-6-end.png": "f4b3966e5be46541f7cb44260f556ca8f374bfe6650ef4f64f063a74d121db31",
+                "10-step-7-end.png": "42585d6508d9e9afe3152ad445d0dcc325a059b2d5f78406a95ca43a87d2dd66",
+                "11-the-longer-break.png": "c453d900ebe037f541a8079c5cda94631b7b9fdd3fcde5cbcecb03afb7a39b99",
+                "12-step-8-end.png": "b2928ad69b3d1907bff44d9774c13818e36b29080d4dedf762384f2b536bc14d",
+                "13-a-new-loadout.png": "03c1d038c45b0587e090c5720bc388d80e7bffe063f272e41909e3c53d7cbea9",
+                "14-step-9-end.png": "b85ff802d2036325ed91bcf738fe412e2dc586e426f86279670b7b0db7e64400",
+                "15-the-house-from-the-hotbar.png": "ed7fc07605aeee2a92f2c01406057b65235a3b5c7e70342dd48aef8e201b1d7f",
+                "16-step-10-end.png": "ed524b7a8345050650b22e8d921848e0426f1080a7a92da2da62dfbf6bf39299"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "22-creatures-on-your-side": {
+          "script": "repo\\arena\\playtests\\22-creatures-on-your-side.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "4/4 steps; result D:\\a\\_temp\\out\\22-creatures-on-your-side\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "a wished hunter beside him in the prep room never hurts him",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "far outside the place, the same hunter bites (nothing changes there)",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "in a wave: a wished polar bear is a Fighter and its blows land; a wished zombie with no attack is not a Fighter",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "f6f768ff997ddde9485d120a86c429f68029bb9b0eb8d4889264564428ebfcaf",
+                "02-the-hunter-beside-him.png": "ed13d8f9492eecdf0e1579fbd946a5680c5e02ecdd391dce7ff2462747df3bbc",
+                "03-step-2-end.png": "d6009bdcb16cde2d1fd97db8590d54990a6373626674ee21765df7b7ffab6514",
+                "04-step-3-end.png": "1887e42055c25e69b4caa8bb3cbae341be52530817c9862f0ac7ddff5a8cdbec",
+                "05-the-bear-fights.png": "fe9172bd54f0a96bbb860f6868ae1d0f4577d2bae4d62018911c11e6bab2d4ea",
+                "06-step-4-end.png": "466ca59aed4c5adc07830303bff5af52c6894508ead6e04ce70c64eb691e1276"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "3-wish-outside-refused": {
+          "script": "repo\\arena\\playtests\\3-wish-outside-refused.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "4/4 steps; result D:\\a\\_temp\\out\\3-wish-outside-refused\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "outside the place",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "the Apprentice offers a house",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "he presses the top tile and it is refused",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "3a6b9cb095d1c570c2ed48bd6e2d9bfcac5a730eaddc46cedd1de2a091c8ff1a",
+                "02-aiming-outside.png": "efb0f7c8c701feafd51c6497073db82468c45df45730be5d7f3a41502b3ba90a",
+                "03-step-2-end.png": "bbaf651f85bcdd05a28631718c2f5aa0bc4dd5aa94a2884e6da80a94326beac5",
+                "04-step-3-end.png": "19ef13da600d35835d8ba038982492795adf52ac3f4b7359447c6b56010565ba",
+                "05-refused.png": "8d5409250d3d3aa80c1ab1462844ae4f8e3134bf5669e041960989ad9ff09a06",
+                "06-step-4-end.png": "785d4771ae85c9a2a6c962ca85388f47cb952987707149ee28a2b642c273dd38"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "9-control-panel": {
+          "script": "repo\\arena\\playtests\\9-control-panel.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "PASS",
+              "detail": "10/10 steps; result D:\\a\\_temp\\out\\9-control-panel\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives and sees the board",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "he walks up to it",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "the difficulty goes down to Easy and no further, then up to Extreme and no further, the first wave following it",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "the waves go up 10, 15, 20, Endless and no further, then back down to 5 and no further",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "on Easy a battle's first wave is 2 husks with 0.6 of their health; he loses it",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "on Hard the first wave is 4 husks with a quarter more health: more than Easy's",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "in the battle a selector does nothing but say so",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 8,
+                  "name": "Hard's waves: 6 husks, then husks and pillagers, then vindicators where the husks were",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 9,
+                  "name": "the last wave is a boss wave: Rumble the Ravager and an escort, and the battle is won",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 10,
+                  "name": "after the battle the board keeps his settings and is ready again",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-standing-in-the-room.png": "d2a0090d27c9bbd39eda0d948b958fd416f03e8514a855363b8dfcd33291e824",
+                "02-three-blocks-away.png": "7123f2915497e99dbf1c4c1bcbcc07abe1eefc44a57f58034ab957f21dad11f5",
+                "03-step-1-end.png": "f46793c6cb9c673a2741308e476bad272c2514907c76c2c53fb1da432c7da74f",
+                "04-step-2-end.png": "392c4b586082aee5e8570500d25bf2a581a0fcdd5ecae83f628956964c57679f",
+                "05-step-3-end.png": "24089dfeec984691db04e54d5e217ba7812b928a792d720690ae311007a983d9",
+                "06-step-4-end.png": "613bdd12497bfc82ae2f0f0b76318150f2ea1379fd597854ca620ee7bbd90720",
+                "07-step-5-end.png": "1f940dd75fc364bcc096745102134af072dfe44a19f80e42a836c72afea2c7ff",
+                "08-step-6-end.png": "7cf96eb674cd5c3410bd166208082f35f161db1660600834d31101f958337056",
+                "09-during-the-battle.png": "aaf3cad97b332965ee4903614155269bd9b846ea0d2bb4e53243b49d0b8de535",
+                "10-step-7-end.png": "b5317f8a0ba07d9ab31361cbd3e56782de00a11030eb0cd02b963a2be7588fa5",
+                "11-step-8-end.png": "b3ed76f917e31083a45a2016368e29b79b3749399143d8207286cfd7508937f1",
+                "12-step-9-end.png": "03a21697a5bab9a9845e81c68eb40455b15bb3bbb3ba92fa234d8809a4387df2",
+                "13-step-10-end.png": "cfecb31d6522e56b79ca539905ce996139b542344745f4e4981725b1e41a2123"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        }
+      },
+      "4": {
+        "11-champions": {
+          "script": "repo\\arena\\playtests\\11-champions.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "0/7 steps; result D:\\a\\_temp\\out\\11-champions\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives; the board has no champions yet",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "a first run, lost on wave 3",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 3,
+                  "name": "the board shows him: his face, his name, wave 3 and his time",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 4,
+                  "name": "a better run: all 5 waves won, and it replaces his entry",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 5,
+                  "name": "the picture: the board after his runs, from the middle of the room",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 6,
+                  "name": "a worse run, lost on wave 1, does not replace it",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 7,
+                  "name": "changing the difficulty switches the board to Easy's champions, and back",
+                  "verdict": "SKIPPED"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "b4a6836cce169960409a25512330f4f39c937b20d1ef00160abb49ae0233cd01",
+                "02-step-1-end.png": "b4a6836cce169960409a25512330f4f39c937b20d1ef00160abb49ae0233cd01"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "14-creature-roles": {
+          "script": "repo\\arena\\playtests\\14-creature-roles.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "10/13 steps; result D:\\a\\_temp\\out\\14-creature-roles\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "before the battle he makes a cat in the arena",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "three more wished creatures, and a cow nobody wished",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "he starts the battle; each wished creature takes its role and he is told once",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "the cow nobody wished gets nothing",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "the Tank draws the monsters and stands up to them",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 7,
+                  "name": "the Fighter goes for the monsters",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 8,
+                  "name": "when the wave ends every role stops",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 9,
+                  "name": "in the next wave the roles come back, and he is not told again",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 10,
+                  "name": "the Healer does not heal him when he is far from it",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 11,
+                  "name": "the Healer heals him when he is near it",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 12,
+                  "name": "a creature taken out of the arena loses its role at once",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 13,
+                  "name": "the wave ends: nothing is left on anything",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "bee0cca686c9e13b7f19fc48d72fbb00bcb71847e668a01e0dfdbf84f8d80e66",
+                "02-step-1-end.png": "bee0cca686c9e13b7f19fc48d72fbb00bcb71847e668a01e0dfdbf84f8d80e66",
+                "03-his-cat.png": "ae2f771a7adb856f6fbc19d58e8d6662fd7fea4bd57310a120da23626b752028",
+                "04-step-2-end.png": "0adfddb7ba9c2e6dade6039f603ff1c473f86fc660a401674fd8900d808c016b",
+                "05-step-3-end.png": "98cdc100593011b1f50a1430eb7a191ab4f9b2be41f43e27ed2d19fe40ef8357",
+                "06-step-4-end.png": "776f9200e731ed04595622186ed9494fb94b929f8562aa0c7052a3fc7d7d9863",
+                "07-the-roles-shown.png": "991c8229927c0c19f50a31feb23d2ef88f53f2baaba29cc8ea2275af396354bb",
+                "08-step-5-end.png": "d3688dccfc2b2a409af21c813187877727da58d4ab84ed2c420ce0a84afeb2f1",
+                "09-a-tank-holding-monsters.png": "966f7d49415db52b86c6591a1f92c73c0fcd8f83851c2701992604ac3005d098",
+                "10-step-6-end.png": "21b0e0ef767bba9c1dcb2b9cb863e2fe80a37945838b26ebf53c31cf230653a1",
+                "11-a-fighter-engaging.png": "21b5f98e3c7bc9813a1561f82f8514ea5c444456f3d8a311f6d0c94e57b9aa45",
+                "12-step-7-end.png": "64d93e93fe69a7c1102e7cc19f90ee380f501ebf766d610624b23c449d6e7b28",
+                "13-in-the-break-no-roles.png": "5704e8ed716a8a42162a6fe9b23434b0c306f2e49e14811c389228df13f01ca5",
+                "14-step-8-end.png": "dd05c5f5bf6676dadea953f35c11f172a35a56ab6643a655b8e6090d85081f6d",
+                "15-step-9-end.png": "a90f2203fde733ef918fc08dcfbc1959feff5cd91a44d8cb2ebde8bd810f7522",
+                "16-step-10-fail.png": "675ed2b8e6939edcca0c79ce9378573827f0d6c2f53136f38da28a55d26f65e6",
+                "17-step-10-end.png": "675ed2b8e6939edcca0c79ce9378573827f0d6c2f53136f38da28a55d26f65e6",
+                "18-step-11-fail.png": "91bcdbafb78bdf4a4a7354eaa2a47756d156e3767e3eb1e32cb678813130af5a",
+                "19-step-11-end.png": "91bcdbafb78bdf4a4a7354eaa2a47756d156e3767e3eb1e32cb678813130af5a",
+                "20-step-12-end.png": "eba7d8891e2536b094eab3ea3c2cc167f504eb7d29ea8acdf589b28deaf2b808",
+                "21-step-13-end.png": "673d59e3587b944ebf8226256b8f8a5881c82dc1417866202db0dbf1a30f2c53"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "15-arena-guide": {
+          "script": "repo\\arena\\playtests\\15-arena-guide.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "1/2 steps; result D:\\a\\_temp\\out\\15-arena-guide\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive: the guide is in his bag",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "he reads it",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "25f706b1e7cdfde9d0c25a1dc65ceec4ce39d322f0c9f01cbef5cd90b841bbf5",
+                "02-step-1-end.png": "25f706b1e7cdfde9d0c25a1dc65ceec4ce39d322f0c9f01cbef5cd90b841bbf5",
+                "03-guide-first-page.png": "442a75eb75792a80449667a72b94a7a802b496993f487c49314661117f73c5d0",
+                "04-guide-lives-page.png": "6ab82e78eaed65809cfa44e2ba956051b771d96881331eaddef3a546e0533236",
+                "05-guide-breaks-page.png": "af2ca286da77f4cb01b67c2fe82034c7b70ad502c66412e7aa76d2fbef1ea68e",
+                "06-step-2-end.png": "af563ab0ab0b3e914a0933f87eefb63c69af3577708d8cddf98ff20b3204fbb2"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "17-on-solid-ground": {
+          "script": "repo\\arena\\playtests\\17-on-solid-ground.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "0/6 steps; result D:\\a\\_temp\\out\\17-on-solid-ground\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive: the base under the place",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "a hole torn in the arena's floor: he lands on the bedrock, two blocks down, unhurt",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 3,
+                  "name": "a real TNT blast in the arena breaks the floor and not the bedrock",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 4,
+                  "name": "a hole under the spawn is put back within a second, and a respawn lands on it",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 5,
+                  "name": "teleported far below the arena, he is put back in the prep room, unharmed",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 6,
+                  "name": "the picture: the place from outside, on its base",
+                  "verdict": "SKIPPED"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "839363d96244f2bad54d69b3f86d2a133a08988d8ba1f392f878ad48f8a25b59",
+                "02-step-1-end.png": "839363d96244f2bad54d69b3f86d2a133a08988d8ba1f392f878ad48f8a25b59"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "19-creative-not-recorded": {
+          "script": "repo\\arena\\playtests\\19-creative-not-recorded.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "5/6 steps; result D:\\a\\_temp\\out\\19-creative-not-recorded\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he arrives; nobody is on the Champions board yet",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "in Creative, the control panel's best line says his runs are not recorded",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "a battle started in Creative: he is told once, and it is not recorded",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "a Survival battle he switches to Creative in, and back: told once, not recorded",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 5,
+                  "name": "a battle he turns to Spectator in: told, out of it (so it is lost), and not recorded",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 6,
+                  "name": "a battle in Survival all the way goes on the board",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "7c608504d4765cb41eaa979955756fcf9af079ae90ffdc7752303c79a25f13b4",
+                "02-step-1-end.png": "7c608504d4765cb41eaa979955756fcf9af079ae90ffdc7752303c79a25f13b4",
+                "03-panel-best-in-creative.png": "bb70db31d2394f3041a8ad8962e40a251d3839ecd4f62d8284dd04a307ed4767",
+                "04-step-2-end.png": "e2ce523e7453562f5580faf75b034a79e67810a3b19875b1dbda44f07e273dc9",
+                "05-board-after-a-creative-battle.png": "1f0beb4ea8661ac4d240185fda04453f4b84183a23783652e07b35f11e30a0ec",
+                "06-step-3-end.png": "7f10471ad7d18df03c31a6e6a202eb307f22f16273110eb42b11152cbc8b1d2f",
+                "07-told-when-he-switches.png": "264a1b9721134b3b627ffb8be5a4de9fcde5b0384dc7f26292df5cc07365789d",
+                "08-step-4-end.png": "f8477244cb743dea77c5d4540e6b4484aaca0c5365048dd55800e562cbffc59c",
+                "09-step-5-end.png": "e92b3b59869fb4dd2c830490241e856df91f880551e0f653068f7ad472c1a3a8",
+                "10-board-after-a-survival-battle.png": "176f0e6aab44badb4b7d4f5310487b80644766a59d01659500295d071054496f",
+                "11-step-6-end.png": "3cabdf3929061c7e0326c71d62dc87ea6005bfdc90e3a64f125cec24e0bcd4bf"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "25-respawn-in-battle": {
+          "script": "repo\\arena\\playtests\\25-respawn-in-battle.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "2/4 steps; result D:\\a\\_temp\\out\\25-respawn-in-battle\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive, with his respawn point far away",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "knocked out in wave 1, back in the prep room with lives left, and taken back in",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "out of lives the battle is lost, and he watches from the prep room",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 4,
+                  "name": "after the battle his own respawn point is still his",
+                  "verdict": "FAIL"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "6a22df942be805e2efee486e622f549d09538241fe1aee80a0f09f6bddf15732",
+                "02-step-1-end.png": "6a22df942be805e2efee486e622f549d09538241fe1aee80a0f09f6bddf15732",
+                "03-back-in-after-a-knock-out.png": "38b45aa88c7df41367f06bf85f9830f0be63780bc6a6dfaaba393bf76f060bba",
+                "04-step-2-end.png": "df590e4e98d96a920d7acb88ec57e6783144b45e403104cb043367160df97124",
+                "05-step-3-end.png": "fcc45c37d38e234497a95fc1fec087181be21c7a6b38b7902681ad4b6dd1739b",
+                "06-step-4-fail.png": "49ed486a5a3563cbe5c1f42b83fcd0fadf6f6d56ea3db751b34909a2537e9fbd",
+                "07-step-4-end.png": "49ed486a5a3563cbe5c1f42b83fcd0fadf6f6d56ea3db751b34909a2537e9fbd"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        },
+        "5-battle-lost": {
+          "script": "repo\\arena\\playtests\\5-battle-lost.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "1.21.8",
+              "verdict": "FAIL",
+              "detail": "0/7 steps; result D:\\a\\_temp\\out\\5-battle-lost\\1.21.8\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 2,
+                  "name": "he starts a battle with the button",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 3,
+                  "name": "wave 1 comes and he is taken in",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 4,
+                  "name": "the husks knock him out, and with 2 lives left the battle goes on",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 5,
+                  "name": "knocked out again: 1 life left, still on",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 6,
+                  "name": "out of lives: the battle is lost",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 7,
+                  "name": "back in the prep room, and the arena is tidied",
+                  "verdict": "SKIPPED"
+                }
+              ],
+              "frames": {
+                "01-step-1-fail.png": "4854b1fc3379fc4682f163c5b75efa277d688272e0207107e07646361de11ca9",
+                "02-step-1-end.png": "4854b1fc3379fc4682f163c5b75efa277d688272e0207107e07646361de11ca9"
+              },
+              "video": "playtest-1.21.8.mp4"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
