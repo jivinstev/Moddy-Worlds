@@ -72,6 +72,27 @@
       ],
       "setup": ".github/playtest-ci/arena.sh",
       "home_prop": "moddingfromamod.home"
+    },
+    "isle-real-wish": {
+      "playtests": [
+        "isle/playtests/11m-ladder-magician-muse.playtest"
+      ],
+      "versions": [
+        "1.21.8"
+      ],
+      "tags": [
+        "isle-"
+      ],
+      "forks": [
+        "jivinstev/ModdyTheWishWatch",
+        "jivinstev/moddy-worlds:isle"
+      ],
+      "environment": "real-wishes",
+      "secrets": [
+        "MUSE_API_KEY"
+      ],
+      "setup": ".github/playtest-ci/isle-muse.sh",
+      "home_prop": "moddingfromamod.home"
     }
   }
 }
