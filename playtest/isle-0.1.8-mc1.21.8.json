@@ -2,12 +2,12 @@
   "schema": 1,
   "tag": "isle-0.1.8-mc1.21.8",
   "mc": "1.21.8",
-  "run": "https://github.com/jivinstev/Moddy-Worlds/actions/runs/47523112498",
-  "at": "2026-12-05T13:16:10Z",
+  "run": "https://github.com/jivinstev/Moddy-Worlds/actions/runs/47547940111",
+  "at": "2026-12-05T18:00:00Z",
   "green": false,
   "missing": [],
   "failed": [
-    "isle-real-wish/11m-ladder-magician-muse"
+    "isle-real-wish/11-magician-on-the-isle"
   ],
   "legs": {
     "isle": {
@@ -33,9 +33,9 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "8269751938093a6ca361298f87f620a8da3e5e80ebbe6ac0e192f746f27b38cd",
-                "02-his-island.png": "ceaece1fec747ba92ea8f61604f36f90e0e3c8b0ff98f8f5bda852ae369460e3",
-                "03-step-2-end.png": "f757a37354125f5dd88651b97affc2e14f3b3626ffbb5ee1fc49fec5cd0b5d49"
+                "01-step-1-end.png": "0398869ffd10797a609619a3ad103e58c70360b5a0909dc2d9497f64adcd9b30",
+                "02-his-island.png": "11232275a0c47ede01c7986c97e3518dd159e705c9c7f66860803147c816f16f",
+                "03-step-2-end.png": "2e3ec2ef7e4dc48e0e8eda3eb9a180692af573b402effef6feb492474f6adb11"
               },
               "video": "playtest-1.21.8.mp4"
             }
@@ -147,44 +147,44 @@
                 }
               ],
               "frames": {
-                "01-arrived.png": "544f8d1707a6449a39d53df81620cc7c51ed7d5e772487dc057141d2ee47a9a1",
-                "02-step-1-end.png": "4db4fbc628e23a64c845ddcb6447e2fd885d164cc22a1285b9c33cc91a3ef236",
-                "03-step-2-end.png": "e79ef32323549d94d1638cfa64b35fc168c24a78638a2d7ce6b0c4a029d93afe",
-                "04-chopped.png": "fddbd2e410cae7ede4b6f88db8b51e99dcd886f479920420f3028eb22f0b4e9e",
-                "05-step-3-end.png": "712cbeee3a6b794deb4533e1195b2f871c05eda2d678d4ffc6ba6fa8a6d80e9c",
-                "06-table.png": "62e285da809414dd14b668bd51716e9ba64c876338310f9db86ed311fe29f726",
-                "07-step-4-end.png": "8d1cbd0b8b1f569c7c0892002a12417a611c66a51846653d54f384e5f5916790",
-                "08-pickaxe.png": "7258727c1e09ea7e3bacc7895b872ac773120913b7ef8dca7c843d9f6756f7a5",
-                "09-step-5-end.png": "f0a3edf3527de4cd5a3c82f29358cd4a0e342f6d4f17629cbfd9c9566e76c545",
-                "10-the-chest.png": "3b984ec0de26d661c827f9539158c636482da310ca1c3077e8e7f97900887f6f",
-                "11-generator.png": "5d82ac9f76fc076c06070d7ac78b297d8ffc213642af17c3dac7fd377dc6e889",
-                "12-mined.png": "a974a80dca1f2e314b139f57d3fc8d8b935f0fd5c56ae4127d2f3a980d5206eb",
-                "13-step-6-end.png": "16d84fe93b9b1aed41d53a3142ef918785fece5057f5b787a8b9ee5fe904783f",
-                "14-step-7-end.png": "c491aabb4256474194edcff08332b8513849bd5a955a5abe94d03b3b3cb6824b",
-                "15-new-tree.png": "9ed74b72a5bd4ec735c6179a042d5df090c90513bc8acf505e65fb70fcad7ce8",
-                "16-step-8-end.png": "524d56b0fe0e9c04b22bda59ae4136dd749078aa7a442879f2e870f5b64d4a3d",
-                "17-step-9-end.png": "3b2d29685be6002699c7b953003093dc1a3b262301995c58d4914d9fa4d3f1a1",
-                "18-charcoal.png": "690860cdbc53082a18cda79fbcfb0043fca416112841d4530d101b477f20f494",
-                "19-step-10-end.png": "b0dee5cd59336bf81e4fa1e502cde503a941e37c7b2bc3ab55c0c2d9454cdbaa",
-                "20-step-11-end.png": "be1184d9da9aa4d550c7b7a8e57bc72e72b933e115c6e2f2fd2fded52b63d346",
-                "21-step-12-end.png": "d7faeff20616eae65310dacd3afe204d48e1b119dc37c9d3e53e0b4b2b320278",
-                "22-the-farm.png": "9c7118c8be22d19c911cff9567e830a82779a39653af24e86eee3053a081772a",
-                "23-step-13-end.png": "7b00203d4a8d98ecdb1b88fe6a180d1fe7198d4abe3cf7bde481d7ed1df805ca",
-                "24-the-cave.png": "2df9eb8b4899b0c5490f6a63c94af52303358c5bb0a86834805deaecc9a1aed0",
-                "25-beaten.png": "2241b16493ac0762c4a11ee648e20ef47e9103fd91e548381529f30af0185d95",
-                "26-step-14-end.png": "b2a69bff989a9a10da5eb7c9db2323613aa32c8665a50790fd8712191e926eaa",
-                "27-zombie-beaten.png": "77d141f26b11341580f726a0e71d8e9fb963fce040b303bac42650f0b57dc246",
-                "28-step-15-end.png": "d543bb113b66a7cf6ac7375b1209bb089e782dc35cad74de7c45107555d7dfa4",
-                "29-iron.png": "88b4cac0eda29455b6053d712c2eb8f23fbdc8ae11bd9eb045404880db8507c9",
-                "30-step-16-end.png": "05b4b8d61b9072c5cff61a31926cef9ea3f91ac142827befc4b9bc43cfed85ae",
-                "31-step-17-end.png": "43e285cbb7d8384d26a74a131d518c7e3c2a6c46b559af527c9c1edc701b846d",
-                "32-dripstone-and-cauldron.png": "5e1cfc5c1d343136e0410cccdc97d38f9ace55e40c7a6a9fb9e0740f7e3cf1bd",
-                "33-two-lava-buckets.png": "d764d3d4dec9519b45f0cf7e5fd65a36275c9d4e5b02107b72ed95919be4721d",
-                "34-step-18-end.png": "8688d9e5e2f7a1120350ebab0b8369a884d938063ca8d72bf995652fafcb8919",
-                "35-two-cows.png": "e3a9740e1d6cc370ba3ae8859ccd2ad7f1e2959b555dcbf7d75a944df9daffa9",
-                "36-wheat.png": "17a9b192628269ec9def70f0f3ebb6d8cf48ae53d0f1c273cbe7a9e1fb8b9cc3",
-                "37-a-calf.png": "36a2ba2065b1e7b58612ec97ff7501a6d4d76c25c7fd912e28834e304739cb1f",
-                "38-step-19-end.png": "13c4bca109d5e3c0a04ec48f6fa04a0a7ee65b84e3333c1a553c975d90d1aa5c"
+                "01-arrived.png": "af1dd54c0557318b478aabf5647ca55ec49b9716efcb21e384c2c67308df0cf6",
+                "02-step-1-end.png": "fba821e161ddc8bad5cc1d454aaffc2d4a7bef690d19e2debb3821ea6d0e39c8",
+                "03-step-2-end.png": "1b6c99f33305704d65150f1b8a927ee6ecd45f5ce20355bf87c17edb7cd9a86e",
+                "04-chopped.png": "64f3b38ac4205f04e3c53aa0f3b579b2530a12ddbfe98cad0efcc85ff01df20d",
+                "05-step-3-end.png": "63f3817ddc96f4bd482758cd8fec1327b3b6f17d5ee1d0752000b1a4e1620995",
+                "06-table.png": "1d51a70fa321f93750ccd28aa21bd759cc296b30e71fea30a28d14c9d1b92095",
+                "07-step-4-end.png": "dc193e643c5a9cdc37378b08eab4dd8ab21223071ce235fafc643f414d50200b",
+                "08-pickaxe.png": "a1d5cb5990eff4fda905ae7ecfaf7e5ad7047bb0f1cf981642701f89e975443a",
+                "09-step-5-end.png": "519e851583cf224268c17112f1847c8c1fb4d2d8699584f317ea123409fe426b",
+                "10-the-chest.png": "bc16dd717052500b06691175066bf753d00fccf73fe83f64b4fdf9ef7fc0a946",
+                "11-generator.png": "edba511ad7a8495e251b6e61cd9351a3720b5e18ecf807e16634d90426222b1c",
+                "12-mined.png": "e46e46b9d3c2b65e246d84d8d477cada193d379c075c2cd06a046a50347677a2",
+                "13-step-6-end.png": "f4f8f7e88f629f4277e061c0b745c8454e13abd726928957c6cf54bef033b463",
+                "14-step-7-end.png": "e34c904932903c85e750c558ea1e400c1da12bff3864cdeb8d421d7252fff751",
+                "15-new-tree.png": "13199ccb66d94bcf5c1602dc571c405cec9a1ec0f3f53122cf431954ac46ecb1",
+                "16-step-8-end.png": "dcc76ed351673c5b691e12dc6472af0fa142b9c58c64d1c8b191da25f8001b44",
+                "17-step-9-end.png": "d1f612ba8dcbde24f05dd852df2a29cca41e8cd054c754075af3f9820818a436",
+                "18-charcoal.png": "ebd024a34b6b9ca9f342ddd01ed621e7be25049aadbececc25c9645b2dda0ced",
+                "19-step-10-end.png": "321736f3a0f43c906144b119ef0d0967bf48a644ec8d5c73c448a837572e938a",
+                "20-step-11-end.png": "d0511fc11e2b2e861b5f666f0ff06560363aa807c6bc0f8932c39653260c65a8",
+                "21-step-12-end.png": "620bd5edb8d8950f8f14d130b4339b767bcb3c5212de32b0d4186122a223a524",
+                "22-the-farm.png": "a00bb3f9756b427fa622f55e8ac5ac48d0d8c170f67686dfd8f205de54287ed1",
+                "23-step-13-end.png": "13c6b37c4ccfc3810acef72d3bc2ee6bf660fdf229609d92911734409410d9ea",
+                "24-the-cave.png": "7a1d1ce507dcb980039fef046ef998797fbd6bc026d0732d5bd8ca2a22b4c237",
+                "25-beaten.png": "c4ae95cd348e62067a736026ce27600a588f83444b2b574032f9d6a912e1f619",
+                "26-step-14-end.png": "674648c6b95e11b1d02035ec7e87f199553998cc50b02f0acb55e2af839f1129",
+                "27-zombie-beaten.png": "cfef0c8e0e3bffdda769fe8ad2f03d4174748eb6eb8310783b41036e0594a07f",
+                "28-step-15-end.png": "8e7df385703842aa5a3ab957d17560b802b1a49187e61e511e22737d4aa1e031",
+                "29-iron.png": "941cb7cf53a700ebf5f5f965b2154b46acef3ab9f18cace320ffa69c7eb1137c",
+                "30-step-16-end.png": "9d7d2e5e51af5b4eacd64c1b524ba914ffd9faa72176b1c451863a71f56b13df",
+                "31-step-17-end.png": "f4c358fa7cf5c993533457e92b8508e200ac4fa901bf1ffb91a2935ba20d2bdf",
+                "32-dripstone-and-cauldron.png": "9f985379d227d134aa5db6efe0253bd459d71b9f948549a4a04c9574680aeb9f",
+                "33-two-lava-buckets.png": "738228a0a8d9c0413722fbec47a2b406d6122765ead4b99ea4c44e7301cad2c8",
+                "34-step-18-end.png": "4b43c90dd3b161ec703811953169cde064bea2433dc18264a17d6b7b54ba5e0e",
+                "35-two-cows.png": "48ffb58473087ec6d2a98d02e6395be081f78a0d126cd510c5813af8b881b451",
+                "36-wheat.png": "9dee7166caa561092e6150901f1c19de4cd90b22853597920194700415f145d8",
+                "37-a-calf.png": "17a4030b1067fe826e61af7ae3707c62c67c1a1c8b79a2f2cb396c73958b359b",
+                "38-step-19-end.png": "3a8c3f752150bca52b3e39437cdaaf6233e0f8d96834caed339023893106047c"
               },
               "video": "playtest-1.21.8.mp4"
             }
@@ -216,11 +216,11 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "9b49df56d4956cdce532d3e26f3266bdb0bb1faac3ac37b7916dcc6a0d8aa1f3",
-                "02-apprentice-page.png": "c61111699f88a3ab24374d91f88205920cc76f7a4bd3ecc10e1389f3d15716ab",
-                "03-step-2-end.png": "1c3aec9fdffc9f86b9b3b6c4e0e2dd08ecc66a086eb96e5376b227f201f9186d",
-                "04-granted.png": "2ec1dd9a29ebcddb6d3e930f27fdcd172d4758d50f440c0334a66275e521d94c",
-                "05-step-3-end.png": "68a2da7c0f3d76550068afd42a48f8ec3163f28520e15feef4290340f9894adf"
+                "01-step-1-end.png": "77bce1996f4fd838487e67d2e52fa34107fcd57f1162037e429d119049611c7a",
+                "02-apprentice-page.png": "bccd3e5cea1f72b5daa1fc1ab6156f4babd81a6d804e5a1426f2b99c9eb6cfa3",
+                "03-step-2-end.png": "e9dd4a157871c96e32cbe580f94a4b656d98f0a6a4e85f906e38c43f6fd51cd4",
+                "04-granted.png": "a16629e23bc805b4483d780df1ccbf77af4375652fd3c2c196fe5e86d4e8bafd",
+                "05-step-3-end.png": "2b2f4e1cdfc8745cb64006958cb26a95e14f4c4628c5483c39f736f35d62db37"
               },
               "video": "playtest-1.21.8.mp4"
             }
@@ -252,9 +252,9 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "10dc9a52836e1f52c7955b9d0e6be92070dc6a9bcf32504ace4c9f047c6b15e8",
-                "02-step-2-end.png": "98279c38dbaf88755ceccd8daebd517483836860901d0a0bcc8ae8a25650d203",
-                "03-step-3-end.png": "985e3dd3ddf299d5e05e55164233acd6c97e31ccac1ea158d8376abe6679284f"
+                "01-step-1-end.png": "f3dcce3b1bdb03a9af883165c94e296f508accfd94b64f3e907242316ba5f8cd",
+                "02-step-2-end.png": "8184725ba49770f3c79b327fd378d2d5f29d25103a5b866dd313159544eb4fcf",
+                "03-step-3-end.png": "e96b6061738486ece9e39e2ebc5c664678bc97f61ea088464ebea18333507945"
               },
               "video": "playtest-1.21.8.mp4"
             }
@@ -264,14 +264,14 @@
     },
     "isle-real-wish": {
       "1": {
-        "11m-ladder-magician-muse": {
-          "script": "repo\\isle\\playtests\\11m-ladder-magician-muse.playtest",
+        "11-magician-on-the-isle": {
+          "script": "repo\\isle\\playtests\\11-magician-on-the-isle.playtest",
           "verdict": "FAIL",
           "versions": [
             {
               "mc": "1.21.8",
               "verdict": "FAIL",
-              "detail": "5/11 steps; result D:\\a\\_temp\\out\\11m-ladder-magician-muse\\1.21.8\\frames\\playtest-result.json",
+              "detail": "2/6 steps; result D:\\a\\_temp\\out\\11-magician-on-the-isle\\1.21.8\\frames\\playtest-result.json",
               "steps": [
                 {
                   "n": 1,
@@ -280,80 +280,43 @@
                 },
                 {
                   "n": 2,
-                  "name": "the Magician on, on his Muse API key",
+                  "name": "the Magician on, with what this machine has",
                   "verdict": "PASS"
                 },
                 {
                   "n": 3,
-                  "name": "wish 1: wood, saplings and apples",
-                  "verdict": "PASS"
+                  "name": "a wish from the Isle's guide: some oak planks, one wish from his bank",
+                  "verdict": "FAIL"
                 },
                 {
                   "n": 4,
-                  "name": "Benchmarking, Time to Mine and Time to Farm: planks, a crafting table, sticks, a wooden pickaxe and a hoe by hand",
+                  "name": "a big gift, kept modest: at most one stack",
                   "verdict": "FAIL"
                 },
                 {
                   "n": 5,
-                  "name": "wish 2: a stone pickaxe, a furnace and torches",
-                  "verdict": "PASS"
+                  "name": "a wish the Isle refuses, said and free: make it night",
+                  "verdict": "FAIL"
                 },
                 {
                   "n": 6,
-                  "name": "Burnt Logs: charcoal from his own furnace",
-                  "verdict": "FAIL"
-                },
-                {
-                  "n": 7,
-                  "name": "wish 3: iron, a cauldron and lava",
-                  "verdict": "FAIL"
-                },
-                {
-                  "n": 8,
-                  "name": "The Heart of the Grind: the chest's ice and lava, a cobblestone generator he mines",
-                  "verdict": "FAIL"
-                },
-                {
-                  "n": 9,
-                  "name": "Time to Get Deadly and Zombie Hunter: a wished zombie, beaten by hand",
-                  "verdict": "FAIL"
-                },
-                {
-                  "n": 10,
-                  "name": "New Friends: two wished cows, fed wheat by hand, and a calf",
-                  "verdict": "PASS"
-                },
-                {
-                  "n": 11,
-                  "name": "all 18 goals",
+                  "name": "a guide wish typed with /wish: two cows",
                   "verdict": "FAIL"
                 }
               ],
               "frames": {
-                "01-arrived.png": "126488eca3dbec958d99764411c81143a00bbc99d7d5ba2cfba025f04425dc95",
-                "02-step-1-end.png": "72c1646b54afc20a15e4a03aa900cb828bc8e8c6bdc3eddeda4664510c9a5c96",
-                "03-magician-on.png": "c42d29ffa0c8d511edd61ddf7b7284f0d1466f894bc8961b3f6865833eef940e",
-                "04-step-2-end.png": "b126a02769eef278fdbc276804a1ec3b7083c91cd42fb65be2f5974a5e0d8262",
-                "05-wish-1.png": "060d7ca3d489b4a759e5398fa9834e20e3fa9cbcaacb8bebcfdb589a84c2fe05",
-                "06-after-wish-1.png": "a8c10063dfedeb87df751802fff487db7db7a738b09e3ec8eaffbee8bff39765",
-                "07-step-3-end.png": "e4df49a9d76b93a7b4294988d0aaeb3bf25fc0dafe50e480abaeca5215bf0dd4",
-                "08-step-4-fail.png": "871228cb5c9dcfee71520f92fbc126c502d68c2ad5a6eb94dae50341fb220054",
-                "09-step-4-end.png": "871228cb5c9dcfee71520f92fbc126c502d68c2ad5a6eb94dae50341fb220054",
-                "10-wish-2.png": "9fc7d1c57ec0a731dd35e433c8be4a2ea8c48536584646235a32c3d781238bb2",
-                "11-step-5-end.png": "9f81e3fdaa99ba01e05e2f7cc04a606691e68ef91021ead8819e975acfc56e57",
-                "12-step-6-fail.png": "47ae1247f2c008ef543b251b73cf4e777136204c7c63a30699363e9635904c5c",
-                "13-step-6-end.png": "47ae1247f2c008ef543b251b73cf4e777136204c7c63a30699363e9635904c5c",
-                "14-step-7-fail.png": "e68f68c8a426f44e0ea8e60ae2303b3f8c0b1a2fb54dee4bf6df534b1e072408",
-                "15-step-7-end.png": "e68f68c8a426f44e0ea8e60ae2303b3f8c0b1a2fb54dee4bf6df534b1e072408",
-                "16-step-8-fail.png": "6ae89ba78c4cd004b20fdc2512a640b13d5a6ffc9b5f94d8584a4fd6eb4a0884",
-                "17-step-8-end.png": "6ae89ba78c4cd004b20fdc2512a640b13d5a6ffc9b5f94d8584a4fd6eb4a0884",
-                "18-step-9-fail.png": "a3d5fd0649562c35b7fcb0c5e6c5fe03f5fcf178ede2d2973a83c57317343f4a",
-                "19-step-9-end.png": "a3d5fd0649562c35b7fcb0c5e6c5fe03f5fcf178ede2d2973a83c57317343f4a",
-                "20-two-cows.png": "94b5eba132bdb6525c7be3b921b179a55a058aaf4501aefc31232fecdc9719af",
-                "21-a-calf.png": "81b92ebd0da4afa499c23aa5ff5f397aba66c8f93fee3b5454b17ab3cae8e711",
-                "22-step-10-end.png": "2bf20f6fb1b13bf794358cffd6e328df6870e3bcafec748afdbf4fa7bc281ee8",
-                "23-step-11-fail.png": "dbd2e2f155d61bafced69dd0c6b6fbf264b4fd0cc37482473a9b4b99aa0b7746",
-                "24-step-11-end.png": "dbd2e2f155d61bafced69dd0c6b6fbf264b4fd0cc37482473a9b4b99aa0b7746"
+                "01-arrived.png": "ddff64c742bef116f3b047eeb8b037d90b0fbd6908723fd65abbda5c365aa2d6",
+                "02-step-1-end.png": "d352f1bd1c82dc49a6ffe8ac54ef197c0c9f73fcc0c10caa685fbd800a1135c4",
+                "03-magician-on.png": "7ffb968b2c24eb717ca645b17f7547fcec9c183160ce369206b2cb609c7ce956",
+                "04-step-2-end.png": "14757abbdf3a0affbe88772b64bab00be49d501750324daf691cbb089f1500ed",
+                "05-step-3-fail.png": "e3b41cfdf9e70733347226f0824e0fce2c1ed6360c8c02764dcc4fe6aa8e34ec",
+                "06-step-3-end.png": "e3b41cfdf9e70733347226f0824e0fce2c1ed6360c8c02764dcc4fe6aa8e34ec",
+                "07-step-4-fail.png": "7a0f71c6721b2a27a3a0373fa5a10816afb9bc46e17031d5c2083835b59ec583",
+                "08-step-4-end.png": "7a0f71c6721b2a27a3a0373fa5a10816afb9bc46e17031d5c2083835b59ec583",
+                "09-step-5-fail.png": "953a2bdb20cbeb9ee2e8471c6702a8e00b87a2c52a29b81370d9020e383c152f",
+                "10-step-5-end.png": "953a2bdb20cbeb9ee2e8471c6702a8e00b87a2c52a29b81370d9020e383c152f",
+                "11-step-6-fail.png": "b92959e87b5d99635c48df791500a3c0144554d9bcaa0a0aa3c25879dcdbdc77",
+                "12-step-6-end.png": "b92959e87b5d99635c48df791500a3c0144554d9bcaa0a0aa3c25879dcdbdc77"
               },
               "video": "playtest-1.21.8.mp4"
             }
