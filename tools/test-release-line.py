@@ -16,8 +16,10 @@ WORKFLOW = os.path.join(ROOT, ".github", "workflows", "release-line.yml")
 
 # Must match MMVU's round records (jivinstev/mc-mod-version-upgrade issue 354): what the weekly round commits straight
 # to a release line is the known-issues ledger (under .port/), the README Ports block, and the regenerated Port CI
-# workflows. Change this list and MMVU's together.
-EXPECTED_PORT_ONLY = [".github/workflows/port-ci*.yml", ".port/*", "core-commit.lock", "README.md"]
+# workflows. Change this list and MMVU's together. Two more are this repository's own: core-commit.lock (main's commit
+# pin, emptied here) and a world's core.lock (the release pin: the round's re-pin of each world to the core release of
+# its round, which on main is a commit pin instead, so it is never on main).
+EXPECTED_PORT_ONLY = [".github/workflows/port-ci*.yml", ".port/*", "core-commit.lock", "[!/]*/core.lock", "README.md"]
 
 
 def workflow_text():
@@ -114,6 +116,26 @@ class CheckOnFakeCommits(unittest.TestCase):
         code, out = self.run_check()
         self.assertEqual(1, code, out)
         self.assertIn("::error::", out)
+
+    def test_world_core_lock_repin_passes(self):
+        # the round's re-pin: a world's Port CI workflow and its core.lock, on the release line alone
+        self.write(".github/workflows/port-ci.yml", "name: Port CI\n# core 1.0.23\n")
+        self.write("arena/core.lock", "core_tag=moddingfromamod-1.0.23-mc1.21.8\n")
+        self.commit("Re-pin the worlds' core to moddingfromamod-1.0.23-mc1.21.8")
+        code, out = self.run_check()
+        self.assertEqual(0, code, out)
+
+    def test_nested_core_lock_and_core_lock_with_code_fail(self):
+        self.write("arena/src/core.lock", "x\n")
+        self.commit("a core.lock that is not a world's pin")
+        code, out = self.run_check()
+        self.assertEqual(1, code, out)
+        git(self.work, "reset", "-q", "--hard", "HEAD~1")
+        self.write("arena/core.lock", "core_tag=moddingfromamod-1.0.23-mc1.21.8\n")
+        self.write("src/A.java", "class A { int x; }\n")
+        self.commit("a re-pin with code")
+        code, out = self.run_check()
+        self.assertEqual(1, code, out)
 
     def test_port_ci_mixed_with_java_fails(self):
         self.write(".github/workflows/port-ci.yml", "name: Port CI\n# kit v94\n")
