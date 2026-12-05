@@ -64,8 +64,6 @@ moddy apprentice a fire sword
 @click slot 0
 @expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
 @wait 2s
-@key key.keyboard.escape
-@wait 10t
 @expect screen none within 3s
 
 @step WAVES 10, and he starts the battle

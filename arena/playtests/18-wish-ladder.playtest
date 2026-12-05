@@ -286,6 +286,10 @@ kill @e[tag=moddyarena_wave]
 @expect chat Events are open now! within 3s
 @wait 10t
 @shot moment-events-open
+# he fires it from the middle of the arena, facing north (SHORTCUT: a teleport): fired from beside the arena's wall,
+# the safe-spot step that lifts a player out of blocks once set him on the wall, out of the place, and lost the battle
+teleport @s 0.5 64 12.5 180 0
+@wait 10t
 @key key.hotbar.5
 @key key.use
 @expect chat Locked gone within 8s
