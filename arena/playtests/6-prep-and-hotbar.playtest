@@ -108,6 +108,10 @@ teleport @s 0.5 64 21.5 180 0
 @expect screen InventoryScreen within 3s
 @click slot 38 shift
 @key key.inventory
+# until the server has the shift-click (the check came 3 ms after it in a 26.3 run, before the server had it)
+@repeat 40 until execute unless items entity @s hotbar.2 *
+@wait 1t
+@end-repeat
 @assert execute unless items entity @s hotbar.2 *
 @wait 1s
 @shot on-the-hotbar
