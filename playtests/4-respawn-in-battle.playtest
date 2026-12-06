@@ -46,7 +46,15 @@ kill @s
 @expect chat The arena is tidy again within 30s
 
 @step after the battle a respawn is the world spawn again
+# The prep room's x is read now, while he stands in it and its marker is loaded: after the respawn he is 300 blocks
+# away, the marker's chunk can unload within the 3 s, and an `execute at @e[tag=prep_mark]` then finds nothing and
+# fails a respawn that went to the right place.
+scoreboard objectives add pt dummy
+execute store result score #prep pt run data get entity @e[tag=prep_mark,limit=1] Pos[0]
 @wait 2s
 kill @s
 @wait 3s
-@assert execute at @e[tag=prep_mark,limit=1] unless entity @s[distance=..100]
+# read: how far he woke from the prep room along x (the arena was built 300 blocks along x from the world spawn)
+execute store result score #me pt run data get entity @s Pos[0]
+scoreboard players operation #prep pt -= #me pt
+@assert execute if score #prep pt matches 100..

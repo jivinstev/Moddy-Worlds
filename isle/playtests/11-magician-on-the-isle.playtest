@@ -92,7 +92,10 @@ moddy wishes
 @expect screen /make a wish/ within 10s
 @type "make it night"
 @click button "Make my wish"
-@expect chat /time is the same for every island/ within 300s
+# The refusal is said either by the Isle's rule gate (its rule's words) or by the Magician itself before it tries,
+# from the world-rules guidance the core gives it ("I can't change day and night on this island — but in Moddy's
+# Workshop…"); both are the Isle refusing. The clock and the free count below are what the step holds.
+@expect chat /time is the same for every island|day and night|Moddy's Workshop/ within 300s
 @wait 5s
 # read: the clock still at noon
 execute store result score #time pt run time query daytime
