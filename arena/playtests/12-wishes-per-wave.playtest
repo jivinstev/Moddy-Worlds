@@ -1,5 +1,5 @@
-# Moddy Arena: a limited number of hotbar wishes in each wave. In prep he makes a Fire Sword with the Apprentice and puts
-# it on his hotbar from its page. In the battle his own bar at the top says how many hotbar wishes he has left this
+# Moddy Arena: a limited number of hotbar wishes in each wave. Before the battle he makes a Fire Sword with the Apprentice
+# (in the arena, so its wish goes in his Wish Bag) and puts it on his hotbar from the bag. In the battle his own bar at the top says how many hotbar wishes he has left this
 # wave (5 by default) and empties as he fires. The slot's sweep lasts the arena's 10-second rest, not the core's one
 # second: a click while it sweeps makes nothing. When the five are used, a sixth fire is refused with one short line
 # and the wish stays on his hotbar. When the wave is cleared the count starts again, and the next fire costs one of the
@@ -30,25 +30,29 @@ effect give @s minecraft:saturation 1200 0 true
 moddy wishes
 @expect chat /can be fired in a battle, 5 each wave/ within 5s
 
-@step an Apprentice sword, on his hotbar from its page
+@step an Apprentice sword, on his hotbar from his Wish Bag
+# the core's thing page and its "Add to hotbar" tile are gone (the Wish Bag replaced My wishes). A sword made in the
+# prep room is only the real item, so he makes it standing in the arena (no battle yet): it lands, and its wish goes in
+# his Wish Bag; he takes a copy and puts it in hotbar slot 4 (menu slot 84 of the bag's 9x6 chest)
+teleport @s 0.5 64 8.5 180 12
+@wait 10t
 moddy apprentice a fire sword
 @expect screen Container within 10s
 @click slot 0
-@expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
+@expect chat /Fire Sword( [0-9]+)? is in your Wish Bag now/ within 60s
 @wait 2s
+teleport @s 0.5 64 21.5 180 12
+@wait 10t
 @key key.hotbar.1
 @key key.use
 @expect screen /make a wish/ within 10s
-@click button "My wishes"
-@expect screen My wishes within 10s
-@click item "Fire Sword"
-@expect screen Fire Sword within 10s
-@click item "Add to hotbar"
-@expect chat On your hotbar, slot 4 within 10s
+@click button "My Wish Bag"
+@expect screen Wish Bag within 10s
+@click item "Wish: Fire Sword"
+@wait 5t
+@click slot 84
 @wait 1s
 @assert execute if items entity @s hotbar.3 minecraft:paper
-@key key.keyboard.escape
-@wait 10t
 @key key.keyboard.escape
 @wait 10t
 @expect screen none within 3s
