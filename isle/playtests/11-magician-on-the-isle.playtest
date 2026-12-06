@@ -1,0 +1,109 @@
+# Scarcity Isle with the Magician on: what the Isle does to a typed wish, end to end, in a few short wishes from the
+# Isle's own guide. It tests the Isle (its wish bank, its clamp, its world rules), not the wish engine: the crafter's
+# ladder (10-ladder-crafter) climbs the whole Isle, and the core's own playtests test the Magician.
+# Turning the Magician on is SETUP: the one button the setup offers for what this machine has, a Claude subscription
+# (a Mac with Claude Code signed in) or API keys (CI: MUSE_API_KEY and Muse Code), then the Magician check. It spends
+# real Magician wishes: run it once, never in a loop. It expects a new player's Moddy home.
+# Commands are setup or a read of the world's state, except the lines marked `# SHORTCUT: <why>`.
+# play-timeout: 1800
+# Needs a Gate C carrier with `@click item /regex/` (jivinstev/mc-mod-version-upgrade#388).
+@intent a Magician on the Isle: a guide wish granted and charged, a big gift kept modest, a wish the Isle refuses for free
+@world flat seed=1
+@continue-on-fail
+
+@step arrive on his island
+@expect chat How to use Moddy within 90s
+@repeat 30 until execute if entity @s[y=60,dy=12]
+@wait 1s
+@end-repeat
+@wait 2s
+@assert execute if entity @s[x=-1024,y=66,z=-1024,dx=0,dy=0,dz=0]
+# setup: a survival player at noon, the clock stopped so the refused wish below can be checked against it
+gamemode survival
+time set noon
+weather clear
+gamerule doDaylightCycle false
+effect give @s minecraft:resistance 3000 4 true
+scoreboard objectives add pt dummy
+# SHORTCUT: stands at the middle of his island's long side (walking there is not what the step tests)
+tp @s -1023.5 66 -1022.5 0 0
+moddy wishes
+@expect chat Your wishes: 10/10 within 10s
+@shot arrived
+
+@step the Magician on, with what this machine has
+@key key.hotbar.1
+# looking up at the sky, so the right-click opens his watch and not a block he faces
+@aim look 0 -60
+@key key.use
+@expect screen /make a wish/ within 10s
+@click button "Turn on the Magician"
+@expect screen Magician setup within 10s
+@click item /Use my Claude subscription|Use API keys/
+@expect chat /the magician is on/ within 600s
+@wait 2s
+# the Magician check grants one real test wish as him, and the Isle's bank charges it like any wish (by design)
+moddy wishes
+@expect chat Your wishes: 9/10 within 10s
+@shot magician-on
+
+@step a wish from the Isle's guide: some oak planks, one wish from his bank
+@key key.hotbar.1
+@aim look 0 -60
+@key key.use
+@expect screen /make a wish/ within 10s
+@type "some oak planks"
+@click button "Make my wish"
+@expect chat /It's here/ within 300s
+# the wish's last words: until they are said, the next wish waits for this one to settle
+@expect chat /wishes left/ within 60s
+@wait 3s
+@assert execute if items entity @s container.* minecraft:oak_planks
+moddy wishes
+@expect chat Your wishes: 8/10 within 10s
+@shot planks
+
+@step a big gift, kept modest: at most one stack
+@key key.hotbar.1
+@aim look 0 -60
+@key key.use
+@expect screen /make a wish/ within 10s
+@type "ten stacks of cobblestone"
+@click button "Make my wish"
+@expect chat /It's here/ within 300s
+# the wish's last words: until they are said, the next wish waits for this one to settle
+@expect chat /wishes left/ within 60s
+@wait 3s
+# read: how much cobblestone he holds (clear with a count of 0 removes nothing)
+execute store result score #cobble pt run clear @s minecraft:cobblestone 0
+@assert execute if score #cobble pt matches 1..64
+moddy wishes
+@expect chat Your wishes: 7/10 within 10s
+@shot cobblestone
+
+@step a wish the Isle refuses, said and free: make it night
+@key key.hotbar.1
+@aim look 0 -60
+@key key.use
+@expect screen /make a wish/ within 10s
+@type "make it night"
+@click button "Make my wish"
+@expect chat /time is the same for every island/ within 300s
+@wait 5s
+# read: the clock still at noon
+execute store result score #time pt run time query daytime
+@assert execute if score #time pt matches 5000..7000
+moddy wishes
+@expect chat Your wishes: 7/10 within 10s
+@shot refused
+
+@step a guide wish typed with /wish: two cows
+wish two cows
+@expect chat /It's here/ within 300s
+# the wish's last words: until they are said, the next wish waits for this one to settle
+@expect chat /wishes left/ within 60s
+@wait 3s
+@assert execute if entity @e[type=minecraft:cow,distance=..24]
+moddy wishes
+@expect chat Your wishes: 6/10 within 10s
+@shot cows
