@@ -13,17 +13,19 @@ reviewer may add `missing` (a file that should exist) and `shared` (a shared hel
 the reviewing agent, distinct from the fixer; `commit` is the commit reviewed (`git rev-parse --short HEAD`).
 tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never changes a verdict.
 
-- reviewer: fresh agent session_01Cvm3m5znDbzA2cZywmhugK, not the fixer
-- date: 2026-12-05
-- commit: c5063fa
+- reviewer: fresh agent session_01Cvm3m4KS56N1qWAJ4Yvbw7, not the fixer
+- date: 2026-12-06
+- commit: 84e3f60
 
 | kind | file | verdict | note |
 |---|---|---|---|
-| changed | arena/core.lock | ok | generated pin moved from the 1.0.23 mc1.21.11 core jar to the 1.0.23 mc26.1.2 pre-release (tag, asset, sha256 32c20a66... matches the built jar and branch.properties port_jar); same core version, this Minecraft; header names .port/26.1.2 |
-| changed | arena/gradle.properties | ok | only the version keys: minecraft 26.1.2, range [26.1.2,26.1.3), NeoForge 26.1.2.130, java 25 (26.1 needs Java 25), level_pack_format 101.1 (the format the 26.1 BPR02 packs declare); all equal branch.properties prop.* |
-| changed | isle/core.lock | ok | identical to arena/core.lock: re-pinned to the mc26.1.2 build of core 1.0.23 |
-| changed | isle/datapacks.lock.json | ok | the three BPR02 SkyBlock packs moved to their 26.1 builds (standard_skyblock 2.1.6, sky_void_additions 1.5.2, skyblock_advancements 1.0.12), mc 26.1-26.1.2, format 101.1; sha1 and bytes checked against the downloaded zips (advancements' bytes 343558 is really unchanged) and each pack.mcmeta says min/max_format [101,1]; licence, copyright, folder and purpose unchanged |
-| changed | isle/gradle.properties | ok | only the version keys, as arena: 26.1.2, NeoForge 26.1.2.130, java 25, level_pack_format 101.1 |
-| changed | tools/leak-rules.txt | ok | a [neoforge-versions] section allowing the 26.x four-part NeoForge versions by exact anchored text (the IPv4 rule misreads them); the same block 26.2 and 26.3 carry, needed only on 26.x branches; narrow, no rule weakened |
+| changed | arena/core.lock | ok | generated pin (core-pins.py from .port/26.1.2/branch.properties) moved from the 1.0.26 mc1.21.11 core jar to the 1.0.26 mc26.1.2 pre-release: tag, asset and sha256 f9a39af5... equal branch.properties port_jar and the release asset's digest (checked over the API); same core version as the parent, this Minecraft. REMERGE.json's authors' entry (1.0.23 -> 1.0.26, written as the mc1.21.8 pin) is carried in substance (1.0.26 at this version), but its literal lines are not in the file, so the done list still lists it for the fixer to clear |
+| changed | arena/gradle.properties | ok | only the version keys differ from the parent: minecraft 26.1.2, range [26.1.2,26.1.3), NeoForge 26.1.2.130, java 25 (26.1 needs Java 25), level_pack_format 101.1 (the 26.1 BPR02 packs' format); all equal branch.properties prop.*; mod_version 0.1.10 is the parent's (from main) |
+| changed | isle/core.lock | ok | identical to arena/core.lock: re-pinned to the mc26.1.2 build of core 1.0.26, sha256 matches the release asset; same REMERGE note as arena |
+| changed | isle/datapacks.lock.json | ok | unchanged since the last review (c5063fa): the three BPR02 SkyBlock packs on their 26.1 builds (standard_skyblock 2.1.6, sky_void_additions 1.5.2, skyblock_advancements 1.0.12), mc 26.1-26.1.2, format 101.1; licence, copyright, folder and purpose unchanged |
+| changed | isle/gradle.properties | ok | only the version keys differ from the parent, as arena: 26.1.2, NeoForge 26.1.2.130, java 25, level_pack_format 101.1; mod_version 0.1.9 is the parent's |
+| changed | tools/leak-rules.txt | ok | unchanged since the last review: a [neoforge-versions] section allowing the 26.x four-part NeoForge versions by exact anchored text (the IPv4 rule misreads them), the same block 26.2 and 26.3 carry; narrow, no rule weakened |
 
-Behaviour inventory (item 7): the branch has no `.port/INVENTORY.json`, so there is no hook item to account for and no `item` row; item 7 stays open until `tools/layer-inventory.py build` writes it (a done-list item, not a reviewed row).
+Behaviour inventory (item 7): `.port/INVENTORY.json` (layer-inventory.py build, base 1.21.8) now exists and lists 0 items (no mixin, injection, event, render, registry or shader hook in the base tree), and layer-inventory check_branch at 84e3f60 reports none unaccounted, so no hook id needs a row and there is no `item` row. The committed `.port/26.1.2/INVENTORY-CHECK.json` is still missing (a done-list item for the fixer, not a reviewed row).
+
+Outside the rows (no verdict asked): the Java changes from the parent are the rename rows' output; sampled LevelClaim (26.1 saved data keyed by an Identifier, data/<modid>/level.dat; an upgraded world still claims through its packs and is re-recorded), WishBankService (ServerBossEvent takes a UUID), IslandPregen (ChunkPos record accessors): behaviour kept.
