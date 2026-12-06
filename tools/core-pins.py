@@ -59,6 +59,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -113,8 +114,10 @@ def branch_pin(root=ROOT):
     sub = p.get(SUBSTITUTE, "")
     if not sub.startswith(GA + ":") or not sub[len(GA) + 1:]:
         raise ValueError(f"{rel}: {SUBSTITUTE} must be {GA}:<version> beside {PORT_JAR}, got {sub!r}")
-    return {"repo": m["repo"], "tag": m["tag"], "asset": m["asset"], "sha256": parts[1], "group": GROUP,
-            "artifact": ARTIFACT, "version": sub[len(GA) + 1:]}
+    # the URL may percent-encode the asset name (layer-deps.py writes `+` as `%2B`); the pin is the asset's own name,
+    # as the workflows and core.lock spell it
+    return {"repo": m["repo"], "tag": m["tag"], "asset": urllib.parse.unquote(m["asset"]), "sha256": parts[1],
+            "group": GROUP, "artifact": ARTIFACT, "version": sub[len(GA) + 1:]}
 
 
 def repin_commands(root=ROOT):
@@ -645,6 +648,11 @@ def self_test_version_branch():
             for w in ("arena", "isle"):
                 workflow_of(w, root).write_text(wf(wver), encoding="utf-8")
             assert run_check(root, quiet, quiet) == 0, (bver, wver, world_problems("arena", root)[1])
+        # layer-deps.py percent-encodes the asset in the URL (`+` as `%2B`): the same pin as the workflow's `+`
+        bp.write_text(props().replace(asset, asset.replace("+", "%2B")), encoding="utf-8")
+        assert branch_pin(root)["asset"] == asset, branch_pin(root)
+        assert run_write(root, out=quiet, err=quiet) == 0 and run_check(root, quiet, quiet) == 0
+        assert read_props(root / "arena" / "core.lock")["core_asset"] == asset
         bp.write_text(props(), encoding="utf-8")
         for w in ("arena", "isle"):
             workflow_of(w, root).write_text(wf(), encoding="utf-8")
