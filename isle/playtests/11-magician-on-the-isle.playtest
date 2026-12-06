@@ -32,11 +32,15 @@ moddy wishes
 @shot arrived
 
 @step the Magician on, with what this machine has
+# the world must have finished loading first: on a busy Windows runner the level screen was still up when
+# the right-click came, and the click was lost
+@expect screen none within 60s
+@wait 2s
 @key key.hotbar.1
 # looking up at the sky, so the right-click opens his watch and not a block he faces
 @aim look 0 -60
 @key key.use
-@expect screen /make a wish/ within 10s
+@expect screen /make a wish/ within 30s
 @click button "Turn on the Magician"
 @expect screen Magician setup within 10s
 @click item /Use my Claude subscription|Use API keys/
