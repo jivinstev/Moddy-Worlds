@@ -2,13 +2,11 @@
   "schema": 1,
   "tag": "arena-0.1.10-mc26.3-r2",
   "mc": "26.3",
-  "run": "https://github.com/jivinstev/Moddy-Worlds/actions/runs/47703848083",
-  "at": "2026-12-06T22:12:27Z",
-  "green": false,
+  "run": "https://github.com/jivinstev/Moddy-Worlds/actions/runs/47717295089",
+  "at": "2026-12-06T23:56:43Z",
+  "green": true,
   "missing": [],
-  "failed": [
-    "arena/6-prep-and-hotbar"
-  ],
+  "failed": [],
   "legs": {
     "arena": {
       "1": {
@@ -73,18 +71,18 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "d1b298c82e0e53ed50868df1af3d3768fe3e180c28a2627c765ff1ebd52adedf",
-                "02-step-2-end.png": "c23683d34b0b946d9d69229f1ec009ee46c7fcbe7d1a63fa993b2a915a6fada0",
-                "03-step-3-end.png": "3d9a95ccaa02e993f3d54535f90853c23b20f0b6d7aa6bb10c40e88405e5e4c7",
-                "04-step-4-end.png": "fcc070744ed12b4c82c962a8745d56e86bbcd7dea669d0698ed87f2dee1c62fd",
-                "05-step-5-end.png": "e58ec5b6b2a578c8a406b033be918707ff96a922140110c1bc7b37a7d47d31b2",
-                "06-shut-gate-from-the-prep-room.png": "273dd70cb47de5548813c462f7c58c206eecf0360ec6f259afdc095128589be2",
-                "07-step-6-end.png": "9dcacbaa69d0548402d2c4afbc9ad1d0194d4dbb9baebc7a28e58295cc38fee8",
-                "08-open-in-the-break.png": "658108f3c6a915223a3d519b90a74512ce4117eabc1cc3d0a585927969422a3a",
-                "09-step-7-end.png": "f7ccc22d4bd676e4f66ba560ed4eef563ec33c621eb2c8557d07ab6c199c3e95",
-                "10-step-8-end.png": "ba521d924c48fe76843affde7b9dc59c1db7db5ea979799d993f1f9a53208313",
-                "11-step-9-end.png": "aba9a55239911369c03ec5deb5de0fa83a1de5c812968fba07aa26dc6479cbff",
-                "12-step-10-end.png": "f41f5024eb063f5e337a12411836f11ffd9c0f699b8476a9dd7db9ebd5ecd102"
+                "01-step-1-end.png": "5bedeb2407c5a6cb82c532b70915c1346e144511db5206b73fa019ea95e3560b",
+                "02-step-2-end.png": "7f28da076f8ae727e93926f5c76f83b2648dc05769dd4e817b61478ac33b372b",
+                "03-step-3-end.png": "85a472520f7eaf69e22643e5d7d1fd5a16e4030ae00be172757b5cec954ca1cd",
+                "04-step-4-end.png": "41576711f87771dd83f49442927bcb9bda8003abfb08c94c6bc003b4f7aa0b6b",
+                "05-step-5-end.png": "ba33939f3ea88ea8fc3087e8364c4fe97bf91856ffcb411ebb23d3768f6164db",
+                "06-shut-gate-from-the-prep-room.png": "84d8312196b62f548b4d8123f0d8fa589961dee42458e794e81b45cdcb401228",
+                "07-step-6-end.png": "d89b6d65aaa19ea24cca11d28258923f89e6d15458217dde37b53670e7f7fd9f",
+                "08-open-in-the-break.png": "4374e4d7383d6798bfc19624b24365bd99bc11ccfe1072be64b9ee3b6b09c49a",
+                "09-step-7-end.png": "9c4092340b1f333cd26127ee2a7196ef03ba6e6d7ae8ce9efb8a3edc46bea03b",
+                "10-step-8-end.png": "6e99f2d3a1a1f5c2abfd81753905573cb726e53bbde5b176db7dcaa2682ac837",
+                "11-step-9-end.png": "e9d55b60b0d2ae4da9fabffc70a8201b2c377a5092555221b33bedbe2a8a9252",
+                "12-step-10-end.png": "70328f38bc6ed2a5e7d7aa2620a051902045cc06ed809ee0eeacb5799fb790aa"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -181,37 +179,37 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "e57a92391954bae5eaddb0436930739c21c72b649433b9a469ba84ae2586e9c1",
-                "02-ladder-board-in-prep-from-the-standing-spot.png": "aa546dedcaf595cc05e41c613b2477643b60098a9fd3a40e4a43f54ab146e987",
-                "03-ladder-board-in-prep.png": "81d5890d19051adfd4eb2a7b020a168f587bc63767b8b0893e8c7a863ad8fd9a",
-                "04-step-2-end.png": "a150c7721c1f70ac27163cb5031e6f8ce7df385164aec80098f00d9888a775a0",
-                "05-dragon-page.png": "4498912416c6c94febf4a1d1c3f1c95252a48214f47fcc56c1af970128fec043",
-                "06-dragon-fitted.png": "bc2bfa10181d4c0445679f4386806fed498b371c7d0bfa1ba4949a6681c6469a",
-                "07-step-3-end.png": "717b5aa6e7cbb1f4e489eb07811f3b1751b3a422b7b6d5de1cbd783ea5cba3af",
-                "08-step-4-end.png": "c70d44ad7079109e829a3251a7de58c1ad7226be6f5bc25deb22c93adc1b2d6f",
-                "09-step-5-end.png": "69846289314c7fdf387e4794b31538dfea03dc0feebc3c492267fc8c7b146254",
-                "10-tornado-page-in-prep.png": "dbcbfe0028c4e53f1ae282488e861befc1469f92601ce7ccb872ad18686c0307",
-                "11-step-6-end.png": "5ca981d283a84638501d14bce89a20cee22c082986f449899e4c284a59a45f12",
-                "12-step-7-end.png": "b094b3edb40a185b7c2adfd39f1de104da6f8a3c286358ac665c3aa6a69a00b4",
-                "13-step-8-end.png": "a40c89ba578b236af6a2f0eea6259e26393eb858f11481523345754ba286bde8",
-                "14-role-signs-5-blocks.png": "20926ca074f1113b627fde0674b00fcf98314e7f773ccb784d9e8243b16e2b22",
-                "15-role-signs-20-blocks.png": "b6830443807e4f4c87919d8adc55a6c941566dbc3bbe9d0644a6c40020b92cde",
-                "16-meteor-locked-in-battle.png": "273505872d6b3a940764b42b7383a33f4905913e8cb7a01a4a42f3a3e2a2e6d1",
-                "17-step-9-end.png": "6f0d31d25c646c81e9dfc8f8d85461675b45569dba900333b2d2763c0cdf4b59",
-                "18-moment-after-wave-2.png": "43e64fa35efc2805d2098c0edb511e95f90824c06ebc1ef3042c9b888db1ed08",
-                "19-step-10-end.png": "ddf818b4a5fb6e2f9c114f7ab8519be1878908b12353e60f9b99115c8365b34d",
-                "20-ladder-board-in-battle-from-the-standing-spot.png": "85ba7b1273f4919e6028d97065345f6ac705bad49ab8679cfc3e49fdbc9054b1",
-                "21-ladder-board-in-battle.png": "03039128ef7c643e87ab4cf7c3c9d7295f3f70445f1e7acfe99c4fd6ded8f18e",
-                "22-step-11-end.png": "a649fac7b5fcdfa5c20849e56ec1747772e0c53987c216f6829d0a071f99cab9",
-                "23-dragon-after-wave-4.png": "5a325cb7aaf04d6092038368e5834b782cba392c6076e170643684dc761682d5",
-                "24-step-12-end.png": "0adf8d819b9cd1fd77dd696066cd167e56fb76203e271e53661783f9d903eacc",
-                "25-moment-events-open.png": "b1c4ca915fdf88d4e16519af3c95e30c52ee8f9cecd573cc3ac7b014128a60bb",
-                "26-meteor-in-battle.png": "cdc73a2f14e99bf038a3b0ba50240256512174d1fefaacd49a704cae594c90be",
-                "27-step-13-end.png": "cc28988d62e7f868773cc019ae4a36f76f724b720b8670330234a832916458f1",
-                "28-step-14-end.png": "830d376f1541b60cda0b895f88a07b5e53a7952c52877d56d4ef40009bbec227",
-                "29-ladder-board-after-the-battle.png": "57a24cc9d679cc8e91e85e27bf1e6ac261dac92fc45712fd0e6ab3b34f1f9d7b",
-                "30-step-15-end.png": "63a4472de703c386ee6e82d5ac4185c8944e0caa7a619a60bb9590479455fc6c",
-                "31-step-16-end.png": "cdee6fdf8de18b1cdc16e3fc32ab511fd2f4a330af3b3875a426750d7f89cc6d"
+                "01-step-1-end.png": "32f201e4d000260c0eb88bf9fa4e601fde6aba9dfe8f42b96589974272aea682",
+                "02-ladder-board-in-prep-from-the-standing-spot.png": "4f0e1639aea6d2a397050c7e8f64efd16a703cc2085ef1f30b50de55353715a4",
+                "03-ladder-board-in-prep.png": "074f84715c5ad809029e51e355d873ad99c0af672e7c6a33b24ed25c377834fa",
+                "04-step-2-end.png": "e187468c7f31ad5d98a7763c3eef9fb648dc4fa3d3cc58a683c25e71954a3094",
+                "05-dragon-page.png": "557abbd1f4b54614ffeaa47831cc80e709c9874d34d2fd30a705aa94263f1f88",
+                "06-dragon-fitted.png": "8334648ba2ba4b70c6bc2b10d5c8c517415c844644f169a6a51aa45a51386195",
+                "07-step-3-end.png": "cf5173705bbf99e638997c0810ad82b5bba9bcf1d1a3f19cb8f6bb270d7bb5ac",
+                "08-step-4-end.png": "b7540604891ac4dcd945545f40d9f79973dcb5b22c60e2936f3673d1f65bb545",
+                "09-step-5-end.png": "b337032e56e8f9b731baf9770908fc2d5224a73f914248bf5d1e8358e58af808",
+                "10-tornado-page-in-prep.png": "0bdf4574ac67cb5cccf5d3431834035110c004ce2c196b5ad3bb36b935950016",
+                "11-step-6-end.png": "22d065b07b03b3294396265189db32c8bf2def73a3f030d92d4d75a04075047e",
+                "12-step-7-end.png": "b68e8707c54a851e9c6ff839f5860166af0675a61e8fe299a6eba0831374a788",
+                "13-step-8-end.png": "f65de8f5628749644f233d7a454355f28b97ec784a3a9d7fe50e930cfa234952",
+                "14-role-signs-5-blocks.png": "3a90dcb76542894b4cf3a69689d93dc23ec67ae183bc308ec0231eb0219e5a61",
+                "15-role-signs-20-blocks.png": "d191a4d5d39be58afe1973474bdd7af63cf8e85737c972c58a9bdcb106cc5c0a",
+                "16-meteor-locked-in-battle.png": "13b199fb33ae3015fc00c04807d21e4089243772fc6a157bcb11f56a56daf8c2",
+                "17-step-9-end.png": "0407ebafc3f187cb4c448bf972d976f28fb7dfc2b713ff44d3ed6a5d1d46e761",
+                "18-moment-after-wave-2.png": "d6d5d7b0e26c687df750a680476ecc0007b82bfe2ae773408efbf275d727c894",
+                "19-step-10-end.png": "0ce7ca1d813cf71627f176c524203e2912d68ab733474c68dbe4e947d4d39ea2",
+                "20-ladder-board-in-battle-from-the-standing-spot.png": "3eae0226dd6f48dad293270f1d1b0e6bccb709fe2cc8f0976c96cb992acf4f47",
+                "21-ladder-board-in-battle.png": "8952ac2ed9a52154001f754bdfb9b91491177fdbeef0b773bec8f4909c8c3000",
+                "22-step-11-end.png": "9f6815b1adafe15cbbe6faa98acc0a7b4eddb3a2d8136c04bb8b634c1fe43551",
+                "23-dragon-after-wave-4.png": "ff12cd100a65a79f72fc9d895f73773c9bee0fb9a74a1646841af16b4b4b9244",
+                "24-step-12-end.png": "6f70c0568363274c9efb7d555945fa9da5007866b06861279a0aa635d894a512",
+                "25-moment-events-open.png": "e4bf78bc05141ae754f8068c9af377402631169fb40e63f33a7b7d81cacb0a49",
+                "26-meteor-in-battle.png": "d1070d3921cd4672f199ade0b2424f35d96c04b883e35fe05416f75b00f0b7be",
+                "27-step-13-end.png": "0db193095290b388cf750067f311e6b7b2c386d063775b52531f6531ca3e1604",
+                "28-step-14-end.png": "091b3212a192d37e12b3180860ce9907cb9c67235d4ec5c41efec250b353b378",
+                "29-ladder-board-after-the-battle.png": "483aeb9bb2575c96658c510590e64547d508d3a84d852fccafa266b4785e45c2",
+                "30-step-15-end.png": "22831035fdde79aecde80ea0e0b973b5aca110c4e4d6a0ea79769c3cf287ffca",
+                "31-step-16-end.png": "4c003c65466908389959f973737977c4bae0abdd5bc95ffa072d6f28bc9675a8"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -273,17 +271,17 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "e8412972d757eb109ef38d25f84e493bd28d137fd9ac4eb71e2a0aa4d17b3773",
-                "02-step-2-end.png": "d2e3e767cf4204865468e7782fdff58e4101544308869a2e884a2e7b0b5074b6",
-                "03-told-the-meteor-is-locked.png": "e635a0eec5b30443a74d01e24c7a8b0eb513c9a5fbdd1f47dfb012c33eea0846",
-                "04-step-3-end.png": "1838cd553ab2fbed357df31322e8703942e21f5eb42b9ebc19a84e09b4e2b887",
-                "05-told-the-golem-is-held-back.png": "4405de20fb1fdf4caf662e361dc859450c01e712db23cb1265ec8053efd31192",
-                "06-step-4-end.png": "406e00b06d5d79500ab85893f9bec908b40fe131715cc928c76a96ac00843274",
-                "07-step-5-end.png": "1d8ce18e344c9c2977a9b48ec0b1f58fd451153748f0355a9857775f15958e0b",
-                "08-step-6-end.png": "95d8c52ecb3db1c376bc31fe192eb48b24242a83f8d547d51cee3a45fa3e4b8a",
-                "09-step-7-end.png": "7a10fe873dc43167b704f2a2f4492cab26c67327a4390e4fef9915057b957919",
-                "10-step-8-end.png": "521b18e3052ab995097d048ba457377ea5bddb8e04fe17cdb60884fc3f74c7f9",
-                "11-step-9-end.png": "fb01f414e7e9f264ba3681acf6d9876bc8ed5e131977feec9efc234e2eaddc1d"
+                "01-step-1-end.png": "9beb1be6fab582c5fcca5f98773934fdd99ec0d165eff5faa00616916156b2cb",
+                "02-step-2-end.png": "04a8ec953890f2408001a490009663315dfc4c2fa18bde0207d8aec32d5678e0",
+                "03-told-the-meteor-is-locked.png": "24f123aa1863121fdbb04c9376de4f7b4ea90c77b2dc67e7ae06191be0087c0b",
+                "04-step-3-end.png": "0cfa9c8c2789751f07b6f727adba02790515246ed94f9b10cb7fcb1055060d35",
+                "05-told-the-golem-is-held-back.png": "3517530a1fb5cf60bbf03e79bd5d63a1c3115d5aa042b2d083b35611da1e7958",
+                "06-step-4-end.png": "50a5edf042c7aeda2765676054510dd391229c4fe2870197d261039d44a3bbd0",
+                "07-step-5-end.png": "6b9ee93148b396ceb9a8f55369a2508858cba83c37a0b0828d97388681163495",
+                "08-step-6-end.png": "4c7b33edb2b5fadaff3edcfef42d1753185f31d987183c9212dac6227404bb0f",
+                "09-step-7-end.png": "84feab982b5cb98acdbc6694a20240bd4f6fb0832dc551dfced96db0b04e22b6",
+                "10-step-8-end.png": "0968c92d283b434aaea8b810fd23328a5ac86e1a2c22c16ce0bad35dbd1926ba",
+                "11-step-9-end.png": "751b2415633a87392786b1e73518e4b6176fbefa2b3a58b15487a59de1e5b8f4"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -330,12 +328,12 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "a11a35bed96c05c6c969dfbaf8ef31a996cc6cbb5f525ff8a34ee852bf42292e",
-                "02-step-2-end.png": "ced7e3a2de27756ccb883b086153843523500421c56cfa6ddcd573e0c749233b",
-                "03-step-3-end.png": "16d8f02149f2c3cfee3be354101ba01a79cc11ce9b1cec60582616006b9ce711",
-                "04-step-4-end.png": "6dc12b8a420f39ddb43c3754261283aad3cd451b12f95e6f6f7352d138a74735",
-                "05-step-5-end.png": "3582c1b7a1d598b6fe58990df83ec5322b16c01520d329c580b094df4f0e38a0",
-                "06-step-6-end.png": "47c8614d7b5845959dfcb91ddf5354c4cd60f4cd5ad01f9463660614b3be8b68"
+                "01-step-1-end.png": "5fbb77f1c4cdcf3fb62ef7a7cdee66c1547b00e24d4c8976de7bbef79baec70b",
+                "02-step-2-end.png": "9330c6eec1663041143dd51e2a9ab8fa2ea34ef4807b4cb1e2226f39224f655c",
+                "03-step-3-end.png": "1959d966e4b1f2c813cbbe3a7978b0ec2e36ec48bdadd05c689e99e4f8a5b610",
+                "04-step-4-end.png": "e2e2c1e9c73f180ae9f27f13a0b3d0c8b753b9cc78750aafc72f061be0d54e23",
+                "05-step-5-end.png": "94cb5b93f56dec9ed80d6352e1602f45ddac5d4b16f49317875d919d07fc7a68",
+                "06-step-6-end.png": "6cb1d99ca0d540ae7c24919f905a7ecfd06fb3f845a59442a5d9595547aaedc9"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -402,23 +400,23 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "2edd6372ca9d5fd7ebb5b969a7b4be76d0a10f388f94c041af5c3ad4f15bd764",
-                "02-step-2-end.png": "de466953e1bc1c5a9e6f51ea3156a7769ea826321a67be3bb067b51b1abc1f0f",
-                "03-well-in-the-arena.png": "96810b85ecec6933c0682e4c6b380c659648e088722c7e552216f783ce897eeb",
-                "04-step-3-end.png": "b8dcb48edd6c650ec5119d165eb460c61f8f6ea95e3b0b341bbc6f15f2130271",
-                "05-countdown.png": "cf1788b5023f91b843787e512f09b893071122a9a4914919d81aa81471a1ab2c",
-                "06-step-4-end.png": "5a74c67a48b92fce3a0015d00a56fbdfc6ae2161612d7482d5f069ca5a8b69e4",
-                "07-wave-1.png": "84a96e2772fe7c2ad809f77e355f9dd35fb7dcbc864fe44aaaf8966c5a27eb49",
-                "08-step-5-end.png": "cc7ab1cabb98e3446ce6e92826f14171d95d031c3726217d9ef6537e61c5a0ea",
-                "09-step-6-end.png": "b1f4ffe8ecfed32e2c621eb4187a714d3bdab69c51a8778a3b74b26ee78d6853",
-                "10-wave-3.png": "8a706cf3b9993231bb2144b32065ab56c70029389c3956d5703e9fb2fcc2f879",
-                "11-step-7-end.png": "94124f6465ccf35609b4a2c0c06d5935ad6d47d0149a1cba78e8bc0d61c33a0a",
-                "12-step-8-end.png": "7c90d3274ac380631db70ce20dd85c3e3d997e27317c4acdc42a8f3b886340a6",
-                "13-wave-5.png": "e54f929fe7769b8f44b0b00357cbfda20ede5e6a24eab572b71a42789b4ff22f",
-                "14-won.png": "9730c8e365fd759e63034ecf060412e9fe7ef6197a8db6a75ea6a88b53321408",
-                "15-step-9-end.png": "641678bded2eaa31f0f8a5691f9c0810e1d158eea27b0ff45312851f0242a3d2",
-                "16-the-arena-tidy.png": "6ee4f4bc91d62ee1de8f7b7636a25c4c4045afa361eaeb73b9214116b7314d9c",
-                "17-step-10-end.png": "f6b398d55d48f2fbd38128d4c36a781c27cb19d8c150442a72639d63fd054cc8"
+                "01-step-1-end.png": "8bea3ef7c8db99a02c59410d8837ae263b762390fddeea25039466e52c482a24",
+                "02-step-2-end.png": "75f380d2d29e365e2a381af9264f5d641e44a697cd1d00960b9bef40f626cb30",
+                "03-well-in-the-arena.png": "1de3087bd52c10551cf52ba311035eee87277eac2cb2e7c19c9a3988834b93b0",
+                "04-step-3-end.png": "127bda83e1d42c119c02aeee0fc867fa5f6e01ba9de9bbcecac097b4da86a563",
+                "05-countdown.png": "1fafd79089b7233bf6c0919271e4e46a6367a5ed7eef2bcb03e611f9c0739240",
+                "06-step-4-end.png": "7b298be71f42cc820b17bc306819bdc600d8662d326049e03c016842f3d3eef0",
+                "07-wave-1.png": "5ba1f8573e442af06cc9fa5954f8cda779b4435e9bb9a89dc77c410969ffb6ba",
+                "08-step-5-end.png": "e08e45e214355761fbd4008142882a4c229c8b58dbc74277a39951dfa3635f70",
+                "09-step-6-end.png": "53200d3725d84dad39657790e8aeb7b4c7123806fb63cf7dc268d62e200da157",
+                "10-wave-3.png": "c702e89aee8cfcb3923a916a6e2a18b5e90f0502a689b4ee98cc7d8c0ca1da50",
+                "11-step-7-end.png": "a5798fe7902000a6a53af14001cc50b73f56594e6cba8df7f4c79afc157fd802",
+                "12-step-8-end.png": "efc0821f90b43d139159e4040e0cedb2392d64b3abd3b33fe9ae4c8f8b8dd8a4",
+                "13-wave-5.png": "99e7941ee7cdfcff76ae22a6ad911fdadf98f06929c06cc8206d901630dcd742",
+                "14-won.png": "1f7f305b98962f3b7c489dc7de9d481e29eee4e1886436fb5d3da81d9681dff1",
+                "15-step-9-end.png": "482e1bfbd95f6a064509724c9c3e06b86e8c837dea0244da9e0cb89097823aba",
+                "16-the-arena-tidy.png": "60c661d2029351c52886564d11728d2c199a12e6fe9f6c101ba1a65f8e910a62",
+                "17-step-10-end.png": "0333faf764dca87f8a461c98efc66b9ccb0fb237bc59ebeaa33d842db7a241ac"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -450,12 +448,12 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "881c0eddb95ece013bd1e4aac3d9cfa5c9adce8546f287038f2e533a9b2478ec",
-                "02-apprentice-page.png": "57e7e59533970bbc039a10ca1cf318150fedf798c243b64b2202fab6b7d10372",
-                "03-the-cat-in-the-arena.png": "5adc65adb4014534d6dc8ee4c37ad6e0fe0e9683fc6490cf1bff4238f865324b",
-                "04-step-2-end.png": "9493ceb866acb8cd6d50937534d64dcdc74c42491cf0f7085deb8aa8d8fd074c",
-                "05-refused-outside.png": "54de54e3a7fdf97b2364e87e56864a32249d27efb8814c1a02cacff1bdad8680",
-                "06-step-3-end.png": "bcbb8903dc05201540b58ab8d0525df6337f00dda8650fb357a82d631e256afc"
+                "01-step-1-end.png": "5ae93f6a3c8108340d4182d433fe739b5978664587d6a391451d07688640654a",
+                "02-apprentice-page.png": "5ef0f923b2c7d1138e7b4a92a8e175e9dcea0f1615ab1b20c222f9c6243baa78",
+                "03-the-cat-in-the-arena.png": "f82d86923d89996c937087500a594e727bf6882bff3ea4c411c2bb5089a67c65",
+                "04-step-2-end.png": "aa4f42ba2432697fe40b0f5f06cce1b6c851ff519c2866b3e7982941a410ca62",
+                "05-refused-outside.png": "dc2e7de3c85ee1d4ba75a02c999f0f738fd2a1363dbe455cbc0289f537fee778",
+                "06-step-3-end.png": "8e13c06bad7f508d143903c0fb3218786e6e98c21a0e404ab1b27f3f76051260"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -494,13 +492,13 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "2b40ebde222ef560d388fd9cb9082d41c3c1370d14a93ed20cd94db5f45cfa85",
-                "02-prep-room.png": "376e0a522f7362f08c454773ed65031ea7c79ad36b307cf4fdabb88f8d48b264",
-                "03-step-2-end.png": "b2711e419f131362c75e7c0d8b52957dd94b81c73352a60251872a4d57027d0d",
-                "04-arena-in-view.png": "2667e48371787a943c3b8a700e11007f44dfebedecc941d59a141ed3f0483165",
-                "05-step-3-end.png": "33d90bdfe23c30549ed192e6e741b7cd482d764642385c824ae626f3531f6d44",
-                "06-champions-board.png": "36dd2c56a5a3570826643943e62d641a2833d54f94126887c4a4e4542c5fc477",
-                "07-step-4-end.png": "3cff1a85a6401e5c69990ca579f0acda1afa87c83d89aa08d9f7ed6242aabc38"
+                "01-step-1-end.png": "809f1292337e933c9491207dd64fb9ec77911133f660d212880f6382b3d9b681",
+                "02-prep-room.png": "eaf6cca62691a46755163c2291dc4fd240b846d189c5ba6757cfd41962d9a3c3",
+                "03-step-2-end.png": "0e284d06ef7296141b97dd2ea391a0c25534d9ea1a1d06ae735d310d63a81d45",
+                "04-arena-in-view.png": "ca89fb98cef7d18dbb8ab881063b47e5e5a00b2364b78ebb4ef3e206bf32b9f2",
+                "05-step-3-end.png": "cd6e282dd798be612a50773b6d2e6bc4025fe5a0b621c0471eaac9cf94c6b27b",
+                "06-champions-board.png": "b96f9c40706d5aa8b4e00a3843af9c1408de485810670c2d22165df13febeca6",
+                "07-step-4-end.png": "9730fecb02038a6072d2a80e156060ca0ad48e30adf8855dd103391d9fed7d88"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -537,13 +535,13 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "8ab27eae64a1bbaab4a95e0deb4a7b8742b25c22a923b107c80b9197a9ebe81f",
-                "02-aiming-into-the-arena.png": "6f8e549cf780b4cc759cff86298d6418091ae0d5500654f0247e9efbf1e7880b",
-                "03-step-2-end.png": "7ba4d31cd86526b009914f049d89b9ffc9ec893a3b52d829fcd6220be88f2dc8",
-                "04-apprentice-page.png": "aef7177314fac27b701613e677bcc235f92a9d8b44be07f4e81e412e73a8721a",
-                "05-step-3-end.png": "2106d8c44784984aa36b72e960ff84b14522b9ffa81cf2cd3d0d7ef339dc29cc",
-                "06-the-house-in-the-arena.png": "57fa77474dc96942f3ddcfdd039e699639e5b214c7e243258fab252c8f106de4",
-                "07-step-4-end.png": "8a25cfa460e40098e65dcff4ceeb95681214b2de71b511b423de581ad43e009d"
+                "01-step-1-end.png": "fb7b20ec16c95580b6f29e61c0c6b35f3ca0f2f414e27db35822019665e30299",
+                "02-aiming-into-the-arena.png": "45962893b2e7b13ef56013c027b031d750843103e2985ed3ce9b7cb48ee350e6",
+                "03-step-2-end.png": "17d97bb5f1e8e0da661a957e3e433be6fa1e578c295d88245e753508dab5051d",
+                "04-apprentice-page.png": "33fc152ba2950e7b9fe494a5c3a6400869164909ce7302b741ebdc5ef2f09d0c",
+                "05-step-3-end.png": "fc6075d56b0b209db11370ce0e600bee8e3a85faeab8072b424ac18aba212c4a",
+                "06-the-house-in-the-arena.png": "dfb545e3bf9c8ac6234628babb0fc080295aea32815b6766a404fce3e9240d65",
+                "07-step-4-end.png": "95807566a7c3cec916ceb4e92718c33eff0d9778385b1c65874d97414aa90c1b"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -595,15 +593,15 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "960f2e9baf6537a23afeb3b7914a6e8c1e964cb57f8adec77f8781a9e52a1f45",
-                "02-step-2-end.png": "8c06bc5840437cb115ea2b459ee7bd08a43123123abd6114b06bc16bef153bc8",
-                "03-his-things-in-the-arena.png": "2638a37d984b6bd22a11e952a2da742f19f6cf0e3b7f8614241c2f2ebfba4618",
-                "04-step-3-end.png": "7c847fe8a56a564f05dfe81fc2d00de0019a97ba22b72546bd4de074660ba5a0",
-                "05-step-4-end.png": "5cc65efc3b21ca14b06159af5fd8b038e8b120c54c9483a444a2bffe746b5695",
-                "06-his-things-in-the-prep-room.png": "9839d945b4a6267506293a6013087b2fd80d35b9f742dc55d8cf0052f1c03ed1",
-                "07-step-5-end.png": "0958bf00193a722101ebfd364aa42f3d5533f46ef3c45ea2b1d0fddb8f926a78",
-                "08-step-6-end.png": "6d0e0f5cc7563797637ed9ae173f4982e9f41a3b66b3e91476e32d94253efb6b",
-                "09-step-7-end.png": "628db9273742025d8ddab9c22487b1f0b21f97df41b66c9015c0a248902df040"
+                "01-step-1-end.png": "95c7c43f8efdca48534102a1256f88cf9466fd893d3a863e08341a771aa132a8",
+                "02-step-2-end.png": "e4bfa4abb58b824f9cc652c575e628b757d7f1eccc221b22da10ecfa73270bff",
+                "03-his-things-in-the-arena.png": "081468b7dbc79cda9bd5ad44e3b197d15f18d6ed89be2eaabe17109cbe2c9b7e",
+                "04-step-3-end.png": "735bffd931c329c3410698c12b61eee4cd54d350c9b4c6f6dc5d7c853a1e6e2c",
+                "05-step-4-end.png": "e0e9f2ce5f65f91d02edbc1471d4f2b511fc4408688fe34324ed71d8e843cb84",
+                "06-his-things-in-the-prep-room.png": "5e5b12befb8d32a8783ed26361b83ebf4959e9e9c224009f2ebfe835ed274a85",
+                "07-step-5-end.png": "7bf46515504b92a97a94351e70a175acdd94dccb7bf8be0f65028d8c2e5b4ca0",
+                "08-step-6-end.png": "9a572f108b7716f3523214543690ef440564cac3da310df4a0a7129dc816f87b",
+                "09-step-7-end.png": "db0ad0bef3a1c8adf97e25e2328336f34dc5dbc39e63a7cd7266fb6b31f208f6"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -675,35 +673,35 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "f0555327513caefd671f01cfdba1430cf39e53a159f6738fc807cab86e6c5e06",
-                "02-the-hand-over-spot.png": "aed3f469986b522939f3fe93ed8fa551a23daa5b02221de26701e3880da9a639",
-                "03-step-2-end.png": "0bb5c40bfee976c835fbd9fc45f8614468dbd20445ff9cb7d52f5fddcc87d95c",
-                "04-step-3-end.png": "741fd46dc6e46d4422e0a8451dcde9c14352f51120fdd6d5e7a5ad24cfaa49fc",
-                "05-film-01.png": "66207bbff600c2865b5c344d7fb4532f0916fdd03a3739ae8c5fc74bd7b18d0d",
-                "06-film-02.png": "48719e4f989d314c9d06e7bf31e6e76418d03c3b932806ed7772182db304faa5",
-                "07-film-03.png": "feea11a97c528cdfc3d7ddb40f9889143a2ae1a7d0dd681acf1f15ac4e476d79",
-                "08-film-04.png": "af5099540f176e58828f347c94dbb2e4b534e704b8bcb58fc5fc1d2c600377cc",
-                "09-film-05.png": "102d4a647dbe68efa300f01070908ec59a06f278a03ef08adb2c838dc8898ad2",
-                "10-film-06.png": "2510302a238c1556ebb7f8eae1d6db0de39b6fad23f640e45a77fb207393a3a2",
-                "11-film-07.png": "c33751d3575379a58df9c43c30094f28476e77c4dc6c19b1ae59e97e33ad8804",
-                "12-film-08.png": "e9380fb9156df3d4e0e5a594e5303f6d0d93f25c6f13b2b5958f74471541cc05",
-                "13-creature-flew-to-him.png": "57f209d3cf636420e089afc8b413c048a7850319b20c552de90e470160938579",
-                "14-step-4-end.png": "b8fc5b01cbae1159cf6a073f997fe153bd3f225f83b1bed2e13678dec2750b78",
-                "15-first-time-line.png": "59fb3348a1ccd2849531b7b166da0d136e85eb5465c100b4e88647fa430d4ed7",
-                "16-step-5-end.png": "6aca3e1ca69b79ed2e2988fcd28ea10fb3267de4fb7faa1d545ca50e9708abb8",
-                "17-builder-into-what.png": "09ee8c4ec73d62fecda682bcde6cdf9d9cd0403fdfe364da6f48c7ae8edceee2",
-                "18-builder-sword.png": "f1986e4f1f67253ec326553b8eff45715cd5b65d6efe546e0cecc299c3ed3915",
-                "19-step-6-end.png": "8e710ca3686d82911629eb8f7932b35a7dbb657438e42603aafc832afd2b9458",
-                "20-apprentice-cat.png": "eb6f87335f57e9265e9abfc3da17db212c30cacc07081b96ded0a1f41b6529b8",
-                "21-step-7-end.png": "1b65f1be10dc54104f168a538745f7cc4b8fd59f9dee6dd63744e8ba44202b4a",
-                "22-apprentice-sword.png": "a053706ad9bcdf7b17c67b5816cda4b3452ee9ac3e7bb7d26baeacf31fb69e12",
-                "23-step-8-end.png": "5b3e410b8029f154f30ddd5c9ac490f92bf803ade339d0c90ca9ce4ccf148eb9",
-                "24-landed-in-the-arena.png": "021cea3fdeb2ae14a3ce6c518b3f8bc0b34c0a66c510891a205e68e3ae0b34c8",
-                "25-step-9-end.png": "b8f20c80b0ab72121cc350f357ccd595eaf92b1c907b90af55b34ab40f164dcc",
-                "26-hotbar-full.png": "1f91e9222cce295af67734d8faf08addf7533ba063d35109e28b97ff00c39c09",
-                "27-step-10-end.png": "7c8ca958678f90418874a625c989150430d00fa31f641e15edd29d84726d5855",
-                "28-fired-in-the-battle.png": "931aba6c950db7543dff64a52db5ee4f60c03149cf36b350a371cde6c3a9fda0",
-                "29-step-11-end.png": "e95989583aff9942a0ba15412347a2f7e260b1cc05ebae80ffa44ab1ffb2d6de"
+                "01-step-1-end.png": "f635c5c321820d7b45913ff7c21ff43af66a253e259332cef60d7c150c6f0ee5",
+                "02-the-hand-over-spot.png": "b1f04df241bc4ad7434b94b9b93e8c77cc923732648b1c7dc6250b64c662f2cf",
+                "03-step-2-end.png": "8e11cf51a5ba3d32dbc5117220de4bba880ecdf10c53084eebe9e05fb857ad74",
+                "04-step-3-end.png": "6866200fe3f3b809b8708c5333be71b360bfc9a8dc0eccbdcd99efb50a16970c",
+                "05-film-01.png": "6546413f15e26196ba8771bec3fd948d2c9b1024104053e7346e934d533a937f",
+                "06-film-02.png": "de94372d05a00f62ebf83fc78af9707de5077ce2d5cb93ca9ee5fdb5c03f59ec",
+                "07-film-03.png": "ac399b403dcaa49cf5f7e53d8e03346d81acf39bafd65f58843519eb9782305f",
+                "08-film-04.png": "2fcea067ff697c31e223679e2e7c424e70b084f56b8dcefc584e38d1b7db276f",
+                "09-film-05.png": "a609b325d08883a6a53355930342c0151a7f35b6a0cd5ffe9065aad6cb776393",
+                "10-film-06.png": "70ef68f7514918380a86b450d555853c20baed88c539efd7b772f894920fe1b3",
+                "11-film-07.png": "139f7296a3b25e5e89783eec3c637a734391ea469d69725ae2f461fd8cb4be3a",
+                "12-film-08.png": "d4e5b4dc9061deeb715fb564bed9508bdb1300d8506a575831187f3e0e58613e",
+                "13-creature-flew-to-him.png": "a31e9d19440429e76f6c0fc3f623d12d963c106f5ead16eabe2f79f032f5ad12",
+                "14-step-4-end.png": "17596e6340abc9dd2df8b78588ed835c55f02b4d5c479c1e68ec057eac542d3d",
+                "15-first-time-line.png": "7d8344777c46240919ffc58e2dd84795b1e853d4627625ee91b98b9058ceac22",
+                "16-step-5-end.png": "13cbb118b374c8a5722f24ffd3fa2321171500a80c5f2d04cbf05b79dc8f4e2c",
+                "17-builder-into-what.png": "8c23b8541471c46d1418d67ba40f27e1c1b80a4685fbf080baf737d4e16f2d6e",
+                "18-builder-sword.png": "17a9d221d8cb612217715b97148d433cf7c8a7040ddbc770b51cb92fb95d225d",
+                "19-step-6-end.png": "0a292adc5a16cb40cc519223193c50f6ed098979b038b0b69795f3dbd7d231f6",
+                "20-apprentice-cat.png": "9e267c04e9f7f76370163ad1e407cf07317da387ee4d16b1bb2260c4858a261b",
+                "21-step-7-end.png": "99169dbb485ac0a63b2f84f5dd530746b989c09e1a75ceee16ae9e0d5c7d45d8",
+                "22-apprentice-sword.png": "b27c7e710c6ac8a59ab53da2feb074e4da4dbfadf9328ff3ddb2b27caf17c440",
+                "23-step-8-end.png": "9b55eea1d3d5933f5dd585df804a8b2c992d3f611c6a4296d8a8eb9c0d0af78d",
+                "24-landed-in-the-arena.png": "4785e45e582b54943fe8c21cdcd19d601a0e8b164cf9ba6698931fb8df68a307",
+                "25-step-9-end.png": "a1c26fa2cde14d964b128ae697b2b6a81da66aaf5ff5765045168b62c2f22b56",
+                "26-hotbar-full.png": "209031d4a26f4289d5bb830960782fa5e18b2415f8f3b29537a72b3a1a0cef28",
+                "27-step-10-end.png": "f0ce9b7f3b76788a43a39874e38a6af73d065bfb801650ffcdbffe916667110f",
+                "28-fired-in-the-battle.png": "49a5fa6d051dac4815067a61f6b28b2c8562f827bf767624552fa2a1f5c321dd",
+                "29-step-11-end.png": "cb5993dcee657ff9a9e4e0bd34096092254cb304e151304362094bf9cee06de8"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -711,12 +709,12 @@
         },
         "6-prep-and-hotbar": {
           "script": "repo\\arena\\playtests\\6-prep-and-hotbar.playtest",
-          "verdict": "FAIL",
+          "verdict": "PASS",
           "versions": [
             {
               "mc": "26.3",
-              "verdict": "FAIL",
-              "detail": "10/12 steps; result D:\\a\\_temp\\out\\6-prep-and-hotbar\\26.3\\frames\\playtest-result.json",
+              "verdict": "PASS",
+              "detail": "12/12 steps; result D:\\a\\_temp\\out\\6-prep-and-hotbar\\26.3\\frames\\playtest-result.json",
               "steps": [
                 {
                   "n": 1,
@@ -771,38 +769,37 @@
                 {
                   "n": 11,
                   "name": "he wins the battle with the sword his hotbar made",
-                  "verdict": "FAIL"
+                  "verdict": "PASS"
                 },
                 {
                   "n": 12,
                   "name": "after the battle the hotbar wish is still there, and new makes work again",
-                  "verdict": "FAIL"
+                  "verdict": "PASS"
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "3913863e2b6bf8c28bdb61b0530bce476a00ddf702f883b01e510d8e76e912ab",
-                "02-step-2-end.png": "0d3a9a7754f87d2ae1dc73c7a5dffc5af42215e0c15fca06589be64a16a696b5",
-                "03-prep-room-apprentice-page.png": "830af83268bb645ce303276520110be812e0d773f255ee9543664ea3c61a62da",
-                "04-made-in-the-arena.png": "c9a7cec0310152ccb09e4bcd269a3f21d3604ef7c62774ec0cedb834c6ed0faa",
-                "05-step-3-end.png": "6e0bdf699ad3e5871bcef47c786c6e97cfc550b351dba66bd0a15a9f9ff16719",
-                "06-the-sword.png": "8b5df5ea02dc82cb1d58c468cbdc8d75527c2fe551d2d6856824ff90578978a4",
-                "07-step-4-end.png": "9eb7ca15672a8980f1086d23e01709368b04349df33d7a91360e421757f07fff",
-                "08-in-the-arena.png": "9adbfd6fb419fd3b5c6c6f0a4ea8f0f526c6028d7b2c324a8a940271c8df93ea",
-                "09-step-5-end.png": "183d0052ace55ae8020fd530fa8f885ade5cd5239c3ee25ae6522bdd39fd0680",
-                "10-my-wish-bag.png": "b7ad291f960f641ad06f6810bdaf715687da8440a33169cbfce31af746a7f057",
-                "11-on-the-hotbar.png": "16b4b589935123c8490b5530448abba630e0312a7b198056431184559e3bc2b5",
-                "12-step-6-end.png": "bb403d57a952ffcebe0e2d8c6928e58f97aa1269dcc0032e40dd308b5d16de0b",
-                "13-step-7-end.png": "22332c0cb096929295a481deb6ae1567876de7f8ef9b177eab3193ef8e7e5a11",
-                "14-fired-from-the-hotbar.png": "22a961b93d2f16c9ae4d9770f94ec6854c577f77a75cf75298f4edea073a4575",
-                "15-step-8-end.png": "e3448041f2951c9d36b738e5b8232fe46603311880e56f2f653d13687647daeb",
-                "16-resting.png": "475134d41412435bf1575a3283b1cd852231e64fb9987df829aaaa1f047ee3f4",
-                "17-step-9-end.png": "889a01fe40095a4ee5c4e60e5d422baa2842d4a5f33ee85eab088d2322189be6",
-                "18-new-wish-refused.png": "d2d8fb8674b5a5edcbb3f9b5f67beeb8511b51742dda56ddbe2593150c41a882",
-                "19-step-10-end.png": "b8a294252298c90793296efb12f9d8e4ac4782315f829e768f4265ef020fb735",
-                "20-step-11-fail.png": "33f3ff0bb609d3356b6a3671e2216c1a16f9552ba1686ede50e55865b231436a",
-                "21-step-11-end.png": "33f3ff0bb609d3356b6a3671e2216c1a16f9552ba1686ede50e55865b231436a",
-                "22-step-12-fail.png": "fbdc798191a3d9136b1b4cddda5c7a8837e884304d3d38477a58e9601ee477b2",
-                "23-step-12-end.png": "fbdc798191a3d9136b1b4cddda5c7a8837e884304d3d38477a58e9601ee477b2"
+                "01-step-1-end.png": "186ab5e32b7b661f82377be78c92591706b5607b0acf94c72ba73bb9810c4964",
+                "02-step-2-end.png": "d5cee23fb1d375493ccd7cfd8cf03a343bf66a0d08713c8217fa07f6444fe9e1",
+                "03-prep-room-apprentice-page.png": "d5aa160619db0cdcfe36349421eb0c9ea7df682b697a86ae8e799d83b166383b",
+                "04-made-in-the-arena.png": "35e77af7078d96f7f1dfb10f8e3d70fb84abedd0d77239d2f6d144a7db2c1efd",
+                "05-step-3-end.png": "a1f62dbc41e202b414500e86a06cd1702b8f8de7942cec933f717ec45dda6ac0",
+                "06-the-sword.png": "01a561d27f95b48bc51fe32b9445229b91c974e2a5af75819527e2913a689665",
+                "07-step-4-end.png": "5d8ded27e6c3c025a6bab33618f5e3b096733ab4b38c35c629ee11f0c9d8c627",
+                "08-in-the-arena.png": "71c946d5fe1945c2ce367f0e8f013057c30ec067fed16301c8c9b9aa204dcc39",
+                "09-step-5-end.png": "3a52b30ec74a66ef4814cfdbdce9fcfa819221ab93586d6c04de38ee9611d0b1",
+                "10-my-wish-bag.png": "57fe732a93189c03b6442b994ccec83db0ea06e5300b49ff7fd1a04763226d01",
+                "11-on-the-hotbar.png": "1f21763ffc009edf93d65084bab67cd1e6cd14a38cc6f65f43eefe1e3518589a",
+                "12-step-6-end.png": "64fab215bc10832a48661802fa2d6a7b1817174bbbf57c77d4008630d3586341",
+                "13-step-7-end.png": "30a049f02ae3030b37a53ddbf5c867746a44903b8fbb1531ea8ee28cf70d8744",
+                "14-fired-from-the-hotbar.png": "a4f42bbb0d6a1a2aecbc79703a8c8c7932e0f2b388f9d7ad8492cf5b17e5072e",
+                "15-step-8-end.png": "058aee47dfe63b1a9654871d1b091582fcbd8da9c59ac9a9ccf75d3f0652203f",
+                "16-resting.png": "db82d8270a11ed51507b067e2e0d7a4a4676534186cbb1ac83eb894440ea9f14",
+                "17-step-9-end.png": "ba53f7312da8fac6ce714cfaabeece8978e2074658b9a0874c724fa4a6b4a761",
+                "18-new-wish-refused.png": "d4742edf4fc7f808e831f3cfb3b1a905a750cc900b839089b808793c03cdd20b",
+                "19-step-10-end.png": "2decdbcddcc6af5f3b96159b302184d3a21ff96a326bc02162d7fe329107fb2a",
+                "20-step-11-end.png": "2851da6155ebbcae158fba6da3fb2729c4390244de5e32569a201b1c6ff9fbd3",
+                "21-after-the-battle.png": "3f776d3951bf4c5f66de4111d1aa8dfd28245e347134e398e3165f54187ed2b6",
+                "22-step-12-end.png": "90baefd65e567a9dcbc1a9b02515b1e930f51e0325b5c9efca7263137b8cacf8"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -854,16 +851,16 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "ee4fa3a23272980ba6ad9f517f5d565fc8ff8ff1a32ee3d723c316e16d66e5bc",
-                "02-on-the-hotbar.png": "7a45f7b33cad8f470e4a0eebc5326cab3aea0d377b494c01f64f4b88d57380b4",
-                "03-step-2-end.png": "add3b2567cfbd4f4c30053ce8e7c658a3ff5612ebb0b611abbf4b612f0b7fbe4",
-                "04-step-3-end.png": "c6a1de4a67a8eb4813a7f503602d254597a5301f664817b23edaa1ab3a7dce1b",
-                "05-step-4-end.png": "c18172b516d891121a6528844ec466667d9fb3e3d20a1654defe1f5c0ddc4a84",
-                "06-step-5-end.png": "28096fa9ee276c02a08e48085a942955e6562d21ea5d3285944395acb46eecf0",
-                "07-back-in-the-prep-room.png": "0119e8610c41fc82256099b8c5d71a550f290269826c393a076aa849b1adcb2f",
-                "08-step-6-end.png": "2c8e355e2384a16d8649a17124d6e8d87ad1f186f15ca4b9b289697c888a5119",
-                "09-made-again-after.png": "0c0537d34596079ad0d9969aa6d53d34f982e306561687c996aca1458482b455",
-                "10-step-7-end.png": "15e3574f485c75dc850bc2df703c18d161983207c522c61d17bc9855db5d2f27"
+                "01-step-1-end.png": "6055868481f4591de36ca5973617779520655ca0f588fb1b74351e2e0fd6e364",
+                "02-on-the-hotbar.png": "7d4b1f6d138e5a054a616446d6347828413ed08610073cce72b9df5d75925ff4",
+                "03-step-2-end.png": "ae51de1fae193d84d0f8bcc16089d85371ddccc36d30afffa4e421275a4a47e0",
+                "04-step-3-end.png": "10f3a6b018dbd6e339c1c820cdfb651a5711f6ca708aaf734799c52f7acb2b4f",
+                "05-step-4-end.png": "3927fae9b13addf0e250013c48e2f3e5f9ea8d1c06bb9f9bb32b241165d64d00",
+                "06-step-5-end.png": "7595a912a947eabb0032f6fee1ae531b1cff2c06a5c01325aad8e409592c595e",
+                "07-back-in-the-prep-room.png": "d3d5ba578b875ed844e3803aa2d387ec61dc9f4a4303e88af606ad167892a5e0",
+                "08-step-6-end.png": "a0e6ed5d02b9ea7c4fb79627038add81f8fe4d6aaa1c49054314b8798e0e105a",
+                "09-made-again-after.png": "8c1cd3a0c06578799620c5f57db5deabecb62caddd81c760433c1503ae3de783",
+                "10-step-7-end.png": "512907057ef4248dc1619301e0a8a698ae9f0ae6f3e54d5c17b6148d5ce125ee"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -917,14 +914,14 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "5d1cfdeceed4e2d3bcddd0e133fa015ee97c0454d4c98637252889bd344bd24b",
-                "02-step-2-end.png": "b3afc5f48e3614f11c5670b1f69d862c2632687306a8dda076ed88f44a007c8e",
-                "03-step-3-end.png": "11ea3f90f90bfdbdc987aa5d6703df603ec2261325a3edac3e08cb0728b061dd",
-                "04-boss-wave.png": "96315ebbc38a2792a860bbf769808723c0bc82b6132d265b3ff5147bc8d2262a",
-                "05-step-4-end.png": "3bf28fc835d20c7debb8529d119b8439c99873b871aece8fc7f8a07d3b9c3815",
-                "06-step-5-end.png": "98634cae898d55834b407428031a2a9f048290a621a9392f9464b467b001a0d5",
-                "07-step-6-end.png": "702a41163e8e22220fdb018af0f1a2042d95670350e23c3d2ade2c55c367afd5",
-                "08-step-7-end.png": "a8a81fee19e84d8aaaf3481e4afdfe7f6572190e5aef3880ef6f031f05fa1e83"
+                "01-step-1-end.png": "dd68e0f884d36ecc9fb18cc97beaa60dcaf0cb6a571b55c6f3c5715bc884ea86",
+                "02-step-2-end.png": "35e96d2b5ee90fd2d1dac30113bcfb414cbb8dbda53f4e92ffdc6fa86625b1c0",
+                "03-step-3-end.png": "c64228483f0b7808e6989559badcf7c2811c15f76237c28203ab325293783f6c",
+                "04-boss-wave.png": "641f1866e9b593d9616e2dd25f230f09f228d4954aea4655cad382b5bfa662fa",
+                "05-step-4-end.png": "971c7f703f0530e4f39984b771cf0b56c8d06a9433cc90bff8b72b882b3924c3",
+                "06-step-5-end.png": "e4fbb98118a89376159235b6cf099463f431cfc5e5c557b7138fb585773d5b13",
+                "07-step-6-end.png": "69d667d166ff4db867128b05213cdc06ce5b7dfb388039c7167e1d8730884b46",
+                "08-step-7-end.png": "522a4fe9ba4391e36ddfcf7fbdaad5399993a5e35ff9c74e683d69f4a5f8e7e5"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -981,22 +978,22 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "fab5e70a84ef15b5c9df3d9a9fda2dac6d22847a9fb5f9b5e90d3aa041efbda0",
-                "02-the-panel.png": "0bcbec6a2c7603cf1e19ba707dbfa44d4994d8e53bafa3a446e130f112f5980b",
-                "03-step-2-end.png": "447d1899189302b63fb21ff560171c942c9803c9a1d3dc787a399140e887270d",
-                "04-step-3-end.png": "dc3e7fdf55df9c512b51c7305016802f676a2e6a4ae86f5381aa9cb57defee24",
-                "05-five-of-five.png": "4c20bbefb88b1dca1bbe48866a89ba898f9d08c4d4dd1b4ad4f4fa677e6d08f1",
-                "06-step-4-end.png": "953a28377f246a7304abdadb3d1b407e7b254cef2fc2b1387029355184c7608b",
-                "07-still-sweeping.png": "4a556e57cac3f9749c54540ad9440e9776aa6e7830f155212a944ea6513a5b11",
-                "08-four-of-five.png": "8bef3230aad40233bdb1ac1d21b19d4093532d5afe077e9c3b1e3e8b072a7026",
-                "09-step-5-end.png": "1ddfb2aa9d9950711fe5b44cd4f8d2bfe464cf68b92d7b0c2be07a1276bdd0ac",
-                "10-none-left.png": "c67d627b69700065ea326376640e629fc9e67aad7f6c95ed0f5e8c4240e9a290",
-                "11-step-6-end.png": "dd2e2d21ba39f081e680906bea85d6d813521c099b6c9a6b1b30520213525aad",
-                "12-out-of-wishes.png": "ae89a5cb8a6e6483cfd43bd8a5553de58651eb074b236ae36652a5506ab6a913",
-                "13-step-7-end.png": "acb44de8c1ff0a2d08904c1cbc8ccb0ee68b548e754655418705df8a9dd83e0b",
-                "14-five-again.png": "ebc242ff9895954259ce15356490d18eb9d98ffe6ae8bfddea3d55a8256fbb6f",
-                "15-the-next-wave.png": "cb98c045c3980881b97171aec2c54cbf11b7a651cd8b5403e24d9e60846db8cc",
-                "16-step-8-end.png": "4df6e5770cef92f93d260bf94c28d7e5dae25aebd78316cd140888420074b4a9"
+                "01-step-1-end.png": "10f6b56329e0ed2bd5429a42a913f1c626e04dec1a363931d4395de9c1499b83",
+                "02-the-panel.png": "315417f10922516ab2053235c571aac32d7b328573fcd9fff625c9963799ae79",
+                "03-step-2-end.png": "cc3bf3de5fc75b4402e565730d60bc5325f01bf5621062ac1c9eb33eb0266989",
+                "04-step-3-end.png": "c9f5209b7c1de2f6ceaf84ba04b332f005c4a7a580c3ab36b3ccd776d68e059d",
+                "05-five-of-five.png": "67733c68f45eb1068781fe71ed53e2e9867fec006035aba76b6ae448f325aac4",
+                "06-step-4-end.png": "a9600847467612202680c0776476c16723d8f33aa32f379e159ba0308845023b",
+                "07-still-sweeping.png": "7789b5266130492dca30b5afa08149d6a38423ae68ccd950703d48dd4c535310",
+                "08-four-of-five.png": "a9f34e24e36ac613a422d13ffd224ca4349768344df0195816983ac1ace634f9",
+                "09-step-5-end.png": "9e66663b897ab49221f8fe744cd096ae64be2cd739ff8f793888328184806311",
+                "10-none-left.png": "d3662bbc5eda13c4eefffcd05ed82923b9d867970ee18ba937301d248f1db064",
+                "11-step-6-end.png": "d76907d382bec1dc862cc4975a8aad2513278268dad34bd24e67fd18f27f7757",
+                "12-out-of-wishes.png": "834cc3cea169a08f6cbfae55ee471dfff31e641ecd3ef98e02ff735c0681d618",
+                "13-step-7-end.png": "cdccd4867a980dad625b45d557e3e6d4cf31e738ae86e6da27b7ff17b7ff6e32",
+                "14-five-again.png": "1a2a9663053ed76d845a7df4ab44f9e541fd89f018072feebe809dc349433084",
+                "15-the-next-wave.png": "2c3453620ba5036445de085f9cd1fcd595b10f220f15f395f62afb85aeba9ce9",
+                "16-step-8-end.png": "83d489f018a382fb35a406a242ef399a4b1d563fea2e817aeba3342a53794434"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1063,22 +1060,22 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "78d29e261ae8e66124c7de675b5e00ff34c2c93d8f30d0a4d2c1d21eb65709c8",
-                "02-a-house-in-the-arena.png": "d8143fa232d99d83c1fa6a891ed44e42ad23b25a8ea6d34b140654dc30dc0bd0",
-                "03-step-2-end.png": "e505931597a47824b5359489622a6b430d1cd18c7befbcd8d6e9820a39734620",
-                "04-step-3-end.png": "a5803b03cfce1331733439d91cf35f7a770437006f37db69afbe3b4faea4a17f",
-                "05-step-4-end.png": "ed4a88116dd2a900ba81962a9612f8cebf14064088bc6faf1566ac547181a2ac",
-                "06-the-break-and-the-arena-mended.png": "fd48b66e3f3e9ce0750c1f435f466be5e8b0547f3c531580a8920eb10659a63d",
-                "07-ready-on-the-board.png": "5262fd9de2dff0459a30fe7e4629b05b1a513614bb065a1a4848475cd0704090",
-                "08-step-5-end.png": "4b7be6b4de9fcbe1f53376ec23053f7417066876f82442d22d06cee668d9a4f8",
-                "09-step-6-end.png": "2dbde542f795edc90dcea10901c9efc315f36c44fe6dbcbb8aeb3cf7abe37c25",
-                "10-step-7-end.png": "6489ab013e033a48dd2dbb92ced0e33cd257aaf5f6fa41407d6fa8af06e08276",
-                "11-the-longer-break.png": "e8dd8e3e100850b97b97bbed882bb8b44cbcdf1d5b8498a25f133c18a5a2547a",
-                "12-step-8-end.png": "ee2a3955307ba9199108618e1cbe542467223bcedb1e06fc60bf45d591769600",
-                "13-a-new-loadout.png": "741d2cf7d9dacf1d6a8dc0ee4569cb527114158936118175cdedcbd874886072",
-                "14-step-9-end.png": "c0f61fabf2443a99a9dddb4160576a010516b0d4919f929e404f7637e012b088",
-                "15-the-house-from-the-hotbar.png": "a4ce12ba89bf7db12da3ba4ff587b29ecbd6857195e357bac79a5ce28aa9edf8",
-                "16-step-10-end.png": "22f6577f5b3f56b64fcdc936a3cdf78c094bfe155083486908f98bb497273bd2"
+                "01-step-1-end.png": "67d1a7139039aeb176a7769050ac028a646f2e0fbab6224e3bb944247f0843a7",
+                "02-a-house-in-the-arena.png": "c009e771bb0e6a4778574fc074980738a0b4a83f06ebc83a7ad34b48f22a189c",
+                "03-step-2-end.png": "13b6a61ba2496f4f4a325d2cf2724ae83d5d40c0b9f0aef8cf47f67171255e52",
+                "04-step-3-end.png": "5fae9b5f11f02ffac69322b0b8db0824e9f449908f082d11d04fe1608b181762",
+                "05-step-4-end.png": "e65dd0264d15487fa6d1dce3964eaba4b3c260928c653e4b2e6edc6cd293596f",
+                "06-the-break-and-the-arena-mended.png": "5d51287e41ac5a196faae5ade4eabf31be215da40807c015606e7606a9a78319",
+                "07-ready-on-the-board.png": "e27543f22a2922f702e73df5491787d717b398bc14ba310ed8bee147eac7ab4d",
+                "08-step-5-end.png": "09ba61284e9cd25dcf9374de633f6a86965e9dc4c10b030cd3dc3f5171cbd735",
+                "09-step-6-end.png": "54eb33fc70df64948287e1bf5949dcd6ac3b63e8f292cffa984d5102130c38d7",
+                "10-step-7-end.png": "444b4a3e4a4fae9f48348da93a1cdb2ac24fe95edd377e7360532dae1bfbcf76",
+                "11-the-longer-break.png": "b6a66b62a817da260db481d31272499d7fb9c4ecc476dd7163a9cc2cc2d0b28a",
+                "12-step-8-end.png": "a9cf4e5373e7f2bcdbb97103b05316237b77e413b2d745a84906cfa3819a52cd",
+                "13-a-new-loadout.png": "d8b528d917fe6041bef62ddc2bc06b112ebd0d6e9ed3f769efa3f93e41c8eb38",
+                "14-step-9-end.png": "8f6d66c43902b35a6a83c38324ee04fa17ba8de458d51ba503cce77e0a2be1b0",
+                "15-the-house-from-the-hotbar.png": "bd16264e3e3910379f962980800f90c9419ecda252a0c4ceb39f9dc284f77f96",
+                "16-step-10-end.png": "07b6c151743238a1ccaf2a9bf884913072daf936385387b86b5070af6648b8f9"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1115,12 +1112,12 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "1d40ed884e7b053a004f803333cae5fa950eca7516e56a724e120b8fb67505e3",
-                "02-the-hunter-beside-him.png": "9ea1fb6baabaf8dc38bf854e77b77db9934b72c069f6b4230a45d782c86e5daa",
-                "03-step-2-end.png": "76304a0e2a946485cb77747ab0e7314b551a127914dec5e260abcc7b0c5007c1",
-                "04-step-3-end.png": "d22021893e92773e1b519d3b0d8381a728ec15eea2dad386987651106e91d83f",
-                "05-the-bear-fights.png": "6c98124fdfbc19b7581188b79e06f885af3620fbe1a8e1986fb3b0ea3da07827",
-                "06-step-4-end.png": "462de25f34e233236b0c71a345d21ee0322b647370f555184d18598338d0b4e9"
+                "01-step-1-end.png": "5e035c46ee38a1a1210acd88d7a44a4c8bd383989e26b520056f87ba38e09b21",
+                "02-the-hunter-beside-him.png": "a98cd0452f90f84a24c9639c14a0c57882f395dd299f9d31b0d536e8e2b900d5",
+                "03-step-2-end.png": "9694ca70c014d7fa9b596475238b88adc1fcbb418cb346ca2ded0fa11ef7ddbb",
+                "04-step-3-end.png": "03e3360e896db13168676dac13c56059ff95409b724b9486cfa2314ac3c4fc04",
+                "05-the-bear-fights.png": "362bbc6f444aa784da3af847386e3ed55acf8830053dafa3730df257b42960a8",
+                "06-step-4-end.png": "62b99b8e741df26e80da001a5923cd5dcc8bbbc1696c539a064f2f8afa6fcf25"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1157,12 +1154,12 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "eea68e1fe4e1c7acde0d7a0af1252f8ffae447e8d627476cc53a4132abbb1e52",
-                "02-aiming-outside.png": "cea38c204d05c9e079e9c617b8fc80d8f288de9e97dea365f332ee26ce3a7c4a",
-                "03-step-2-end.png": "86bceb8568cb9b03dffd1d156678cc16c4a65c90342e6ab36c162114cd25a388",
-                "04-step-3-end.png": "abc25be49a20e4e7a50ff9c4fa320724316be84c735e80a1bed8ccb5c6eafcdd",
-                "05-refused.png": "34abe913f6da4851a037696a3d0cb7beb6c34faa70400efd5a1ec51654cf6bf3",
-                "06-step-4-end.png": "65e00108ee4a5233619386b611d9728be721d9193916198eda6aaaa0b20abdaf"
+                "01-step-1-end.png": "db75b7861c210e4fe94c6f7bf3ce9f0bd83b75a354fa0b9d03e2ab60bc1c1d62",
+                "02-aiming-outside.png": "d1dad99c061fa88d2a301eade0df1ab378c663eec939b2b7e1d8bdd04c14fc8f",
+                "03-step-2-end.png": "35dc6bb7aaf731be2148d3247e57274bf5dc03a12a3988a5fbf2eb881188d332",
+                "04-step-3-end.png": "62108a96860c00298e62b4db4575576f6b1777eab2fbc238c6b2878f6d8540de",
+                "05-refused.png": "f17de685fe57e32a4247c2b0203ff57a9e9eea8b6861635922a1ad6e4f282c51",
+                "06-step-4-end.png": "7493c04c1c78c95ae6bc94301841880773dbb8776c3162b0250dc97d7db91f25"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1229,19 +1226,19 @@
                 }
               ],
               "frames": {
-                "01-standing-in-the-room.png": "34ada41aedaf1595ee0fd184d987a82f4b278cc9c91d59a71b68f3ca0800ba80",
-                "02-three-blocks-away.png": "5ef7aac513cb1171f8a8bf6648177b7c032bf7d35b7b52b0737c505d4267e834",
-                "03-step-1-end.png": "6a3f5f64f12b94e769a9bb6cb846e36713e398ecfe15974b9f6aa09dd6f52005",
-                "04-step-2-end.png": "9e244df04eacc8b0ebf8f5170d1bf1b0429d6d5ab6e242718e31581420e6333f",
-                "05-step-3-end.png": "b14726c8affc890d6990f4aab0d910659052b5d57a6fbf33520a18d69c7cce91",
-                "06-step-4-end.png": "58c0bcd108765b03acf6f74bff8d4330238c0f4d08c2c6ef93e5fc4195eabe62",
-                "07-step-5-end.png": "b098dc9282f8ab533324d9a41422fb1ba4fbf701eb67c48c620905c5caf600b7",
-                "08-step-6-end.png": "253061ca8103415de86730ee123d1207133707aa595504557ab7446013857a80",
-                "09-during-the-battle.png": "740a30bd5aa9c19528599f2c26547f464d752e11508decc4792faafb8dc637f5",
-                "10-step-7-end.png": "ecf464e5573cca6a7f4a1655d50958ae4568fd2d48df1f5457d8f31c59e74054",
-                "11-step-8-end.png": "8371318533fcb47fa62987090ca1b6b554532815ec03cb53e738defb28c0d0ad",
-                "12-step-9-end.png": "2067d23379b8b4ca645c79d930658c07364ad7ff871ff5e2b4d98adce731f117",
-                "13-step-10-end.png": "892ab1f42880f1abc8ce86179a4d8e120ad0c8babda11354f10bed95170d9b14"
+                "01-standing-in-the-room.png": "31fd1aa5df680a8639c81c2bd203e8eb11798a3c79833d662ab6b4bfa045b351",
+                "02-three-blocks-away.png": "7b10309545b31892c07b2ffc3f7e9ceb219f3af9201b1fff7ed99fd32f7f7c53",
+                "03-step-1-end.png": "3aca97b6a2175c9f76e76f3f69d894cb1698d4ef6f6c9ff7c0e0aa6e665f8875",
+                "04-step-2-end.png": "403c62f4b54d3f4f2327025cf51b44b4001c13954df050860d21a03d282c6e8f",
+                "05-step-3-end.png": "bf345f95450e4d316f16752b6bb62a716500fadc22ab76a7c8679d780b173ab9",
+                "06-step-4-end.png": "ff8ac10d598dd1fec3a5c93f3cf0c1e759e7c1a89ce6922dc91aa433fbb85c45",
+                "07-step-5-end.png": "18046f0934fbc28f2e4719b905f083702a62fc3c70db3699e6b9ee983fe12382",
+                "08-step-6-end.png": "4048ac1a0c935f4630fb86fd0a396aa7e143ddc9cb8b02dd4ba5b5282b926027",
+                "09-during-the-battle.png": "39071a205b5491af5b8a0bf20b50063e6071810c66fe51992a58371e06057c40",
+                "10-step-7-end.png": "8520a57701e6e3e3fbfdb01e6400bc5ad3877284e3cb926c694abd3e56088510",
+                "11-step-8-end.png": "859a05e16618a165cb621f6399e0a05b7c43c48dbcef4798ba778b452793419a",
+                "12-step-9-end.png": "9431ad71db7a29cfda4fc555b851b1ebd1c4b00e8eb5e7531204cbb69872e0fe",
+                "13-step-10-end.png": "f800661fa43ce410ae531848b0286316c02784f0ab004747998fe689d824aae2"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1295,16 +1292,16 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "1d5a19ba8a705df6c32ac6b61958edb8b9c4466206cef293f9c6752085181465",
-                "02-step-2-end.png": "e7022934ab658b8cf9bf9010b6f5f1d9807f5301921f538a0ae6ba34c7a174f7",
-                "03-step-3-end.png": "06130e7bed43950ff09c591ac3129662d6c30346abe9fb7f4fde56a4467290b1",
-                "04-step-4-end.png": "dea16107e7e32fc9c3c015069a3fe6a527604944f7b91c3f8b5c12dcf31adcb9",
-                "05-champions-after-runs.png": "94a498bd171b847f447121a644aabd22e6d8f2f1be7d9b4e4bcadd61ffed856e",
-                "06-step-5-end.png": "84976a60304ad637ed48cda8c8200a2cddf625d74fa97649ec89c3ad576df0b0",
-                "07-step-6-end.png": "82783f0000c006a8ef589badbc20618315163ef666197c5e165897205671e5ef",
-                "08-champions-easy.png": "6cb45a01e0ab71a08fc83547f90b5cb4832a1f66b00f5c084cfc10c6244a37f7",
-                "09-panel-best-line.png": "3a733a201f887a42cfdfed6a9ce40792b64448629ecb7ca29d332f200a718041",
-                "10-step-7-end.png": "cf073cebaf2f92cc79afa982ea6e22a1cc7d4d9e35dd5ff8f9b2a6a01972620a"
+                "01-step-1-end.png": "6040eafc758c0b6022ff1ad41ed9754c517885b3b38a4f778945e92ecbb3d394",
+                "02-step-2-end.png": "980f3cd71c2485287efb6a7c81bc2c3691117f63f0e374d0c8a08dddb4d88551",
+                "03-step-3-end.png": "10a82e674b60870b848f46edb09fa6847f4fb459d7fdcb15fa8564da6423ce6c",
+                "04-step-4-end.png": "f0047f79b261f26f8de1cb98533954c6af514c805fd8ec2adcbabb106b4e331d",
+                "05-champions-after-runs.png": "0ec7ef878a57cc9b9427bf3ffdcd061c940663bc0d88b38e22c67e7f9c969a5a",
+                "06-step-5-end.png": "ab4f0ae4f96b1d908aa076ac6e714bbd25f7b90dd684f401c1bf7d7a16c8f877",
+                "07-step-6-end.png": "cc242ec173693c8b8f1173dd7553679f5c7a9f642bd1d34b32b679b3bbf1fe74",
+                "08-champions-easy.png": "a68c3015f8d93356fd94b240a628d68f1498a533904884d5c643f49b363be96d",
+                "09-panel-best-line.png": "88eebc7cb45ad9836d7cd90550c65df9a23d81050fa44ff2542b9fe819d439de",
+                "10-step-7-end.png": "ffa30bde7b9c4cbcecf5b71919c39a52d684571d787d6d2d7dbb207250515c68"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1386,25 +1383,25 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "d8edbc88626cd46f566387fc2bc18bc49038179381e6af537624a7a1197ea053",
-                "02-his-cat.png": "81b0e4c33ae3b98a2d44291c76746383e8c18c6e7e2edb8e7f532e8ce7ae1ee6",
-                "03-step-2-end.png": "34340f3644c74339ec09819360a7923771447985b43d8d6efe26f584e72294dc",
-                "04-step-3-end.png": "1947d8af8f3b6b106b92594b1bff2822bca5c961f1c30132f62be5f0fe6d3313",
-                "05-step-4-end.png": "715b949e22250ee37f8d2f850790a2d42c36218cd06a2de42f3ea8a1986d410f",
-                "06-the-roles-shown.png": "806c8a718d53bda831403c30f4318334c86cf45dc91533e73313a6bcd3cad4e4",
-                "07-step-5-end.png": "197f8838a392023ec331421045743f542cb26cb3fa068b5c44c99be3d7a79f4e",
-                "08-a-tank-holding-monsters.png": "4b15277f1ee8fcdf4b837f42be9c8ce911b37eae2fd768d598ce321701d5830b",
-                "09-step-6-end.png": "e2110618bf54e09f3ca2ab1ce018a1269cd5b539954631512df7986889209c65",
-                "10-a-fighter-engaging.png": "ea7bd41d9001beba7356ba2f7ed23680813f85a2bb61941986110affff7f058f",
-                "11-step-7-end.png": "a320fa88e665549e1e0671b1b4a25d47e3d018249a1ec2b7162c4230f92cd69f",
-                "12-in-the-break-no-roles.png": "8d61f36ddbe66fcb11122717f670fc7f8806982dccb79247b59538114de38157",
-                "13-step-8-end.png": "b0996c1e3840182497edaf0cdfde0e07b38ff999fb1ab1c30a67256ff994ed88",
-                "14-step-9-end.png": "780cb600fbbfa12ea8463d4e6a67ca9150aec42b0750632b9baee657c1a20c43",
-                "15-step-10-end.png": "1b1738e09c716a7d356c87e86b32aee0c57fc035a46580929ede268b12e59109",
-                "16-a-healer-healing.png": "ee8f2816f4d997f8c3d1e91c0c5596394d14476e0e522e8b85b9431998128c1b",
-                "17-step-11-end.png": "848634d2f338e6e40fe4d90d400d91270aa4dfcc436859ff608ed4a06f90a0e5",
-                "18-step-12-end.png": "6b4e49416346b7c83a6c84bff017fffb646c86bd276456f39158f1d142c8a64d",
-                "19-step-13-end.png": "2b7139fe8739cc79a483c42161f26fea6a49771ad3f627b36befb90f500091b1"
+                "01-step-1-end.png": "25cb5988d7ef9d6acf4029a0d34f63663286f29908bf4811e7c3c7724d054753",
+                "02-his-cat.png": "3e73b1556b13a3dd8ff947fd3f67eaf6f598b40551510e3eae58843a6853def9",
+                "03-step-2-end.png": "c23a16d8ae31df43337b044df675ff094a33b13ec7640e58c3f622e9bdb15bff",
+                "04-step-3-end.png": "ce07a2a4cfa72c223ae02bfd64ac90ada2e6c25c91704848816447684336f336",
+                "05-step-4-end.png": "cc99bb22d0e0854efe1612d4f4f572b081cb8972645ed5689e89556cd46e6ade",
+                "06-the-roles-shown.png": "5adee2ee0ec54612375d7be38d2d002979529a43b197c83a1e18e8f0ce1db2b9",
+                "07-step-5-end.png": "b7f96a7ef345f212631ef68aa60bbca4bc2f337d78f632c7651884483623e29e",
+                "08-a-tank-holding-monsters.png": "8aaa7cb152f90cc0541d6863909444f53cc483227af8b4b88c8b12b1761d084b",
+                "09-step-6-end.png": "0b810e133e56b39d374d4ccb9bc097a363dc17f6c7dc730680de50eb1aa5b3b7",
+                "10-a-fighter-engaging.png": "19ed9fb25964194c9292c1c74b5ee10e5b9280fd46e917ae60e0e47da22359cd",
+                "11-step-7-end.png": "3cf4fd07978842ae4d57ca281d159e80a8ac660e792b6540fa41f53240b5a1ef",
+                "12-in-the-break-no-roles.png": "04e561726f35a457aa72be457b2859c4a5521fcea9fc2df0f25809774d770719",
+                "13-step-8-end.png": "4cf0fdebbf87e64a1957b6b0479eb5fef17d832295c22834cfc3cbc34860eb87",
+                "14-step-9-end.png": "13141b21c1fec6db57a7598869e1358cc834de36547c7ea8ea738e127ed62759",
+                "15-step-10-end.png": "132d50fbeb57cdf3a6e18182b3bc361635ba6a25b413acd840bbe35865338b4b",
+                "16-a-healer-healing.png": "d8b1c53709d0ca205cf6d5e450cbde08ed2dd7906c2924468b60811c5ae4c6c7",
+                "17-step-11-end.png": "a43cc09eb5a5859cc7e181c5c43717ed95f9af145fa9d5090bfc14356b5db07b",
+                "18-step-12-end.png": "8986390be308c991ed4bd292b2ac82e92e484b4a76b987747aaa280824854b51",
+                "19-step-13-end.png": "658654d9759b3fabe9d109e3cdbe64670121c036236c9471a4b3cb490c48d09e"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1431,11 +1428,11 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "dcbd1313fc3ebd0f05c9e2918577fd9682a2373a0463e665cd31c505e0dab924",
-                "02-guide-first-page.png": "dce27bd48d3e6cae0385f3c22e5c92aa7f143ff389bbb58947f758e22edb2500",
-                "03-guide-lives-page.png": "c8be1b7f65678e2e284bd6fe9ef0cf49267a85ba0dd8dba42bbdc6e2547c51f4",
-                "04-guide-breaks-page.png": "8f105b7a8c89483fd599eaf935b26d7db24f7d9aef74bc2886a1e55b8eaf7f91",
-                "05-step-2-end.png": "f78518be15aee014ef3edd3fd82a14057665e886a00a219dcc402c513c23c87f"
+                "01-step-1-end.png": "a53846de9268046d4f7ee2f921d5c586f1dbe7c6da7545c81acea8cff7f26e4e",
+                "02-guide-first-page.png": "02b86d8699f7449728e7426d520a70e882d148422c6b219768c045b6e072ce50",
+                "03-guide-lives-page.png": "09817d2c81f8fa8b48aa0d0fa1d54b8681909adbd6a6f6624f2b9241990d7688",
+                "04-guide-breaks-page.png": "a3f0be0c698f6d3f1ce3441add79cec26cb8cd2a216f1def1bf28bb5bca508fa",
+                "05-step-2-end.png": "3c81ccc00267d8301af38d872863729d9dfb57e3e52a5edfe7de96a39400c849"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1482,15 +1479,15 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "228550a1aecd4ee63917238cc6aa068fcfce25c8c4cd14e06d68c00cd338db1d",
-                "02-standing-on-the-bedrock.png": "6a98f94ce6fc78b245f9171481172ac9e4f3386e13300084cf5620548f8ed970",
-                "03-step-2-end.png": "f1f0c2319fd1996ec2547f9664ef32e92905783f58568ab981042a3bf0aff313",
-                "04-in-the-crater.png": "d0beed606dbec5fa131e81b41cd9e644fdc725f79e8e6fecfe6223ca91cc6373",
-                "05-step-3-end.png": "75efed1dc444b1b313c6a6144bc8d08dd8db16ee863ade5d4957ca62449b5381",
-                "06-step-4-end.png": "0522e7868c7c6c8c3c1cfa13b4a9c1243a45d6f88179bdf242658b260e41123e",
-                "07-step-5-end.png": "ac967b205adc0990f9190c8b50431c3a669dda8610f433e7fe14a10f7e717aad",
-                "08-the-place-on-its-base.png": "fa376511fed3c5b3589e631f7d074a5c01ea743289ddc05f1f3ae360cf9a16ed",
-                "09-step-6-end.png": "cf5aaa6b3b4fab5593cfbf0ee4574016884d0371a118aa9fa5549a60e7f44540"
+                "01-step-1-end.png": "0c63fe4989874faeb3c13a82a89ea8d8c5d94aaeaa3b39e5194a9b27b38fe602",
+                "02-standing-on-the-bedrock.png": "fbb8ddbad4fea2d187918ac326f22c98d0316c0961dd2cd6ee34839457ba0708",
+                "03-step-2-end.png": "da19c338f03bf05cca80c4008975b8ffd0c48e0e5b52483a5a1aaa6081c6591d",
+                "04-in-the-crater.png": "07bcf2ed9574e99dd42498c0cab6333cd3354877e4498442eb6a379fb8e09017",
+                "05-step-3-end.png": "74d4d8b322ea989cf3a7d286b45db1a8c36ebd0671ce450dbaf64465622dfcc3",
+                "06-step-4-end.png": "43bd39e17c7b00b2f3f67256987288faf817f5904389d3802abeb37797ae2c04",
+                "07-step-5-end.png": "f5ad1846b3f2c8c5bc794cc4c38be48481766ac401146749fed913659ccec069",
+                "08-the-place-on-its-base.png": "bb8f07941f47543db20636a6ff910b5b998d2c4e77c4aae31245e996c7d4e68f",
+                "09-step-6-end.png": "70a95b7ef0ae48219215493015932810b3f18f36f28b590db3a53e83018caecc"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1537,16 +1534,16 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "da7a3704f7f676c155538478a1d2438acef7972ce9955fd75ae3b3798a7c11b0",
-                "02-panel-best-in-creative.png": "d25d6191b2d82253908d2084fb99fcfd87f1141917c05921aac3a9800aa7083d",
-                "03-step-2-end.png": "e8a6721ec610b0112a25ae3db4f083817afc47942208b596ce7906ecf8772694",
-                "04-board-after-a-creative-battle.png": "9d0879396beb2dbded3fed8a2d38119857e36abaf6880e85b30a656880cde858",
-                "05-step-3-end.png": "9315035dfc89cd12f49848b65ceac2961bf234226861253d84b48db0b4ec4367",
-                "06-told-when-he-switches.png": "9e3ebff367b8554a6cc147a09ab0d81ffa429540ea4561fffe1e18a4b1662d7b",
-                "07-step-4-end.png": "ac1c0acd31f6e100554e91b6019ab4182cfd884aaff9eb4ec567e43fe38f3d5f",
-                "08-step-5-end.png": "36c77be1a0a561bf73242a422657bf34ecff88d30af6b6746371d63d0c54c16a",
-                "09-board-after-a-survival-battle.png": "a2b73e0ddb9b4ae122496a8ead63c8433b1818edd3d70da25391192fa1fc36ce",
-                "10-step-6-end.png": "4f49b52a47014ba03de70183b3cf701030082433ecb21f6f5d09b92e545266db"
+                "01-step-1-end.png": "7b28691a0affe778c4a8888729e192ba354ad378e654a1c51978d76318cc0e17",
+                "02-panel-best-in-creative.png": "41359e6db7032e27bb1166582ba3cf4c3309f3ec09bbac2ac7dbed731e208b48",
+                "03-step-2-end.png": "dc72cfda79531c74a1696578d34642020ad3a410ff1abae0cd8d8f06099f6c8f",
+                "04-board-after-a-creative-battle.png": "1523d75fb5296a95e991486d80aa5d94628b05d3d210b7825ca23227a1b88f52",
+                "05-step-3-end.png": "194bb3facd01bbe8beef7021331966d52a259958bbe56f18179085f00070ce99",
+                "06-told-when-he-switches.png": "a1a0185c4c6ffc3563c739ca1c10d7736926b645cea056ae4e4e20a09c5ff428",
+                "07-step-4-end.png": "887b82a9088e9766ad4722ab493d1e8d9df6740df190ebb475a40856bbf2d722",
+                "08-step-5-end.png": "06bfd8cb95a5ee1d67e9b729748f3b15bc1a91e5c43e5e75dea7d538c05b249c",
+                "09-board-after-a-survival-battle.png": "ba65aaad767ea1db4fa0e15daff31ac5eeddad592b645b7313c5f9165b8a1581",
+                "10-step-6-end.png": "ca8a4e04f8b3d115a2669ff9348b1e50ef93296afa85df1c6c076303b64bcb0a"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1583,11 +1580,11 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "6ace6502bb6fa8435aca60468b081a385247cec380820b1ea8e962f45fb98bc2",
-                "02-back-in-after-a-knock-out.png": "06ae47ebe254d327c07fccfa851e0bcf80a09b7c02a9bb1aee0b23d6d1cd57d0",
-                "03-step-2-end.png": "db52c7f285d85313ec91bd8037a0d00006e9e0c7b4be88b5d8e61db9ebb77f23",
-                "04-step-3-end.png": "daed004d0bf344a3673088d4e62c149215b2b80746db4203c39bde0bf38948ad",
-                "05-step-4-end.png": "6c33e60184bccc4323e43eba3acba9229c3555b7d8be98b248aceafcca428c75"
+                "01-step-1-end.png": "93174492baa72c70b3cd29d9e7ebc0e0fd9d905b74b1db76589291c87d6170c3",
+                "02-back-in-after-a-knock-out.png": "2eb7bb70e5da2212067e1f0140bc49d3510a177e770e56ac05cdd0c20aaf3188",
+                "03-step-2-end.png": "a3dd849d9a0eff14ca412613060c57f600e49f667f2df1eb048d609d173ef2e0",
+                "04-step-3-end.png": "b6cff8030f18555106656bd3e542a5e6c07dd64c1a5ed19cedef1bf95caac13c",
+                "05-step-4-end.png": "6511f6d1931a4aa15259595ac10937e122f666afa4b85e6bebd2bfec41a196e1"
               },
               "video": "playtest-26.3.mp4"
             }
@@ -1639,17 +1636,17 @@
                 }
               ],
               "frames": {
-                "01-step-1-end.png": "0e9802423136f52686053d4f5bbe1d1eacfb546bb7e742d99877107c6c5b0a82",
-                "02-step-2-end.png": "4cd21c471b9a37f06aff1a5f2250e82e244f9f303b3c402dafd58e53366cbade",
-                "03-in-the-arena.png": "e1feeb4fba160269b3562c3cfafc58014a4e497c05224cb81d84e48d6b85fe23",
-                "04-step-3-end.png": "abc201a42ea191e0cbc69b8e39915164c78260f38436925005448ce54c8b6ad7",
-                "05-knocked-out-lives-left.png": "eae3df1e592983594c632689a91ac215446cc3fb46d3281f49b0a4a086acb5e9",
-                "06-step-4-end.png": "612c8f851d417078fbd3bafc6c65664261894702e8375b8c770425c9001ed8a3",
-                "07-step-5-end.png": "5e2bfbf7d1eb8983afa6f0c66c3260d020b19e604874d331fb39a87551b660ca",
-                "08-lost.png": "a8283132e4fc17a5dbcfb55c647f2fc60a70a26aec98b21da01b29ce307b1011",
-                "09-step-6-end.png": "9c31fedf33b08d0f2bdaa8eac592a591fbbf0bb65f7addc7822f1943db3b0b03",
-                "10-back-in-the-prep-room.png": "d68a7b9d2b031c1e5be790681ba4ea90c63cb56cc9ad33b763d2e18dfe90d8c8",
-                "11-step-7-end.png": "cbf702a699c0b971d4fc17ab9e0a0bdd211c531e0b003380481b3c404b5957ab"
+                "01-step-1-end.png": "2aec436b85fe1d84227fdb137d4b072defa4569483ea1e688c9bc5ebec80df8a",
+                "02-step-2-end.png": "e9f15b1d735b987b8e0a4a8be392bc3b25b716c7223cb7fbf5e6a1b5de97bc57",
+                "03-in-the-arena.png": "f15a90de762041a8794dae459bc4325c1121542b36adb5cd89c11328728defd7",
+                "04-step-3-end.png": "760a0ac00e2a99eeac8b1074437d64a25e5bd437954099af54639ff80b67479d",
+                "05-knocked-out-lives-left.png": "070fca45dfac5b6cbf0867c4a7d56b81373992462216463c653f2488a56fb745",
+                "06-step-4-end.png": "6bc029b4a516053ada19caae15509440a4f4f936fe451752bac993f94ca4028e",
+                "07-step-5-end.png": "965886f22d7227184063696ad7e3dd94600e23f0b07319fe99f607191519a45a",
+                "08-lost.png": "c1543d3afee43fec69c21ea451e29bc56b2f269675a1b4697d364adff06761e8",
+                "09-step-6-end.png": "eccee64a1ebb9310cf9f940f3f09a75af720d21ceeadb42d32c5910689190504",
+                "10-back-in-the-prep-room.png": "5cdd9420503599ea833fc9da350098cdb5c200172d37a6a45bb5ecc0a62197b6",
+                "11-step-7-end.png": "cf5f94cc6e05575178b39107559b5b8bc15de4312c86ea7c222a3a38884f7e38"
               },
               "video": "playtest-26.3.mp4"
             }
