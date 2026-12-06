@@ -53,7 +53,8 @@ teleport @s ~-400 ~ ~
 moddy builder
 @expect screen Wish Builder within 10s
 # the first page's tiles are worked out in the background (🔒 "Getting this page ready…" until then)
-@wait 3s
+# on a busy Windows runner the tiles took over 3 s to be judged, and a click on the unjudged page is lost
+@wait 8s
 @click item "A creature"
 @expect screen Pick a body within 5s
 @wait 1s
