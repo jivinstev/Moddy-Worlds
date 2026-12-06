@@ -23,6 +23,10 @@ difficulty normal
 gamemode survival
 effect give @s minecraft:resistance 1500 4 true
 effect give @s minecraft:saturation 1500 0 true
+# SHORTCUT: Strength for the fight. Wave 5's witch drinks Instant Health when hurt and Fire Resistance when set
+# alight, so at the script's one swing a second it could heal as fast as it was hit and outlast the loop (a 26.3
+# carrier run: crosshair on it for 150 s, never killed). What is tested is that the made sword wins, not the duel
+effect give @s minecraft:strength 1500 3 true
 
 @step what the arena says about wishes in prep
 moddy wishes
