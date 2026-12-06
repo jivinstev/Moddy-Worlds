@@ -158,12 +158,12 @@ jobs:
         run: echo "PORT_CACHE_BEFORE=$(find ~/.gradle/caches/modules-2/files-2.1 -type f 2>/dev/null | wc -l)" >> "$GITHUB_ENV"
       - name: Software OpenGL for the client gate
         run: sudo apt-get update && sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri
-      - name: moddingfromamod 1.0.23-mc26.1.2 from the moddingfromamod-1.0.23-mc26.1.2 release into mavenLocal (pinned by sha256)
+      - name: moddingfromamod 1.0.26-mc26.1.2 from the moddingfromamod-1.0.26-mc26.1.2 release into mavenLocal (pinned by sha256)
         run: |
-          mkdir -p "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2"
-          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2/moddingfromamod-1.0.23-mc26.1.2.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.23-mc26.1.2/moddingfromamod-1.0.23+mc26.1.2.jar"
-          echo "32c20a66846167a14462e9ac767a37c9dbb1f0f7caff7a142bb0249781d9aef6  $HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2/moddingfromamod-1.0.23-mc26.1.2.jar" | sha256sum -c -
-          echo '<project><modelVersion>4.0.0</modelVersion><groupId>com.moddingfromamod</groupId><artifactId>moddingfromamod</artifactId><version>1.0.23-mc26.1.2</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.23-mc26.1.2/moddingfromamod-1.0.23-mc26.1.2.pom"
+          mkdir -p "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.26-mc26.1.2"
+          curl -fsSL -o "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.26-mc26.1.2/moddingfromamod-1.0.26-mc26.1.2.jar" "https://github.com/jivinstev/ModdyTheWishWatch/releases/download/moddingfromamod-1.0.26-mc26.1.2/moddingfromamod-1.0.26+mc26.1.2.jar"
+          echo "f9a39af5f91e2c3c6f185721b8ec9cb927e951ba01cb6b50e2c98c0e86a8c3ae  $HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.26-mc26.1.2/moddingfromamod-1.0.26-mc26.1.2.jar" | sha256sum -c -
+          echo '<project><modelVersion>4.0.0</modelVersion><groupId>com.moddingfromamod</groupId><artifactId>moddingfromamod</artifactId><version>1.0.26-mc26.1.2</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/com/moddingfromamod/moddingfromamod/1.0.26-mc26.1.2/moddingfromamod-1.0.26-mc26.1.2.pom"
       - name: Dependent gate -- candidate dependency jars instead of the pinned ones (dep_override)
         if: ${{ inputs.dep_override }}
         env:
