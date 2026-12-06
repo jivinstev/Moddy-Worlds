@@ -15,7 +15,8 @@ tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never c
 
 - reviewer: fresh agent session_01Cvm3m4KS56N1qWAJ4Yvbw7 (keep-current round 2026-12-05 review job), not the fixer
 - date: 2026-12-06
-- commit: 53d5be2
+- re-checker: fresh agent (keep-current round 2026-12-05 re-check job), neither the reviewer nor the fixer; re-checked the rows changed since 53d5be2, the rest stand as reviewed there
+- commit: ef4801f
 
 | kind | file | verdict | note |
 |---|---|---|---|
@@ -27,6 +28,7 @@ tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never c
 | changed | isle/gradle.properties | ok | only the version keys, as arena: 1.21.11, NeoForge 21.11.45, level_pack_format 94.1 |
 | changed | isle/playtests/10-ladder-crafter.playtest | ok | doDaylightCycle -> advance_time and randomTickSpeed -> random_tick_speed (values kept): 1.21.11 snake_case game-rule ids |
 | changed | isle/playtests/11-ladder-magician.playtest | ok | no longer on the branch: main replaced it with 11-magician-on-the-isle.playtest (merged up through 1.21.10); nothing of this version left to review here -- see the missing row below |
-| missing | isle/playtests/11-magician-on-the-isle.playtest (1.21.11 spelling) | not-ok | the file came up unchanged from 1.21.10 and still runs `gamerule doDaylightCycle false` (line 25); 1.21.11 renamed the rule to advance_time, so the setup command is refused and the clock is not stopped, which the refused-wish check below relies on. Needs the same rename 10-ladder-crafter got (also open on 26.1.2, 26.2, 26.3) |
+| missing | isle/playtests/11-magician-on-the-isle.playtest (1.21.11 spelling) | ok | was not-ok at 53d5be2 (line 25 still ran `gamerule doDaylightCycle false`); fixed by ef4801f, re-checked: see the changed row |
 | shared | Java sources (arena, isle, shared) | ok | all differences from 1.21.10 are rename-row output (Identifier, arrow package, gamerules package/keys, LevelBasedPermissionSet/Permissions, dimension().identifier()); ArenaBattle's notify sound now sends the same ClientboundSoundPacket to the one player, with a one-line why; behaviour kept |
 | item | behaviour inventory | ok | .port/INVENTORY.json lists no hook items (all counts 0; worlds carry no mixins/injections), so nothing to account for; note .port/1.21.11/INVENTORY-CHECK.json is not committed yet (check-done names it) |
+| changed | isle/playtests/11-magician-on-the-isle.playtest | ok | re-check of ef4801f: the one change is line 25 `gamerule doDaylightCycle false` -> `gamerule advance_time false`, the 1.21.11 id (same rule, same value, as 10-ladder-crafter has); no camelCase game-rule id left in isle or arena playtests; rest of the file identical to 1.21.10 |
