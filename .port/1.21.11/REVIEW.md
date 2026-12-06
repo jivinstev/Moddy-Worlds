@@ -13,17 +13,20 @@ reviewer may add `missing` (a file that should exist) and `shared` (a shared hel
 the reviewing agent, distinct from the fixer; `commit` is the commit reviewed (`git rev-parse --short HEAD`).
 tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never changes a verdict.
 
-- reviewer: fresh agent session_01Cvm3m5znDbzA2cZywmhugK, not the fixer
-- date: 2026-12-05
-- commit: 8f26607
+- reviewer: fresh agent session_01Cvm3m4KS56N1qWAJ4Yvbw7 (keep-current round 2026-12-05 review job), not the fixer
+- date: 2026-12-06
+- commit: 53d5be2
 
 | kind | file | verdict | note |
 |---|---|---|---|
-| changed | arena/core.lock | ok | generated pin moved from the 1.0.23 mc1.21.10 core jar to the 1.0.23 mc1.21.11 release (tag, asset, sha256); same core version, this Minecraft; header names .port/1.21.11 |
-| changed | arena/gradle.properties | ok | only the version keys: minecraft 1.21.11, range [1.21.11,1.21.12), NeoForge 21.11.45, level_pack_format 94.1 (1.21.11 data-pack format; shared/level.gradle writes min/max_format from the major) |
-| changed | arena/playtests/14-creature-roles.playtest | ok | naturalRegeneration -> natural_health_regeneration: 1.21.11 renamed game rules to snake_case ids; same rule, same value |
-| changed | isle/core.lock | ok | identical to arena/core.lock: re-pinned to the mc1.21.11 build of core 1.0.23 |
-| changed | isle/datapacks.lock.json | ok | the three BPR02 SkyBlock packs moved to their 1.21.11 builds (standard_skyblock 2.1.4, sky_void_additions 1.5.1, skyblock_advancements 1.0.11) with url, sha1, bytes and format 94.1; same project, licence, copyright, folder and purpose; nothing still names the 1.21.10 zips |
+| changed | arena/core.lock | ok | generated pin moved from moddingfromamod-1.0.26-mc1.21.10 to moddingfromamod-1.0.26-mc1.21.11 (tag, asset, sha256 9195e08d... equals the release asset's digest); header names .port/1.21.11. The authors' 1.0.23->1.0.26 bump (REMERGE c21db2721da8) is in substance taken: same core version, this Minecraft's build; the REMERGE entry itself is still open for the driver to clear |
+| changed | arena/gradle.properties | ok | only the version keys: minecraft 1.21.11, range [1.21.11,1.21.12), NeoForge 21.11.45, level_pack_format 94.1 (1.21.11 data-pack format; matches the isle packs' 94.1) |
+| changed | arena/playtests/14-creature-roles.playtest | ok | naturalRegeneration -> natural_health_regeneration: 1.21.11 snake_case game-rule id; same rule, same value; no camelCase rule left in arena's playtests |
+| changed | isle/core.lock | ok | identical to arena/core.lock: 1.0.26 mc1.21.11 pin, sha256 verified against the release asset; REMERGE 83a91ddff2ac taken in substance, entry open for the driver |
+| changed | isle/datapacks.lock.json | ok | the three SkyVoid packs moved to their 1.21.11 builds (standard_skyblock 2.1.4, additions 1.5.1, advancements 1.0.11) with url, sha1, bytes and format 94.1; same projects and purpose; nothing still names the 1.21.9-1.21.10 zips |
 | changed | isle/gradle.properties | ok | only the version keys, as arena: 1.21.11, NeoForge 21.11.45, level_pack_format 94.1 |
-| changed | isle/playtests/10-ladder-crafter.playtest | ok | doDaylightCycle -> advance_time and randomTickSpeed -> random_tick_speed (both values kept): 1.21.11 snake_case game-rule ids; no camelCase rule left in any playtest |
-| changed | isle/playtests/11-ladder-magician.playtest | ok | doDaylightCycle -> advance_time: the 1.21.11 id of the same rule, same value |
+| changed | isle/playtests/10-ladder-crafter.playtest | ok | doDaylightCycle -> advance_time and randomTickSpeed -> random_tick_speed (values kept): 1.21.11 snake_case game-rule ids |
+| changed | isle/playtests/11-ladder-magician.playtest | ok | no longer on the branch: main replaced it with 11-magician-on-the-isle.playtest (merged up through 1.21.10); nothing of this version left to review here -- see the missing row below |
+| missing | isle/playtests/11-magician-on-the-isle.playtest (1.21.11 spelling) | not-ok | the file came up unchanged from 1.21.10 and still runs `gamerule doDaylightCycle false` (line 25); 1.21.11 renamed the rule to advance_time, so the setup command is refused and the clock is not stopped, which the refused-wish check below relies on. Needs the same rename 10-ladder-crafter got (also open on 26.1.2, 26.2, 26.3) |
+| shared | Java sources (arena, isle, shared) | ok | all differences from 1.21.10 are rename-row output (Identifier, arrow package, gamerules package/keys, LevelBasedPermissionSet/Permissions, dimension().identifier()); ArenaBattle's notify sound now sends the same ClientboundSoundPacket to the one player, with a one-line why; behaviour kept |
+| item | behaviour inventory | ok | .port/INVENTORY.json lists no hook items (all counts 0; worlds carry no mixins/injections), so nothing to account for; note .port/1.21.11/INVENTORY-CHECK.json is not committed yet (check-done names it) |
