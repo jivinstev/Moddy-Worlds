@@ -2,8 +2,8 @@
 # are fitted to the first step: /moddy wishes and the WISH LADDER board beside the control panel say it, the board in a
 # few big lines read from where he stands; a giant dragon from the Apprentice is made smaller and he is told once, and
 # it stays in the prep room, hurt; the strongest sword comes out as the strongest the step allows (a hit of at most two
-# and a half hearts); a tornado (an event) is made at the first step's size in prep, and the dragon and a ready-made
-# meteor go on his hotbar. In a ten-wave battle the meteor fired from the hotbar is locked with the arena's words until
+# and a half hearts); a tornado (an event) is made at the first step's size in prep, and the dragon and a meteor
+# go on his hotbar. In a ten-wave battle the meteor fired from the hotbar is locked with the arena's words until
 # wave 5; clearing wave 2 raises the ladder as a moment at the start of the break (a title, a line of what rose, a
 # fanfare, and the core's one line about his creatures): the dragon in the prep room has more health at once, without
 # being made again, and is just as hurt; the board says where the battle is, and the dragon fired after wave 4 has that
@@ -111,34 +111,32 @@ moddy apprentice a tornado
 @expect chat Locked gone within 5s
 @wait 5s
 
-@step the dragon and a ready-made meteor (an event) go on his hotbar from their pages
+@step the dragon and a meteor (an event) go on his hotbar
+# the core's thing page and its "Add to hotbar" tile are gone (the Wish Bag replaced My wishes). The dragon, made in
+# the arena, is a wish in his Wish Bag: he takes a copy and puts it in hotbar slot 4 (menu slot 84 of the bag's 9x6
+# chest). A meteor made with the Apprentice in the prep room is kept and handed over as a hotbar wish (the arena's
+# rule), in the first empty slot, 5.
 @key key.hotbar.1
 @key key.use
 @expect screen /make a wish/ within 10s
-@click button "My wishes"
-@expect screen My wishes within 10s
+@click button "My Wish Bag"
+@expect screen Wish Bag within 10s
 @click item "Dragon"
-@expect screen Dragon within 10s
-@click item "Add to hotbar"
-@expect chat On your hotbar, slot 4 within 10s
-@key key.keyboard.escape
-@wait 10t
-@key key.keyboard.escape
-@wait 10t
-@key key.hotbar.1
-@key key.use
-@expect screen /make a wish/ within 10s
-@click button "My wishes"
-@expect screen My wishes within 10s
-@click item "meteor" right
-@expect screen /meteor/ within 10s
-@click item "Add to hotbar"
-@expect chat On your hotbar, slot 5 within 10s
-@key key.keyboard.escape
-@wait 10t
+@wait 5t
+@click slot 84
+@wait 1s
+@assert execute if items entity @s hotbar.3 minecraft:paper
 @key key.keyboard.escape
 @wait 10t
 @expect screen none within 3s
+teleport @s 0.5 64 21.5 180 12
+@wait 10t
+moddy apprentice a meteor
+@expect screen Container within 10s
+@click slot 0
+@expect chat /is on your hotbar/ within 60s
+@wait 1s
+@assert execute if items entity @s hotbar.4 minecraft:paper
 @key key.hotbar.9
 
 @step he sets ten waves and starts the battle
@@ -288,6 +286,10 @@ kill @e[tag=moddyarena_wave]
 @expect chat Events are open now! within 3s
 @wait 10t
 @shot moment-events-open
+# he fires it from the middle of the arena, facing north (SHORTCUT: a teleport): fired from beside the arena's wall,
+# the safe-spot step that lifts a player out of blocks once set him on the wall, out of the place, and lost the battle
+teleport @s 0.5 64 12.5 180 0
+@wait 10t
 @key key.hotbar.5
 @key key.use
 @expect chat Locked gone within 8s
