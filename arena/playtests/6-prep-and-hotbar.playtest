@@ -135,7 +135,11 @@ moddy wishes
 @assert execute if entity @e[tag=moddyarena_wave]
 @assert execute if items entity @s hotbar.3 minecraft:paper
 @key key.hotbar.4
-@wait 5t
+# until the server has the slot change: a client catching up after a lag runs its ticks in a burst, so a tick
+# wait could end before the key reached the server
+@repeat 40 until execute if items entity @s weapon.mainhand minecraft:paper
+@wait 1t
+@end-repeat
 @assert execute if items entity @s weapon.mainhand minecraft:paper
 @key key.use
 @expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
@@ -169,11 +173,13 @@ moddy apprentice a cozy house
 @wait 5t
 @end-repeat
 @wait 3s
+# a monster can fall between the loop's check and an aim at it (a dying mob is not aimed at): `if-present` lets that
+# aim pass, and the next run's check sees it gone
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
-@aim entity {it}
+@aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
-@aim entity {it}
+@aim entity {it} if-present
 @key key.mouse.left
 @wait 12t
 @end-repeat
@@ -186,10 +192,10 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
-@aim entity {it}
+@aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
-@aim entity {it}
+@aim entity {it} if-present
 @key key.mouse.left
 @wait 12t
 @end-repeat
@@ -201,10 +207,10 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
-@aim entity {it}
+@aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
-@aim entity {it}
+@aim entity {it} if-present
 @key key.mouse.left
 @wait 12t
 @end-repeat
@@ -216,10 +222,10 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
-@aim entity {it}
+@aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
-@aim entity {it}
+@aim entity {it} if-present
 @key key.mouse.left
 @wait 12t
 @end-repeat
@@ -231,10 +237,10 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
-@aim entity {it}
+@aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
-@aim entity {it}
+@aim entity {it} if-present
 @key key.mouse.left
 @wait 12t
 @end-repeat

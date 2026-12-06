@@ -72,7 +72,9 @@ moddy builder
 @expect chat /is on your hotbar/ within 120s
 @wait 3t
 @assert execute if entity @e[type=minecraft:item,tag=moddyarena_handover]
-# a burst of frames through the moment (it shows 1.5 seconds, then flies to him): the film of the hand-over
+# a burst of frames through the moment (it shows 1.5 seconds, then flies to him): the film of the hand-over. Eight
+# frames, so the line below is still on his action bar when it is looked for (it shows 3 seconds; fourteen frames
+# on a Windows runner outlasted it)
 @shot film-01
 @wait 3t
 @shot film-02
@@ -88,18 +90,6 @@ moddy builder
 @shot film-07
 @wait 3t
 @shot film-08
-@wait 3t
-@shot film-09
-@wait 3t
-@shot film-10
-@wait 3t
-@shot film-11
-@wait 3t
-@shot film-12
-@wait 3t
-@shot film-13
-@wait 3t
-@shot film-14
 @wait 3t
 @expect actionbar /is ready! Slot 3\. Use it in the arena\./ within 5s
 # the first time, a longer chat line says the difference between a wish and an item (said with the line above)
