@@ -1,0 +1,18 @@
+{
+ "generated_by": "tools/layer-inventory.py build",
+ "base": "1.21.8",
+ "src_tree": "d556c68c329f1d0f8fdb8694f572c2314760a3fa:src",
+ "counts": {
+  "mixin": 0,
+  "injection": 0,
+  "overwrite": 0,
+  "event": 0,
+  "render-class": 0,
+  "render-use": 0,
+  "registry": 0,
+  "shader": 0,
+  "shader-uniform": 0,
+  "shader-sampler": 0
+ },
+ "items": []
+}
