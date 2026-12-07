@@ -92,7 +92,11 @@ moddy wishes
 @expect screen /make a wish/ within 10s
 @type "make it night"
 @click button "Make my wish"
-@expect chat /time is the same for every island/ within 300s
+# Refused one of two designed ways, both from the world-rules model grade: WORLD_WIDE says the Isle's own rule
+# ("time is the same for every island"); UNSURE hands the agent a note to refuse it kindly and point at Moddy's
+# Workshop. Which one a run gets is the grader model's call, so accept either; the checks below (clock still at
+# noon, the wish given back) are what make it a refusal.
+@expect chat /time is the same for every island|Moddy's Workshop/ within 300s
 @wait 5s
 # read: the clock still at noon
 execute store result score #time pt run time query daytime
