@@ -667,7 +667,11 @@ public final class ArenaWords {
                 case "gives_items" -> "Wishes that give items";
                 case "decorative" -> "Decorations";
                 case "harmless" -> "Harmless wishes";
-                default -> id;
+                case "vehicle" -> "Vehicles";
+                case "travels" -> "Wishes that take you somewhere";
+                case "other_dimension" -> "Trips to other dimensions";
+                // A tag a newer core adds before it is named here: still plain words, never an id.
+                default -> id.replace('_', ' ');
             };
         }
         return switch (id) {
