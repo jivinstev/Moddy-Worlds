@@ -668,10 +668,9 @@ public final class ArenaWords {
                 case "decorative" -> "Decorations";
                 case "harmless" -> "Harmless wishes";
                 case "vehicle" -> "Vehicles";
-                case "travels" -> "Wishes that take you somewhere";
+                case "travels" -> "Trips away";
                 case "other_dimension" -> "Trips to other dimensions";
-                // A tag a newer core adds before it is named here: still plain words, never an id.
-                default -> id.replace('_', ' ');
+                default -> "Other wishes";   // a tag the core added later: never its raw id
             };
         }
         return switch (id) {
@@ -685,6 +684,7 @@ public final class ArenaWords {
             case "event" -> "Events";
             case "rule" -> "World rules";
             case "supplies" -> "Supplies";
+            case "go_to" -> "Trips";
             default -> "Other wishes";
         };
     }
