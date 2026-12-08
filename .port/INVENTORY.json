@@ -1,12 +1,12 @@
 {
  "generated_by": "tools/layer-inventory.py build",
  "base": "1.21.8",
- "src_tree": "d556c68c329f1d0f8fdb8694f572c2314760a3fa:src",
+ "src_tree": "arena/src:0ac01e141d62c1843fdb33cbe94929cd6a62f03c,isle/src:966c629fb4d4d61d2afd283190af49bf8e64e49f",
  "counts": {
   "mixin": 0,
   "injection": 0,
   "overwrite": 0,
-  "event": 0,
+  "event": 11,
   "render-class": 0,
   "render-use": 0,
   "registry": 0,
@@ -14,5 +14,83 @@
   "shader-uniform": 0,
   "shader-sampler": 0
  },
- "items": []
+ "items": [
+  {
+   "id": "arena/main:com/moddingfromamod/levels/arena/ArenaMod.java#event:addListener handler onDrops",
+   "set": "arena/main",
+   "file": "com/moddingfromamod/levels/arena/ArenaMod.java",
+   "kind": "event",
+   "key": "addListener handler onDrops"
+  },
+  {
+   "id": "arena/main:com/moddingfromamod/levels/arena/ArenaMod.java#event:addListener handler onExperience",
+   "set": "arena/main",
+   "file": "com/moddingfromamod/levels/arena/ArenaMod.java",
+   "kind": "event",
+   "key": "addListener handler onExperience"
+  },
+  {
+   "id": "arena/main:com/moddingfromamod/levels/arena/ArenaMod.java#event:addListener handler onToss",
+   "set": "arena/main",
+   "file": "com/moddingfromamod/levels/arena/ArenaMod.java",
+   "kind": "event",
+   "key": "addListener handler onToss"
+  },
+  {
+   "id": "arena/main:com/moddingfromamod/levels/arena/ArenaMod.java#event:addListener handler onIncomingDamage",
+   "set": "arena/main",
+   "file": "com/moddingfromamod/levels/arena/ArenaMod.java",
+   "kind": "event",
+   "key": "addListener handler onIncomingDamage"
+  },
+  {
+   "id": "arena/main:com/moddingfromamod/levels/arena/ArenaMod.java#event:addListener handler onChangeTarget",
+   "set": "arena/main",
+   "file": "com/moddingfromamod/levels/arena/ArenaMod.java",
+   "kind": "event",
+   "key": "addListener handler onChangeTarget"
+  },
+  {
+   "id": "arena/main:com/moddingfromamod/levels/arena/ArenaMod.java#event:addListener handler onRespawnPosition",
+   "set": "arena/main",
+   "file": "com/moddingfromamod/levels/arena/ArenaMod.java",
+   "kind": "event",
+   "key": "addListener handler onRespawnPosition"
+  },
+  {
+   "id": "isle/main:com/moddingfromamod/bank/WishBankService.java#event:@SubscribeEvent PlayerEvent.PlayerLoggedInEvent",
+   "set": "isle/main",
+   "file": "com/moddingfromamod/bank/WishBankService.java",
+   "kind": "event",
+   "key": "@SubscribeEvent PlayerEvent.PlayerLoggedInEvent"
+  },
+  {
+   "id": "isle/main:com/moddingfromamod/bank/WishBankService.java#event:@SubscribeEvent PlayerEvent.PlayerLoggedOutEvent",
+   "set": "isle/main",
+   "file": "com/moddingfromamod/bank/WishBankService.java",
+   "kind": "event",
+   "key": "@SubscribeEvent PlayerEvent.PlayerLoggedOutEvent"
+  },
+  {
+   "id": "isle/main:com/moddingfromamod/bank/WishBankService.java#event:@SubscribeEvent ServerStartedEvent",
+   "set": "isle/main",
+   "file": "com/moddingfromamod/bank/WishBankService.java",
+   "kind": "event",
+   "key": "@SubscribeEvent ServerStartedEvent"
+  },
+  {
+   "id": "isle/main:com/moddingfromamod/bank/WishBankService.java#event:@SubscribeEvent ServerStoppedEvent",
+   "set": "isle/main",
+   "file": "com/moddingfromamod/bank/WishBankService.java",
+   "kind": "event",
+   "key": "@SubscribeEvent ServerStoppedEvent"
+  },
+  {
+   "id": "isle/main:com/moddingfromamod/bank/WishBankService.java#event:@SubscribeEvent ServerTickEvent.Post",
+   "set": "isle/main",
+   "file": "com/moddingfromamod/bank/WishBankService.java",
+   "kind": "event",
+   "key": "@SubscribeEvent ServerTickEvent.Post"
+  }
+ ]
 }
