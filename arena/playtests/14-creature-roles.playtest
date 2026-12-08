@@ -7,7 +7,8 @@
 # nothing. When the wave ends every role stops: no sign, no role tag, no Resistance left on the tank. A creature taken
 # out of the arena in a wave loses its role at once.
 # Each wave takes him into the arena (the gate shuts); he has Resistance V, so the monsters cannot hurt him; his health is
-# taken by /damage (generic_kill passes Resistance) and natural regeneration is off, so only a heal can raise it.
+# taken by /damage (generic_kill passes Resistance) and he is kept a little hungry (food under 18, where the game's
+# natural regeneration stops), so only a heal can raise it.
 # play-timeout: 1500
 @intent in a wave every wished creature in the arena takes one role (Fighter, Healer or Tank) shown above it and told once; a Fighter goes for the monsters, a Tank draws them, a Healer heals him only when near; a mob nobody wished gets nothing; every role stops at the wave's end and outside the arena
 @world flat seed=1
@@ -19,7 +20,16 @@
 difficulty hard
 difficulty normal
 gamemode survival
-gamerule naturalRegeneration false
+# no natural regeneration: his food is brought under 18 (the game heals on its own only from 18 up) and stays above
+# 0 (no starving). Not the game rule: its id changed in 1.21.11 (naturalRegeneration, then
+# natural_health_regeneration), and this one script runs on every version
+scoreboard objectives add food food
+effect give @s minecraft:hunger 30 39 true
+@repeat 40 until execute if score @s food matches ..16
+@wait 1s
+@end-repeat
+effect clear @s minecraft:hunger
+@assert execute if score @s food matches 10..16
 effect give @s minecraft:resistance 1500 4 true
 scoreboard objectives add hp health
 
