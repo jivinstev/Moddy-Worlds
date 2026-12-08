@@ -667,7 +667,10 @@ public final class ArenaWords {
                 case "gives_items" -> "Wishes that give items";
                 case "decorative" -> "Decorations";
                 case "harmless" -> "Harmless wishes";
-                default -> id;
+                case "vehicle" -> "Vehicles";
+                case "travels" -> "Trips away";
+                case "other_dimension" -> "Trips to other dimensions";
+                default -> "Other wishes";   // a tag the core added later: never its raw id
             };
         }
         return switch (id) {
@@ -681,6 +684,7 @@ public final class ArenaWords {
             case "event" -> "Events";
             case "rule" -> "World rules";
             case "supplies" -> "Supplies";
+            case "go_to" -> "Trips";
             default -> "Other wishes";
         };
     }
