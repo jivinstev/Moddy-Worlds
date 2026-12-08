@@ -1,13 +1,45 @@
 {
  "conflicts": [
   {
+   "overlay": "README.md",
+   "digest": "f0cb2453b9daf1726b2bb7e6dabb75540e9560d572b2513829c6ced9f8e550e3",
+   "reason": "a conflict with 1.21.11's own change: kept as 1.21.11 had it, a default decision",
+   "since": "d556c68c329f..e5740503db07",
+   "from": "d556c68c329f1d0f8fdb8694f572c2314760a3fa",
+   "to": "e5740503db07861022b5c6a7a88fef8bf9a1987a",
+   "diff": "diff --git a/README.md b/README.md\nindex 0961cef..125c3e1 100644\n--- a/README.md\n+++ b/README.md\n@@ -362,12 +362,12 @@ prefix), `tools/play.sh` is the supported way to install the core and one or mor\n \n | Minecraft | Branch | Newest build | Done |\n |---|---|---|---|\n-| 1.21.8 | [`neoforge-1.21.8`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.8) | [`isle-0.1.8-mc1.21.8`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc1.21.8) (pre-release) | head |\n-| 1.21.10 | [`neoforge-1.21.10`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.10) | [`isle-0.1.8-mc1.21.10`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc1.21.10) (pre-release) | not done |\n-| 1.21.11 | [`neoforge-1.21.11`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.11) | [`isle-0.1.8-mc1.21.11`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc1.21.11) (pre-release) | not done |\n-| 26.1.2 | [`neoforge-26.1.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.1.2) | [`isle-0.1.8-mc26.1.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc26.1.2) (pre-release) | not done |\n-| 26.2 | [`neoforge-26.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.2) | [`isle-0.1.8-mc26.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.8-mc26.2) (pre-release) | not done |\n-| 26.3 | [`neoforge-26.3`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.3) | [`arena-0.1.9-mc26.3`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/arena-0.1.9-mc26.3) (pre-release) | not done |\n+| 1.21.8 | [`neoforge-1.21.8`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.8) | [`isle-0.1.9-mc1.21.8`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.9-mc1.21.8) (pre-release) | head |\n+| 1.21.10 | [`neoforge-1.21.10`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.10) | [`isle-0.1.9-mc1.21.10`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.9-mc1.21.10) (pre-release) | not done |\n+| 1.21.11 | [`neoforge-1.21.11`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-1.21.11) | [`isle-0.1.9-mc1.21.11`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.9-mc1.21.11) (pre-release) | not done |\n+| 26.1.2 | [`neoforge-26.1.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.1.2) | [`isle-0.1.9-mc26.1.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.9-mc26.1.2) (pre-release) | not done |\n+| 26.2 | [`neoforge-26.2`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.2) | [`isle-0.1.9-mc26.2`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/isle-0.1.9-mc26.2) (pre-release) | not done |\n+| 26.3 | [`neoforge-26.3`](https://github.com/jivinstev/Moddy-Worlds/tree/neoforge-26.3) | [`arena-0.1.10-mc26.3`](https://github.com/jivinstev/Moddy-Worlds/releases/tag/arena-0.1.10-mc26.3) (pre-release) | not done |\n \n Known issues: [`.port/KNOWN-ISSUES.json` on `neoforge-1.21.8`](https://github.com/jivinstev/Moddy-Worlds/blob/neoforge-1.21.8/.port/KNOWN-ISSUES.json)\n <!-- ports:end -->\n",
+   "id": "d5822a35be23",
+   "class": "authors-fix",
+   "escalate": false,
+   "default": "take the authors' change through the rows, our change re-applied around it",
+   "choice": "patch",
+   "reasoning": "their fix, adapted through the rows (the authors' design intent)",
+   "source": "authors"
+  },
+  {
+   "overlay": "arena/playtests/14-creature-roles.playtest",
+   "digest": "345baf3f65712a9bcf5bed4e605ec15bce5b9209bd191e96e217bc62caa896e4",
+   "reason": "a conflict with 1.21.11's own change: kept as 1.21.11 had it, a default decision",
+   "since": "d556c68c329f..e5740503db07",
+   "from": "d556c68c329f1d0f8fdb8694f572c2314760a3fa",
+   "to": "e5740503db07861022b5c6a7a88fef8bf9a1987a",
+   "diff": "diff --git a/arena/playtests/14-creature-roles.playtest b/arena/playtests/14-creature-roles.playtest\nindex 64aaf3b..d30c7ed 100644\n--- a/arena/playtests/14-creature-roles.playtest\n+++ b/arena/playtests/14-creature-roles.playtest\n@@ -7,7 +7,8 @@\n # nothing. When the wave ends every role stops: no sign, no role tag, no Resistance left on the tank. A creature taken\n # out of the arena in a wave loses its role at once.\n # Each wave takes him into the arena (the gate shuts); he has Resistance V, so the monsters cannot hurt him; his health is\n-# taken by /damage (generic_kill passes Resistance) and natural regeneration is off, so only a heal can raise it.\n+# taken by /damage (generic_kill passes Resistance) and he is kept a little hungry (food under 18, where the game's\n+# natural regeneration stops), so only a heal can raise it.\n # play-timeout: 1500\n @intent in a wave every wished creature in the arena takes one role (Fighter, Healer or Tank) shown above it and told once; a Fighter goes for the monsters, a Tank draws them, a Healer heals him only when near; a mob nobody wished gets nothing; every role stops at the wave's end and outside the arena\n @world flat seed=1\n@@ -19,7 +20,16 @@\n difficulty hard\n difficulty normal\n gamemode survival\n-gamerule naturalRegeneration false\n+# no natural regeneration: his food is brought under 18 (the game heals on its own only from 18 up) and stays above\n+# 0 (no starving). Not the game rule: its id changed in 1.21.11 (naturalRegeneration, then\n+# natural_health_regeneration), and this one script runs on every version\n+scoreboard objectives add food food\n+effect give @s minecraft:hunger 30 39 true\n+@repeat 40 until execute if score @s food matches ..16\n+@wait 1s\n+@end-repeat\n+effect clear @s minecraft:hunger\n+@assert execute if score @s food matches 10..16\n effect give @s minecraft:resistance 1500 4 true\n scoreboard objectives add hp health\n \n",
+   "id": "2ebe2c1f76c3",
+   "class": "authors-fix",
+   "escalate": false,
+   "default": "take the authors' change through the rows, our change re-applied around it",
+   "choice": "patch",
+   "reasoning": "their fix, adapted through the rows (the authors' design intent)",
+   "source": "authors"
+  },
+  {
    "overlay": "arena/core.lock",
    "reason": "a conflict with 1.21.10's own change: kept as 1.21.10 had it, a default decision",
-   "since": "c7b3d04b6c1a..d556c68c329f",
+   "since": "c7b3d04b6c1a..e5740503db07",
    "from": "c7b3d04b6c1a2c896db955f0b925a3d333ac2112",
-   "to": "d556c68c329f1d0f8fdb8694f572c2314760a3fa",
-   "diff": "diff --git a/arena/core.lock b/arena/core.lock\nindex 51620ac..609a571 100644\n--- a/arena/core.lock\n+++ b/arena/core.lock\n@@ -1,6 +1,6 @@\n # GENERATED by tools/core-pins.py --write from .github/workflows/port-ci-arena.yml (Port CI's --dep-jar pin of com.moddingfromamod:moddingfromamod). Do not edit.\n # Change the pin with: python3 tools/core-pins.py --set arena <core tag>   (then commit the workflow and this file)\n core_repo=jivinstev/ModdyTheWishWatch\n-core_tag=moddingfromamod-1.0.23-mc1.21.8\n-core_asset=moddingfromamod-1.0.23+mc1.21.8.jar\n-core_sha256=ebb47b5f7dacc363a6f41ce5f7ee6ce03f380b7da24c066a851a3ade5480cdd7\n+core_tag=moddingfromamod-1.0.26-mc1.21.8\n+core_asset=moddingfromamod-1.0.26+mc1.21.8.jar\n+core_sha256=5ecc1db23757f7dd0737a420f46bed08be158028b6b1710cecd250098c5e1a89\n",
-   "id": "c21db2721da8",
+   "to": "e5740503db07861022b5c6a7a88fef8bf9a1987a",
+   "diff": "diff --git a/arena/core.lock b/arena/core.lock\nindex 51620ac..a659431 100644\n--- a/arena/core.lock\n+++ b/arena/core.lock\n@@ -1,6 +1,6 @@\n # GENERATED by tools/core-pins.py --write from .github/workflows/port-ci-arena.yml (Port CI's --dep-jar pin of com.moddingfromamod:moddingfromamod). Do not edit.\n # Change the pin with: python3 tools/core-pins.py --set arena <core tag>   (then commit the workflow and this file)\n core_repo=jivinstev/ModdyTheWishWatch\n-core_tag=moddingfromamod-1.0.23-mc1.21.8\n-core_asset=moddingfromamod-1.0.23+mc1.21.8.jar\n-core_sha256=ebb47b5f7dacc363a6f41ce5f7ee6ce03f380b7da24c066a851a3ade5480cdd7\n+core_tag=moddingfromamod-1.0.27-mc1.21.8\n+core_asset=moddingfromamod-1.0.27+mc1.21.8.jar\n+core_sha256=1f9883e9a9b2c57c0a5cb52040549f61c67907f64e9660ea890bb5e92306cf3e\n",
+   "id": "8df0a20c087b",
    "class": "authors-fix",
    "escalate": false,
    "default": "take the authors' change through the rows, our change re-applied around it",
@@ -15,16 +47,16 @@
    "reasoning": "their fix, adapted through the rows (the authors' design intent)",
    "source": "authors",
    "inherited_from": "1.21.10",
-   "digest": "fea59323c3c756997e39c7c297f6cf8d7301d6d8397eec4ba56efd8f5ac14adb"
+   "digest": "7e2cd09a2c8f628e42fef2d1b99b7e37ad6f3790164142666c4815743a76ca88"
   },
   {
    "overlay": "isle/core.lock",
    "reason": "a conflict with 1.21.10's own change: kept as 1.21.10 had it, a default decision",
-   "since": "c7b3d04b6c1a..d556c68c329f",
+   "since": "c7b3d04b6c1a..e5740503db07",
    "from": "c7b3d04b6c1a2c896db955f0b925a3d333ac2112",
-   "to": "d556c68c329f1d0f8fdb8694f572c2314760a3fa",
-   "diff": "diff --git a/isle/core.lock b/isle/core.lock\nindex 80d5443..892c03b 100644\n--- a/isle/core.lock\n+++ b/isle/core.lock\n@@ -1,6 +1,6 @@\n # GENERATED by tools/core-pins.py --write from .github/workflows/port-ci-isle.yml (Port CI's --dep-jar pin of com.moddingfromamod:moddingfromamod). Do not edit.\n # Change the pin with: python3 tools/core-pins.py --set isle <core tag>   (then commit the workflow and this file)\n core_repo=jivinstev/ModdyTheWishWatch\n-core_tag=moddingfromamod-1.0.23-mc1.21.8\n-core_asset=moddingfromamod-1.0.23+mc1.21.8.jar\n-core_sha256=ebb47b5f7dacc363a6f41ce5f7ee6ce03f380b7da24c066a851a3ade5480cdd7\n+core_tag=moddingfromamod-1.0.26-mc1.21.8\n+core_asset=moddingfromamod-1.0.26+mc1.21.8.jar\n+core_sha256=5ecc1db23757f7dd0737a420f46bed08be158028b6b1710cecd250098c5e1a89\n",
-   "id": "83a91ddff2ac",
+   "to": "e5740503db07861022b5c6a7a88fef8bf9a1987a",
+   "diff": "diff --git a/isle/core.lock b/isle/core.lock\nindex 80d5443..929eb4c 100644\n--- a/isle/core.lock\n+++ b/isle/core.lock\n@@ -1,6 +1,6 @@\n # GENERATED by tools/core-pins.py --write from .github/workflows/port-ci-isle.yml (Port CI's --dep-jar pin of com.moddingfromamod:moddingfromamod). Do not edit.\n # Change the pin with: python3 tools/core-pins.py --set isle <core tag>   (then commit the workflow and this file)\n core_repo=jivinstev/ModdyTheWishWatch\n-core_tag=moddingfromamod-1.0.23-mc1.21.8\n-core_asset=moddingfromamod-1.0.23+mc1.21.8.jar\n-core_sha256=ebb47b5f7dacc363a6f41ce5f7ee6ce03f380b7da24c066a851a3ade5480cdd7\n+core_tag=moddingfromamod-1.0.27-mc1.21.8\n+core_asset=moddingfromamod-1.0.27+mc1.21.8.jar\n+core_sha256=1f9883e9a9b2c57c0a5cb52040549f61c67907f64e9660ea890bb5e92306cf3e\n",
+   "id": "320bb72b14c4",
    "class": "authors-fix",
    "escalate": false,
    "default": "take the authors' change through the rows, our change re-applied around it",
@@ -32,7 +64,7 @@
    "reasoning": "their fix, adapted through the rows (the authors' design intent)",
    "source": "authors",
    "inherited_from": "1.21.10",
-   "digest": "fea59323c3c756997e39c7c297f6cf8d7301d6d8397eec4ba56efd8f5ac14adb"
+   "digest": "7e2cd09a2c8f628e42fef2d1b99b7e37ad6f3790164142666c4815743a76ca88"
   }
  ]
 }
