@@ -566,6 +566,9 @@ summon minecraft:zombie -1021.5 66 -1022.5 {NoAI:1b,Tags:["ladder_mob"],equipmen
 @assert execute unless entity @e[tag=ladder_mob]
 @assert execute if entity @s[advancements={skyvoid_advancements:overworld/zombie_hunter=true}]
 @shot zombie-beaten
+# the lightning sword's strike can set the grass and the tree beside his table alight (2026-12-08: he stood in that fire
+# and the click on his furnace in goal 15 missed); a player puts it out before the next goal, so the test does too
+fill -1030 64 -1030 -1014 74 -1014 minecraft:air replace minecraft:fire
 
 @step 15 Acquire Hardware: raw iron smelted in his furnace
 # his hotbar into his inventory, so the make lands in a free hotbar slot (a full hotbar sends it to the Wish Bag)
