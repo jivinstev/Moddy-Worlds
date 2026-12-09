@@ -1,0 +1,39 @@
+# Scarcity Isle: a player who keeps dying on his own island is saved by Moddy with nothing for him to run (the core's
+# automatic save, core #433), and on the Isle the save's words end with the Isle's own "Want to start over?" (its help
+# lines, IsleModule.helpLines, which the core's RespawnGuard.tellSaved says after the save). Three deaths on his island
+# inside two minutes, and the save comes at the respawn after the third. It replaces a GameTest
+# that drove the old /moddy rescue offer.
+@intent a player who dies three times on his island in two minutes is saved by Moddy at once and offered a fresh island
+@world flat seed=1
+
+@step arrive on his island
+@expect chat How to use Moddy within 90s
+@repeat 30 until execute if entity @s[y=60,dy=12]
+@wait 1s
+@end-repeat
+@assert execute if entity @s[y=60,dy=12]
+gamemode survival
+
+@step two deaths on his island: no save yet, back on his island each time
+kill @s
+@wait 3s
+@repeat 20 until execute if entity @s[y=60,dy=12]
+@wait 1s
+@end-repeat
+@assert execute if entity @s[y=60,dy=12]
+kill @s
+@wait 3s
+@repeat 20 until execute if entity @s[y=60,dy=12]
+@wait 1s
+@end-repeat
+@assert execute if entity @s[y=60,dy=12]
+
+@step the third death: Moddy saves him at the respawn, protected, with the way back and the Isle's fresh start
+kill @s
+@expect chat You kept getting hurt, so I brought you somewhere safe within 20s
+@expect chat Want to start over? within 10s
+@wait 1s
+# by his home on his island, and protected: the save's Resistance V
+@assert execute if entity @s[y=60,dy=12]
+@assert execute if entity @s[nbt={active_effects:[{id:"minecraft:resistance",amplifier:4b}]}]
+@shot saved
