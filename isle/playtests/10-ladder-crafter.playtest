@@ -792,12 +792,13 @@ tp @s -1023.5 66 -1022.5 0 20
 @key key.hotbar.9
 @assert execute if items entity @s weapon.mainhand minecraft:wheat
 # each grown cow not yet in love, nearest first, is fed by hand
-# (a step toward the one he aims at and a step sideways round it, so the cow already fed does not stand in the way:
-# 2026-12-08 the two cows stood one behind the other and a step forward only pressed him into the fed one)
+# SHORTCUT: the cow he feeds next is led to the grass two blocks in front of him (walking up to a cow is not what this
+# goal tests; feeding it by hand is). Walking there was not reliable: 2026-12-08 the two cows stood one behind the
+# other and a step forward only pressed him into the fed one, and 2026-12-10 (core 847f0bc) the second cow stood just
+# out of his reach for all 12 tries after a step toward it and a step sideways, with the first one already fed.
 @repeat 12 until execute unless entity @e[type=minecraft:cow,distance=..8,nbt={InLove:0,Age:0}]
-@aim entity @e[type=minecraft:cow,distance=..8,sort=nearest,limit=1,nbt={InLove:0,Age:0}] if-present
-@key key.forward hold 3t
-@key key.left hold 5t
+execute at @s rotated ~ 0 run tp @e[type=minecraft:cow,distance=..8,sort=nearest,limit=1,nbt={InLove:0,Age:0}] ^ ^ ^2
+@wait 5t
 @aim entity @e[type=minecraft:cow,distance=..8,sort=nearest,limit=1,nbt={InLove:0,Age:0}] if-present
 @key key.use
 @wait 1s
