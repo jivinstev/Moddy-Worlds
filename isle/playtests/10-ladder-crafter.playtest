@@ -773,6 +773,10 @@ moddy apprentice two cows
 @end-repeat
 @assert execute if entity @e[type=minecraft:cow,distance=..12]
 @shot two-cows
+# The Apprentice's cows are friendly, and since core d2cb01a a friendly creature a wish makes comes to him with hearts
+# (the core's trust cue: leaps toward him, then holds still, about 10 s for two). Fed while it still ran (2026-12-11),
+# the cows lost their love and leapt into the ground; the farmer in this goal feeds them once they have come to him.
+@wait 12s
 # wheat from his farm plot (goal 12). On core 1.0.10 the farm plot stands where he aimed it, level with his island
 # (the core leaves it hanging there, its water falling below; on 1.0.9 it went down to the flat ground far below), and
 # its spot moves a block from run to run, so the fixed spot this step once harvested at holds no crop.
