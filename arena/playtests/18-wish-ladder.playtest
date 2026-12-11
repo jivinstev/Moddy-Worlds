@@ -69,7 +69,10 @@ moddy apprentice a rock golem
 @wait 1s
 @click slot 0
 @expect chat /is ready/ within 90s
-@wait 2s
+# The Apprentice's rock golem is friendly, and since core d2cb01a a friendly creature a wish makes first comes to him
+# with hearts (the core's trust cue, about 7 s for one), under a hidden Resistance the cue gives back when it ends;
+# hurt during it (2026-12-11), the golem took no damage. It is held and hurt once it has come to him.
+@wait 10s
 # it stays in the prep room through the battle, held still (SHORTCUT: NoAI, so it never walks into the arena and is
 # cleared at the battle's end), hurt: it is never made again
 tag @e[tag=wishmob,tag=!moddy_world_wished,tag=!premade,limit=1,sort=nearest] add prepgolem
