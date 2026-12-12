@@ -724,7 +724,8 @@ tp @s -1019.5 61 -1023.5 90 45
 # SHORTCUT: lava drips into the cauldron on random ticks, about 20 minutes on average; the game's tick speed is raised
 # until it fills, then put back. Fire spread is off meanwhile: at that tick speed the generator's lava sets his tree and
 # grass alight (2026-12-12: the fire burned on into goal 18 and killed both cows before they could breed); a real
-# player's lava gets 3 random ticks, not 400, so the fire is the shortcut's, not his
+# player's lava gets 3 random ticks, not 400, so the fire is the shortcut's, not his. (No fire is left to put out: a
+# fill that replaces nothing fails the step.)
 gamerule doFireTick false
 gamerule randomTickSpeed 400
 @repeat 120 until execute if block -1021 61 -1024 minecraft:lava_cauldron
@@ -732,7 +733,6 @@ gamerule randomTickSpeed 400
 @end-repeat
 gamerule randomTickSpeed 3
 gamerule doFireTick true
-fill -1030 60 -1030 -1014 74 -1014 minecraft:air replace minecraft:fire
 @assert execute if block -1021 61 -1024 minecraft:lava_cauldron
 @key key.inventory
 @click slot 44 shift
