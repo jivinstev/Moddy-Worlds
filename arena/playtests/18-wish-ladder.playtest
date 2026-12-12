@@ -227,7 +227,10 @@ scoreboard players operation #r2 arenatest *= #k1000 arenatest
 scoreboard players operation #r2 arenatest /= #m2 arenatest
 scoreboard players operation #d arenatest = #r2 arenatest
 scoreboard players operation #d arenatest -= #r0 arenatest
-@assert execute if score #d arenatest matches -15..15
+# as hurt, give or take the healing between the two reads: its body heals about 1 health in 20 s, and one health of
+# 60 is 17 per thousand (2026-12-12: it healed once in the 6 s between them, 900 -> 916, past a +-15 window); a golem
+# made again would be back at full, 1000
+@assert execute if score #d arenatest matches -15..35
 moddy wishes
 @expect chat Wish limits (This battle: 2 waves cleared): health up to 30 hearts within 5s
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_ladder_where,nbt={text:{text:"This battle: 2 waves cleared"}}]
