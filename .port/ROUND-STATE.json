@@ -1731,18 +1731,14 @@
     ],
     "dispatched": "2026-12-13T20:04:56Z",
     "extra": {},
-    "finished": "2026-12-13T20:04:53Z",
+    "finished": "2026-12-13T20:15:37Z",
     "fixes": 1,
     "fork": "jivinstev/Moddy-Worlds",
-    "host": "vm",
     "id": "Moddy-Worlds@1.21.11:release",
     "kind": "tool",
     "lock": false,
-    "note": "Moddy-Worlds@1.21.11_release+fix: re-run of the identical tree",
+    "note": "pre-release arena-0.1.12-mc1.21.11, isle-0.1.11-mc1.21.11 (adopted arena-0.1.12-mc1.21.11: released at 27977a5e851d by run 49156692931, verified to contain the merge)",
     "phase": "overhead",
-    "pid": 28208,
-    "pstart": "732398",
-    "rerun_after_fail": "the release run on neoforge-1.21.11 (port-ci-arena.yml): Port CI arena (NeoForge 21.11.45 (Minecraft 1.21.11)) workflow_dispatch failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49156692931",
     "result": {
      "adopted:arena": {
       "commit": "27977a5e851d86b0eddb4aa619316671f6e89e06",
@@ -1753,14 +1749,20 @@
      "after_merge:isle": [],
      "dispatched_at:isle": "2026-12-13T20:10:28Z",
      "dispatching_at:isle": "2026-12-13T20:10:28Z",
+     "flaky": "passed on re-run of the identical tree, after an in-gate failure: the release run on neoforge-1.21.11 (port-ci-arena.yml): Port CI arena (NeoForge 21.11.45 (Minecraft 1.21.11)) workflow_dispatch failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49156692931",
      "from_run:arena": null,
      "from_run:isle": null,
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.11_release.log",
      "released_sha:arena": "27977a5e851d86b0eddb4aa619316671f6e89e06",
-     "released_sha:isle": "27977a5e851d86b0eddb4aa619316671f6e89e06"
+     "released_sha:isle": "27977a5e851d86b0eddb4aa619316671f6e89e06",
+     "tag": "arena-0.1.12-mc1.21.11",
+     "tags": {
+      "arena": "arena-0.1.12-mc1.21.11",
+      "isle": "isle-0.1.11-mc1.21.11"
+     }
     },
     "started": "2026-12-13T20:10:23Z",
-    "status": "running",
+    "status": "ok",
     "step": "release",
     "version": "1.21.11"
    },
@@ -2022,17 +2024,20 @@
     "finished": "2026-12-13T20:07:56Z",
     "fixes": 1,
     "fork": "jivinstev/Moddy-Worlds",
+    "host": "vm",
     "id": "Moddy-Worlds@26.1.2:resync",
     "kind": "tool",
     "lock": false,
     "note": "fixed by Moddy-Worlds@26.1.2_resync+fix; runs again",
     "phase": "upstream",
+    "pid": 28208,
+    "pstart": "732398",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.1.2_resync.log",
      "pre_merge": "719337d90a4b0c3ac89efcf0e0596dd45a619b97"
     },
-    "started": "2026-12-13T20:07:58Z",
-    "status": "pending",
+    "started": "2026-12-13T20:14:06Z",
+    "status": "running",
     "step": "resync",
     "version": "26.1.2"
    },
@@ -2781,5 +2786,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:14:04Z"
+ "updated_at": "2026-12-13T20:15:37Z"
 }
