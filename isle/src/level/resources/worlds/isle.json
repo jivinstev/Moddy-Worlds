@@ -168,18 +168,6 @@
   "crafters": {
     "builder": {
       "enabled": true,
-      "ruleScope": "own_island",
-      "kinds": [
-        "creature",
-        "ride",
-        "item",
-        "machine",
-        "magic_block",
-        "building",
-        "picture",
-        "event",
-        "supplies"
-      ],
       "temperaments": [
         "friendly",
         "shy",
@@ -221,5 +209,5 @@
       }
     ]
   },
-  "_notes": "The Isle's world manifest, as the level jar ships it: what a world made with World Type \"Moddy Isle\" reads (its islands' spacing, its first-join words, its guide book and goal list, its Builder settings, its datapack defaults). islands.spacing turns on one island per player, 1024 blocks apart; it is fixed once the first island exists (islands.json records it). creation.datapacks are the built-in SkyBlock packs the World Type ticks; level_type stays minecraft:normal because Standard SkyBlock overrides the overworld's own worldgen. people.islandGuard sends a player standing in another player's island cell home. crafters.builder: ruleScope own_island because set_rule cannot scope a rule to one island, so the Builder offers no rules here. A server's own launcher may add server settings on top of this file; none of them are needed to play."
+  "_notes": "The Isle's world manifest, as the level jar ships it: what a world made with World Type \"Moddy Isle\" reads (its islands' spacing, its first-join words, its guide book and goal list, its Builder settings, its datapack defaults). islands.spacing turns on one island per player, 1024 blocks apart; it is fixed once the first island exists (islands.json records it). creation.datapacks are the built-in SkyBlock packs the World Type ticks; level_type stays minecraft:normal because Standard SkyBlock overrides the overworld's own worldgen. people.islandGuard sends a player standing in another player's island cell home. crafters.builder lists no kinds: the world's rules file (worlds/rules/isle.rules.json) decides what the Builder leaves out, so it offers no rules (they would change every island) and no trips off the player's own island. A server's own launcher may add server settings on top of this file; none of them are needed to play."
 }
