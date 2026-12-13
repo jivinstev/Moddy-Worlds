@@ -1190,7 +1190,7 @@
     "id": "Moddy-Worlds@1.21.10:gates",
     "kind": "tool",
     "lock": true,
-    "note": "build and Gate A/B green; Gate C is the PR's CI (the gate of record)",
+    "note": "runs again: Moddy-Worlds@1.21.10_ci+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "ci_record": true,
@@ -1200,7 +1200,7 @@
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_gates.log"
     },
     "started": "2026-12-13T11:02:27Z",
-    "status": "ok",
+    "status": "pending",
     "step": "gates",
     "version": "1.21.10"
    },
@@ -1222,13 +1222,13 @@
     "id": "Moddy-Worlds@1.21.10:freeze",
     "kind": "tool",
     "lock": false,
-    "note": "freeze moved (unchanged)",
+    "note": "runs again: Moddy-Worlds@1.21.10_ci+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_freeze.log"
     },
     "started": "2026-12-13T11:05:41Z",
-    "status": "ok",
+    "status": "pending",
     "step": "freeze",
     "version": "1.21.10"
    },
@@ -1247,7 +1247,7 @@
     "id": "Moddy-Worlds@1.21.10:pr",
     "kind": "tool",
     "lock": false,
-    "note": "#120 (keep-current/2026-12-13-1.21.10 -> neoforge-1.21.10)",
+    "note": "runs again: Moddy-Worlds@1.21.10_ci+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_pr.log",
@@ -1256,7 +1256,7 @@
      "work": "keep-current/2026-12-13-1.21.10"
     },
     "started": "2026-12-13T11:05:44Z",
-    "status": "ok",
+    "status": "pending",
     "step": "pr",
     "version": "1.21.10"
    },
@@ -1272,18 +1272,17 @@
     "extra": {},
     "finished": "2026-12-13T11:11:55Z",
     "fixes": 1,
-    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.10:ci",
     "kind": "tool",
     "lock": false,
-    "note": "PR #120 CI: CI pull_request failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49101821513; Port CI isle (NeoForge 21.10.64 (Minecraft 1.21.10)) pull_request success https://github.com/jivinstev/Moddy-Worlds/actions/runs/49101821525; Port CI arena (NeoForge 21.10.64 (Minecraft 1.21.10)) pull_request success https://github.com/jivinstev/Moddy-Worlds/actions/runs/49101821542",
+    "note": "runs again: Moddy-Worlds@1.21.10_ci+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_ci.log"
     },
     "started": "2026-12-13T11:11:57Z",
-    "status": "running",
+    "status": "pending",
     "step": "ci",
     "version": "1.21.10"
    },
@@ -2537,5 +2536,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T18:10:06Z"
+ "updated_at": "2026-12-13T18:23:29Z"
 }
