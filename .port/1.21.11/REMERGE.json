@@ -2,7 +2,8 @@
  "conflicts": [
   {
    "overlay": "arena/core.lock",
-   "reason": "a conflict with 1.21.10's own change: kept as 1.21.10 had it, a default decision",
+   "digest": "88ceac555574f7396833072a7545e258bcdbc4a3c50771e6f4a6e27b65703b49",
+   "reason": "a conflict with 1.21.11's own change: kept as 1.21.11 had it, a default decision",
    "since": "c7b3d04b6c1a..7a7db25181b7",
    "from": "c7b3d04b6c1a2c896db955f0b925a3d333ac2112",
    "to": "7a7db25181b74ba6f2fcf7142e4336e29128b421",
@@ -13,13 +14,12 @@
    "default": "take the authors' change through the rows, our change re-applied around it",
    "choice": "patch",
    "reasoning": "their fix, adapted through the rows (the authors' design intent)",
-   "source": "authors",
-   "inherited_from": "1.21.10",
-   "digest": "88ceac555574f7396833072a7545e258bcdbc4a3c50771e6f4a6e27b65703b49"
+   "source": "authors"
   },
   {
    "overlay": "isle/core.lock",
-   "reason": "a conflict with 1.21.10's own change: kept as 1.21.10 had it, a default decision",
+   "digest": "88ceac555574f7396833072a7545e258bcdbc4a3c50771e6f4a6e27b65703b49",
+   "reason": "a conflict with 1.21.11's own change: kept as 1.21.11 had it, a default decision",
    "since": "c7b3d04b6c1a..7a7db25181b7",
    "from": "c7b3d04b6c1a2c896db955f0b925a3d333ac2112",
    "to": "7a7db25181b74ba6f2fcf7142e4336e29128b421",
@@ -30,9 +30,7 @@
    "default": "take the authors' change through the rows, our change re-applied around it",
    "choice": "patch",
    "reasoning": "their fix, adapted through the rows (the authors' design intent)",
-   "source": "authors",
-   "inherited_from": "1.21.10",
-   "digest": "88ceac555574f7396833072a7545e258bcdbc4a3c50771e6f4a6e27b65703b49"
+   "source": "authors"
   }
  ]
 }
