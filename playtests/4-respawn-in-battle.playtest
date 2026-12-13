@@ -13,6 +13,7 @@ difficulty hard
 difficulty normal
 gamemode survival
 effect give @s minecraft:resistance 600 4 true
+summon minecraft:marker ~ ~ ~ {Tags:["spawn_mark"]}
 teleport @s ~300 ~ ~
 @wait 2s
 moddy arena create pit confirm
@@ -49,4 +50,6 @@ kill @s
 @wait 2s
 kill @s
 @wait 3s
-@assert execute at @e[tag=prep_mark,limit=1] unless entity @s[distance=..100]
+# Checked from the world spawn's marker, not the prep room's: 300 blocks away the prep room's chunk can already be
+# unloaded, and then an `execute at` the prep marker runs nothing and fails although he is back at the world spawn.
+@assert execute at @e[tag=spawn_mark,limit=1] if entity @s[distance=..32]

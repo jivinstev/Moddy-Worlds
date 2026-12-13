@@ -181,9 +181,13 @@ moddy apprentice a cozy house
 @wait 5t
 @end-repeat
 @wait 3s
+# SHORTCUT: a monster more than 3 blocks from him has him put 1.5 blocks from it, on his side, before he aims. A
+# ranged one (the pillager, the boss wave's witch) holds its distance, and his hop and six steps never closed it: 120
+# swings at the air from 6 to 8 blocks, then TIME_UP. What is tested is that the made sword wins, not the chase
 # a monster can fall between the loop's check and an aim at it (a dying mob is not aimed at): `if-present` lets that
 # aim pass, and the next run's check sees it gone
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
+execute as {it} at @s unless entity @p[distance=..3] facing entity @p feet run teleport @p ^ ^ ^1.5
 @aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
@@ -200,6 +204,7 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
+execute as {it} at @s unless entity @p[distance=..3] facing entity @p feet run teleport @p ^ ^ ^1.5
 @aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
@@ -215,6 +220,7 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
+execute as {it} at @s unless entity @p[distance=..3] facing entity @p feet run teleport @p ^ ^ ^1.5
 @aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
@@ -230,6 +236,7 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
+execute as {it} at @s unless entity @p[distance=..3] facing entity @p feet run teleport @p ^ ^ ^1.5
 @aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
@@ -245,6 +252,7 @@ moddy apprentice a cozy house
 @end-repeat
 @wait 3s
 @repeat each @e[tag=moddyarena_wave] max 120 until execute unless entity {it}
+execute as {it} at @s unless entity @p[distance=..3] facing entity @p feet run teleport @p ^ ^ ^1.5
 @aim entity {it} if-present
 @key key.jump
 @key key.forward hold 6t
