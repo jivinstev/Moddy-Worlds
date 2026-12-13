@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "tag": "isle-0.1.11-mc26.1.2",
+  "mc": "26.1.2",
+  "run": "https://github.com/jivinstev/Moddy-Worlds/actions/runs/49161415356",
+  "at": "2026-12-13T20:43:56Z",
+  "green": false,
+  "missing": [],
+  "failed": [],
+  "legs": {}
+}
