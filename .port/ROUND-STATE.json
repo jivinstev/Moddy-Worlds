@@ -1254,9 +1254,11 @@
     "dirs": [
      "jivinstev/Moddy-Worlds#1.21.10"
     ],
+    "dispatched": "2026-12-13T18:32:35Z",
     "extra": {},
     "finished": "2026-12-13T18:32:33Z",
-    "fixes": 0,
+    "fixes": 1,
+    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.10:pr",
     "kind": "tool",
@@ -1269,8 +1271,8 @@
      "sha": "9cdebbf6626c8d8b4a4f765435af7f8f702045b9",
      "work": "keep-current/2026-12-13-1.21.10"
     },
-    "started": "2026-12-13T18:32:32Z",
-    "status": "failed",
+    "started": "2026-12-13T18:32:35Z",
+    "status": "running",
     "step": "pr",
     "version": "1.21.10"
    },
@@ -2550,5 +2552,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T18:32:33Z"
+ "updated_at": "2026-12-13T18:32:55Z"
 }
