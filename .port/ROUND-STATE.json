@@ -2137,14 +2137,13 @@
     "extra": {},
     "finished": "2026-12-13T20:44:17Z",
     "fixes": 2,
-    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.1.2:release",
     "kind": "tool",
     "lock": false,
-    "note": "the merge's push run on neoforge-26.1.2 is red (Port CI isle (NeoForge 26.1.2.130 (Minecraft 26.1.2)) push success https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159888200; Port CI arena (NeoForge 26.1.2.130 (Minecraft 26.1.2)) push failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159888294): it blocks the pre-releases' promotion",
+    "note": "Moddy-Worlds@26.1.2_release+fix: re-run of the identical tree",
     "phase": "overhead",
-    "rerun_after_fail": "the release run on neoforge-26.1.2 (port-ci-arena.yml): Port CI arena (NeoForge 26.1.2.130 (Minecraft 26.1.2)) workflow_dispatch failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159892631",
+    "rerun_after_fail": "sle (NeoForge 26.1.2.130 (Minecraft 26.1.2)) push success https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159888200; Port CI arena (NeoForge 26.1.2.130 (Minecraft 26.1.2)) push failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159888294): it blocks the pre-releases' promotion",
     "result": {
      "adopted:arena": {
       "commit": "f9a7f9a31dd641a6a7ff782e82626b7410a33119",
@@ -2162,7 +2161,7 @@
      "released_sha:isle": "f9a7f9a31dd641a6a7ff782e82626b7410a33119"
     },
     "started": "2026-12-13T20:44:19Z",
-    "status": "running",
+    "status": "pending",
     "step": "release",
     "version": "26.1.2"
    },
@@ -3020,5 +3019,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:49:13Z"
+ "updated_at": "2026-12-13T20:49:35Z"
 }
