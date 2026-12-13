@@ -38,6 +38,12 @@ path:*.env
 re:/home/user/
 re:/Users/[A-Za-z0-9._-]+/
 re:/tmp/claude-
+# .port/ROUND-STATE.json and each version's .port/<version>/DRIFT.md are written by the version-upgrade round's
+# driver, which records the checkout, round and frozen-plan paths of the machine the round ran on; those are generic
+# sandbox paths, never a name. The driver is being changed to stop writing them; until then these generated files
+# are exempt from this section only.
+except:.port/ROUND-STATE.json
+except:.port/*/DRIFT.md
 
 [neoforge-versions]
 # NeoForge numbers 26.x by four parts (the Minecraft version, then a build), which the built-in IPv4 rule reads as an
