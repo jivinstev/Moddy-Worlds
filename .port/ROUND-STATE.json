@@ -1944,18 +1944,23 @@
      "jivinstev/Moddy-Worlds#26.1.2"
     ],
     "extra": {},
+    "finished": "2026-12-13T20:03:38Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
-    "host": "vm",
     "id": "Moddy-Worlds@26.1.2:gates",
     "kind": "tool",
     "lock": true,
+    "note": "build and Gate A/B green; Gate C is the PR's CI (the gate of record)",
     "phase": "overhead",
-    "pid": 28208,
-    "pstart": "732398",
-    "result": {},
+    "result": {
+     "ci_record": true,
+     "gated_at": 1797191982.7606528,
+     "gated_head": "113091aa27424e18a186b9abec0acc3ed81cce59",
+     "head_after": "113091aa27424e18a186b9abec0acc3ed81cce59",
+     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.1.2_gates.log"
+    },
     "started": "2026-12-13T19:59:42Z",
-    "status": "running",
+    "status": "ok",
     "step": "gates",
     "version": "26.1.2"
    },
@@ -2213,15 +2218,19 @@
     "dirs": [
      "jivinstev/Moddy-Worlds#26.2"
     ],
+    "dispatched": "2026-12-13T20:01:28Z",
     "extra": {},
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
+    "host": "vm",
     "id": "Moddy-Worlds@26.2:fix",
     "kind": "agent",
     "lock": false,
     "phase": "review",
+    "pstart": "732398",
     "result": {},
-    "status": "pending",
+    "started": "2026-12-13T20:01:28Z",
+    "status": "running",
     "step": "fix",
     "version": "26.2"
    },
@@ -2744,5 +2753,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:01:25Z"
+ "updated_at": "2026-12-13T20:03:38Z"
 }
