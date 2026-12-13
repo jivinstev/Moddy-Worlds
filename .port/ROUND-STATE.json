@@ -638,6 +638,7 @@
     "dirs": [
      "jivinstev/Moddy-Worlds"
     ],
+    "dispatched": "2026-12-13T09:29:53Z",
     "extra": {
      "upstream": "https://github.com/jivinstev/Moddy-Worlds",
      "upstream_branch": "main",
@@ -645,12 +646,15 @@
     },
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
+    "host": "vm",
     "id": "Moddy-Worlds@1.21.8:authors",
     "kind": "agent",
     "lock": false,
     "phase": "upstream",
+    "pstart": "5073511",
     "result": {},
-    "status": "pending",
+    "started": "2026-12-13T09:29:53Z",
+    "status": "running",
     "step": "authors",
     "version": "1.21.8"
    },
@@ -2280,5 +2284,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T09:29:50Z"
+ "updated_at": "2026-12-13T09:30:13Z"
 }
