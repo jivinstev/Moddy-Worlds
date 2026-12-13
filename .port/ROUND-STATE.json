@@ -877,14 +877,34 @@
      "jivinstev/Moddy-Worlds"
     ],
     "extra": {},
+    "finished": "2026-12-13T10:15:45Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.8:release",
     "kind": "tool",
     "lock": false,
+    "note": "pre-release arena-0.1.12-mc1.21.8, isle-0.1.11-mc1.21.8",
     "phase": "overhead",
-    "result": {},
-    "status": "pending",
+    "result": {
+     "after_merge:arena": [],
+     "after_merge:isle": [],
+     "dispatched_at:arena": "2026-12-13T10:01:28Z",
+     "dispatched_at:isle": "2026-12-13T10:08:36Z",
+     "dispatching_at:arena": "2026-12-13T10:01:28Z",
+     "dispatching_at:isle": "2026-12-13T10:08:36Z",
+     "from_run:arena": null,
+     "from_run:isle": null,
+     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.8_release.log",
+     "released_sha:arena": "35dc13ac069edeab839b37f899c73d92539f7fbe",
+     "released_sha:isle": "35dc13ac069edeab839b37f899c73d92539f7fbe",
+     "tag": "arena-0.1.12-mc1.21.8",
+     "tags": {
+      "arena": "arena-0.1.12-mc1.21.8",
+      "isle": "isle-0.1.11-mc1.21.8"
+     }
+    },
+    "started": "2026-12-13T10:01:26Z",
+    "status": "ok",
     "step": "release",
     "version": "1.21.8"
    },
@@ -2354,5 +2374,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T10:01:23Z"
+ "updated_at": "2026-12-13T10:15:45Z"
 }
