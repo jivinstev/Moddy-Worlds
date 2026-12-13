@@ -2762,19 +2762,19 @@
     "extra": {
      "libraries": []
     },
-    "finished": "2026-12-13T20:36:25Z",
+    "finished": "2026-12-13T20:38:02Z",
     "fixes": 1,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.3:freeze",
     "kind": "tool",
     "lock": false,
-    "note": "runs again: Moddy-Worlds@26.3_freeze+fix may have changed the code it gated",
+    "note": "freeze moved (unchanged)",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.3_freeze.log"
     },
-    "started": "2026-12-13T20:36:27Z",
-    "status": "pending",
+    "started": "2026-12-13T20:38:02Z",
+    "status": "ok",
     "step": "freeze",
     "version": "26.3"
    },
@@ -2948,5 +2948,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:37:59Z"
+ "updated_at": "2026-12-13T20:38:02Z"
 }
