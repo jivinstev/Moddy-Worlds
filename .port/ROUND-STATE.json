@@ -1187,13 +1187,12 @@
     "extra": {},
     "finished": "2026-12-13T18:24:15Z",
     "fixes": 1,
-    "fixing": true,
     "flaky_retry": "e option to get the stack trace. > Run with --info or --debug option to get more log output. | Residue: .port/1.21.10/RESIDUE.md | Choices (ask the person; do not pick one silently): |   - read build/mc1.21.10/fork-port/measure-arena.log; fix what keeps javac from attributing | fork-port: summary in /home/user/round-worlds/worlds/build/fork-branches/1.21.10/build/mc1.21.10/fork-port/fork-port.json",
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.10:gates",
     "kind": "tool",
     "lock": true,
-    "note": "fork-port.py exit 10: ng failure: > Configure project : FAILURE: Build failed with an exception. * What went wrong: A problem occurred evaluating script. > Uncaught exception while processing replacement of dependency net.neoforged:neoforge using handler net.neoforged.gradle.common.extensions.dependency.replacement.Handler_Decorated@7407dbcc: Failed to download the file from: https://piston-meta.mojang.com/mc/game/version_manifest.json to: /root/.gradle/caches/minecraft/./launcher_metadata.json > Run with --stacktrace option to get the stack trace. > Run with --info or --debug option to get more log output. | Residue: .port/1.21.10/RESIDUE.md | Choices (ask the person; do not pick one silently): |   - read build/mc1.21.10/fork-port/measure-arena.log; fix what keeps javac from attributing | fork-port: summary in /home/user/round-worlds/worlds/build/fork-branches/1.21.10/build/mc1.21.10/fork-port/fork-port.json",
+    "note": "fixed by Moddy-Worlds@1.21.10_gates+fix; runs again",
     "phase": "overhead",
     "result": {
      "ci_record": true,
@@ -1210,7 +1209,7 @@
      }
     ],
     "started": "2026-12-13T18:24:17Z",
-    "status": "running",
+    "status": "pending",
     "step": "gates",
     "version": "1.21.10"
    },
@@ -2546,5 +2545,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T18:24:37Z"
+ "updated_at": "2026-12-13T18:29:01Z"
 }
