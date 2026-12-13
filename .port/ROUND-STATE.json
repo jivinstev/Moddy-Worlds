@@ -1729,9 +1729,11 @@
     "dirs": [
      "jivinstev/Moddy-Worlds#1.21.11"
     ],
+    "dispatched": "2026-12-13T20:04:56Z",
     "extra": {},
     "finished": "2026-12-13T20:04:53Z",
-    "fixes": 0,
+    "fixes": 1,
+    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.11:release",
     "kind": "tool",
@@ -1744,8 +1746,8 @@
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.11_release.log",
      "released_sha:arena": "27977a5e851d86b0eddb4aa619316671f6e89e06"
     },
-    "started": "2026-12-13T19:59:39Z",
-    "status": "failed",
+    "started": "2026-12-13T20:04:56Z",
+    "status": "running",
     "step": "release",
     "version": "1.21.11"
    },
@@ -1942,26 +1944,23 @@
      "jivinstev/Moddy-Worlds#26.1.2"
     ],
     "extra": {},
-    "finished": "2026-12-13T20:03:38Z",
+    "finished": "2026-12-13T20:07:49Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
-    "host": "vm",
     "id": "Moddy-Worlds@26.1.2:gates",
     "kind": "tool",
     "lock": true,
-    "note": "runs again: Moddy-Worlds@26.1.2_freeze+fix may have changed the code it gated",
+    "note": "build and Gate A/B green; Gate C is the PR's CI (the gate of record), records 719337d90a4b",
     "phase": "overhead",
-    "pid": 28208,
-    "pstart": "732398",
     "result": {
      "ci_record": true,
-     "gated_at": 1797191982.7606528,
-     "gated_head": "113091aa27424e18a186b9abec0acc3ed81cce59",
-     "head_after": "113091aa27424e18a186b9abec0acc3ed81cce59",
+     "gated_at": 1797192246.4562778,
+     "gated_head": "aa2b5d78fbe21cb8e9ca76ee11dfcfedfe46c867",
+     "head_after": "719337d90a4b0c3ac89efcf0e0596dd45a619b97",
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.1.2_gates.log"
     },
     "started": "2026-12-13T20:04:06Z",
-    "status": "running",
+    "status": "ok",
     "step": "gates",
     "version": "26.1.2"
    },
@@ -2762,5 +2761,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:04:53Z"
+ "updated_at": "2026-12-13T20:07:49Z"
 }
