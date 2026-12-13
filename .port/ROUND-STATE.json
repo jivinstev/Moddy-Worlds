@@ -1598,7 +1598,7 @@
     "id": "Moddy-Worlds@1.21.11:gates",
     "kind": "tool",
     "lock": true,
-    "note": "build and Gate A/B green; Gate C is the PR's CI (the gate of record)",
+    "note": "runs again: Moddy-Worlds@1.21.11_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "ci_record": true,
@@ -1608,7 +1608,7 @@
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.11_gates.log"
     },
     "started": "2026-12-13T19:45:15Z",
-    "status": "ok",
+    "status": "pending",
     "step": "gates",
     "version": "1.21.11"
    },
@@ -1626,18 +1626,17 @@
     },
     "finished": "2026-12-13T19:48:56Z",
     "fixes": 1,
-    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.11:freeze",
     "kind": "tool",
     "lock": false,
-    "note": "fork-branches.py exit 2: $ /usr/local/bin/python3 /home/user/mc-mod-version-upgrade/tools/fork-branches.py freeze --repo /home/user/round-worlds/worlds/build/fork-branches/1.21.11 --target 1.21.11 --untaken-ok /home/user/round-worlds/round/frozen.json | fork-branches: freeze: no authors' branch to record: pass --upstream <remote>/<branch> (no single branch of the clone's `upstream` remote is carried by HEAD)",
+    "note": "runs again: Moddy-Worlds@1.21.11_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.11_freeze.log"
     },
     "started": "2026-12-13T19:48:59Z",
-    "status": "running",
+    "status": "pending",
     "step": "freeze",
     "version": "1.21.11"
    },
@@ -1655,6 +1654,7 @@
     "id": "Moddy-Worlds@1.21.11:pr",
     "kind": "tool",
     "lock": false,
+    "note": "runs again: Moddy-Worlds@1.21.11_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {},
     "status": "pending",
@@ -1675,6 +1675,7 @@
     "id": "Moddy-Worlds@1.21.11:ci",
     "kind": "tool",
     "lock": false,
+    "note": "runs again: Moddy-Worlds@1.21.11_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {},
     "status": "pending",
@@ -2673,5 +2674,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T19:49:19Z"
+ "updated_at": "2026-12-13T19:49:21Z"
 }
