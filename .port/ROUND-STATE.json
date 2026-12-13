@@ -916,6 +916,7 @@
     "dirs": [
      "jivinstev/Moddy-Worlds#1.21.10"
     ],
+    "dispatched": "2026-12-13T10:15:46Z",
     "extra": {
      "decisions": [
       {
@@ -950,12 +951,15 @@
     },
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
+    "host": "vm",
     "id": "Moddy-Worlds@1.21.10:decisions",
     "kind": "agent",
     "lock": false,
     "phase": "upstream",
+    "pstart": "5073511",
     "result": {},
-    "status": "pending",
+    "started": "2026-12-13T10:15:46Z",
+    "status": "running",
     "step": "decisions",
     "version": "1.21.10"
    },
@@ -2374,5 +2378,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T10:15:45Z"
+ "updated_at": "2026-12-13T10:16:07Z"
 }
