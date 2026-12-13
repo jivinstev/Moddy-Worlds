@@ -55,6 +55,15 @@ moddy apprentice a cat
 @shot his-cat
 
 @step three more wished creatures, and a cow nobody wished
+# back in the prep room, the gate shut behind him BEFORE they come: the wolf hunts the sheep and wanders up to the
+# gateway within a few seconds, and through a gate still open from the cat it went into the prep room, outside the
+# arena, and took no role all battle
+teleport @s 0.5 64 19.5 180 0
+@wait 10t
+@aim pos 0.5 64.5 16.5
+@key key.use
+@wait 10t
+@assert execute if block 0 64 16 minecraft:oak_fence_gate[open=false]
 # SHORTCUT: as a wish could make them; "wishmob" is the tag the core puts on every creature a wish makes. Resistance
 # keeps the wolf and the sheep alive through the test (it is not what the test measures); the camel gets none, so the
 # Resistance it has later is the Tank's own.
@@ -67,13 +76,8 @@ effect give @e[type=minecraft:wolf,tag=standin] minecraft:resistance 1500 4 true
 effect give @e[type=minecraft:sheep,tag=standin] minecraft:resistance 1500 4 true
 @wait 1s
 @assert execute unless entity @e[tag=moddyarena_role]
-# back in the prep room, the gate shut behind him
-teleport @s 0.5 64 19.5 180 0
-@wait 10t
-@aim pos 0.5 64.5 16.5
-@key key.use
-@wait 10t
-@assert execute if block 0 64 16 minecraft:oak_fence_gate[open=false]
+# none of them has left through the gateway: one in the prep room is outside the arena and gets no role
+@assert execute unless entity @e[tag=standin,x=-32,y=56,z=17,dx=64,dy=24,dz=32]
 
 @step he starts the battle; each wished creature takes its role and he is told once
 teleport @s 0.5 64 21.5 180 0
