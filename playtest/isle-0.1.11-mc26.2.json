@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "tag": "isle-0.1.11-mc26.2",
+  "mc": "26.2",
+  "run": "https://github.com/jivinstev/Moddy-Worlds/actions/runs/49161795245",
+  "at": "2026-12-13T20:52:19Z",
+  "green": false,
+  "missing": [],
+  "failed": [
+    "isle/10-ladder-crafter"
+  ],
+  "legs": {
+    "isle": {
+      "1": {
+        "1-arrive": {
+          "script": "repo\\isle\\playtests\\1-arrive.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "26.2",
+              "verdict": "PASS",
+              "detail": "2/2 steps; result D:\\a\\_temp\\out\\1-arrive\\26.2\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "he joins",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "his island",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "c207a6864d6de8afc8edad3ec46fd549bd840a613b14003b642588c5c57a81db",
+                "02-his-island.png": "8e5a54613693fb6e2aca00105ae828fad04dc04fcb3e81013bbcfaf5d6664ebb",
+                "03-step-2-end.png": "747708b5a737779acd7576465496cad6d480ddc9e7a2da23cdce0aaa15909a57"
+              },
+              "video": "playtest-26.2.mp4"
+            }
+          ]
+        },
+        "10-ladder-crafter": {
+          "script": "repo\\isle\\playtests\\10-ladder-crafter.playtest",
+          "verdict": "FAIL",
+          "versions": [
+            {
+              "mc": "26.2",
+              "verdict": "FAIL",
+              "detail": "2/19 steps; result D:\\a\\_temp\\out\\10-ladder-crafter\\26.2\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive on his island",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "1 Minecraft: oak saplings",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "2 Getting Wood: bone meal, and he chops his tree by hand",
+                  "verdict": "FAIL"
+                },
+                {
+                  "n": 4,
+                  "name": "3 Benchmarking: oak planks, a crafting table in his own 2x2 grid",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 5,
+                  "name": "4 Time to Mine: sticks, a wooden pickaxe at his table",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 6,
+                  "name": "5 The Heart of the Grind: a water wand, the chest's ice and lava, a cobblestone generator",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 7,
+                  "name": "6 Please Drop: earned by the saplings (goal 1)",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 8,
+                  "name": "7 Now That's Some Good Food: bone meal, leaves broken for an apple",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 9,
+                  "name": "8 Hot Topic: cobblestone, a furnace at his table",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 10,
+                  "name": "9 Burnt Logs: coal, an oak log smelted in his furnace",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 11,
+                  "name": "10 Let There Be Light: four torches from charcoal and a stick",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 12,
+                  "name": "11 Getting an Upgrade: a stone pickaxe at his table",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 13,
+                  "name": "12 Time to Farm: a little farm, and a wooden hoe at his table",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 14,
+                  "name": "13 Time to Get Deadly: a spooky monster cave, and a monster beaten with his stone pickaxe",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 15,
+                  "name": "14 Zombie Hunter: a lightning sword, and a zombie beaten with it",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 16,
+                  "name": "15 Acquire Hardware: raw iron smelted in his furnace",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 17,
+                  "name": "16 Toil and Trouble: iron ingots, a cauldron at his table",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 18,
+                  "name": "17 Hot Stuff: pointed dripstone, a lava cauldron under his generator, and two lava buckets",
+                  "verdict": "SKIPPED"
+                },
+                {
+                  "n": 19,
+                  "name": "18 New Friends: two cows, fed wheat from his farm plot, and a calf",
+                  "verdict": "SKIPPED"
+                }
+              ],
+              "frames": {
+                "01-arrived.png": "804ccc278e25e50a00886133b48f0d9014d558bfefb64457f47507ec9e3ce2dd",
+                "02-step-1-end.png": "850a314fd92cbfa37f853d19b1e9b3050a428f7cc30aaa95e624a51456af85fd",
+                "03-step-2-end.png": "59572bb96237045770bc22b27926ecca87cb6be534e35448f7c3516c56fa25be",
+                "04-step-3-fail.png": "436923d36de2a2a12fc6f48f94d0fa4f197c7bbadfeb8815ee3b5759cb487204",
+                "05-step-3-end.png": "436923d36de2a2a12fc6f48f94d0fa4f197c7bbadfeb8815ee3b5759cb487204"
+              },
+              "video": "playtest-26.2.mp4"
+            }
+          ]
+        },
+        "2-builder-wish": {
+          "script": "repo\\isle\\playtests\\2-builder-wish.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "26.2",
+              "verdict": "PASS",
+              "detail": "3/3 steps; result D:\\a\\_temp\\out\\2-builder-wish\\26.2\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "the Apprentice offers a make",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "he presses the top tile",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "c7e9b1831d1b585a10404c78ee27bdaaa84b7b37419bcf792bb9788fb61d5cdd",
+                "02-apprentice-page.png": "a8a95c0bebd371dd9e60d53a667c3230cfc7ffa7bd3889ea1baeff5002cdb460",
+                "03-step-2-end.png": "05673de146926b7354a5ac74aba03c4e044b593d98aee6ea15929c1e3225281e",
+                "04-granted.png": "db7f475c8c2aab68f8e196a851188835f7916374f0933f1f5233758d1fdbc71d",
+                "05-step-3-end.png": "734fd92854f1e6209d8239ca953ce7790243961ecf89cb70ed5137284493e809"
+              },
+              "video": "playtest-26.2.mp4"
+            }
+          ]
+        },
+        "3-wish-bank": {
+          "script": "repo\\isle\\playtests\\3-wish-bank.playtest",
+          "verdict": "PASS",
+          "versions": [
+            {
+              "mc": "26.2",
+              "verdict": "PASS",
+              "detail": "3/3 steps; result D:\\a\\_temp\\out\\3-wish-bank\\26.2\\frames\\playtest-result.json",
+              "steps": [
+                {
+                  "n": 1,
+                  "name": "arrive",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 2,
+                  "name": "a full bank",
+                  "verdict": "PASS"
+                },
+                {
+                  "n": 3,
+                  "name": "a ready-made make costs half a wish",
+                  "verdict": "PASS"
+                }
+              ],
+              "frames": {
+                "01-step-1-end.png": "23631d9cb026e43e6e2373d0d9bf3edb04c70089762584d3f821635c88e92785",
+                "02-step-2-end.png": "b1f4e4f393637583a85c74522a2f653b42007b9695b15ddf9e8165fa530a1842",
+                "03-step-3-end.png": "51fa9f6fb5751ac00dc7bf7329df3578609fec194b08dd190ecf22195b1648ef"
+              },
+              "video": "playtest-26.2.mp4"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
