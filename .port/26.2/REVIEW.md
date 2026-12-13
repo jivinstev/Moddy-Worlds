@@ -13,17 +13,17 @@ reviewer may add `missing` (a file that should exist) and `shared` (a shared hel
 the reviewing agent, distinct from the fixer; `commit` is the commit reviewed (`git rev-parse --short HEAD`).
 tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never changes a verdict.
 
-- reviewer: fresh agent session_01Cvm3m3LFuhrRQdwXHnq1iy, not the fixer
-- date: 2026-12-13
-- commit: f26c5d7
+- reviewer: fresh re-checker agent session_01Cvm3m3LFuhrRQdwXHnq1iy (keep-current step 4), neither the reviewer nor the fixer
+- date: 2026-12-13 (re-check of the rows the fix 7480bdc changed: arena/core.lock, isle/core.lock; every other row was reviewed at f26c5d7 and its file is unchanged since)
+- commit: 7480bdc
 
 | kind | file | verdict | note |
 |---|---|---|---|
 | changed | arena/build.gradle | ok | unchanged since the last review (1af1694): NeoGradle userdev 7.1.39 -> ModDevGradle 2.0.148, the plugin line only; required because NeoGradle cannot stage 26.2 (shared/level.gradle carries the rest) |
-| changed | arena/core.lock | not-ok | the pin itself is right: moddingfromamod-1.0.28-mc26.2, asset moddingfromamod-1.0.28+mc26.2.jar, sha256 5a6f816f... equals the release asset's digest (gh api; prerelease=true). But its sources still name 1.0.26-mc26.2: .port/26.2/branch.properties substitute/port_jar (sha256 4fe3ec76...)/port_jar_prerelease/library and header comment, .port/26.2/DEPS.md, and both Port CI workflows' mavenLocal --dep-jar step (port-ci-arena.yml:166-171, port-ci-isle.yml:166-171). So tools/core-pins.py --check is red ("core.lock is not .port/26.2/branch.properties's pin") and CI would stage 1.0.26 while the build asks for 1.0.28. For the fix job: re-pin the sources to 1.0.28-mc26.2 (layer-deps resolve --port-release, regenerate the workflows), then core-pins --write/--check |
+| changed | arena/core.lock | ok | re-checked at 7480bdc: the pin moddingfromamod-1.0.28-mc26.2, asset moddingfromamod-1.0.28+mc26.2.jar, sha256 5a6f816f... (the downloaded release asset hashes to it); its sources now agree: .port/26.2/branch.properties substitute/port_jar/port_jar_prerelease name 1.0.28-mc26.2 with the same sha256, DEPS.md likewise, and port-ci-arena.yml/port-ci-isle.yml stage 1.0.28-mc26.2 into mavenLocal pinned by that sha256. tools/core-pins.py --check green. Left for the freeze step (not this row): branch.properties' library.jivinstev/ModdyTheWishWatch line still says 1.0.26-mc26.2 |
 | changed | arena/gradle.properties | ok | only the version keys differ from the parent: minecraft 26.2, range [26.2,26.2.1), neo 26.2.0.95, level_pack_format 107.1 (the 26.2 packs' format), nfrt_version 2.0.31 with a one-line why; all equal branch.properties prop.*; mod_version 0.1.12 equals the parent's (since the last review only mod_version moved, 0.1.10 -> 0.1.12, carried by the cascade) |
 | changed | isle/build.gradle | ok | unchanged since the last review: the same plugin swap as arena (NeoGradle -> ModDevGradle 2.0.148), nothing else |
-| changed | isle/core.lock | not-ok | byte-identical to arena/core.lock: 1.0.28-mc26.2, sha256 matches the release asset, but the same stale sources (branch.properties, DEPS.md, port-ci-isle.yml's --dep-jar still 1.0.26-mc26.2); core-pins --check red for isle too. Same fix as arena |
+| changed | isle/core.lock | ok | re-checked at 7480bdc: byte-identical to arena/core.lock (1.0.28-mc26.2, sha256 5a6f816f...), and its sources (branch.properties, DEPS.md, port-ci-isle.yml --dep-jar) now name the same release and sha256; core-pins --check green for isle |
 | changed | isle/datapacks.lock.json | ok | unchanged since the last review: the three BPR02 SkyBlock packs on their 26.2 builds (2.1.8, 1.6.0, 1.0.13), format 107.1, same pack ids, licence, folder and purpose; their behaviour in play is Gate C's, not yet recorded |
 | changed | isle/gradle.properties | ok | only the version keys differ from the parent, as arena (26.2, 26.2.0.95, 107.1, nfrt 2.0.31); mod_version 0.1.11 equals the parent's (moved 0.1.9 -> 0.1.11 by the cascade) |
 | changed | shared/level.gradle | ok | unchanged since the last review: minecraft{}/runs{} as ModDevGradle neoForge{} (same access transformer, mods{}, gameDirectory, -Plevel=on and -PmoddyProps verbatim, server --nogui, addModdingDependenciesTo(test), nfrt override documented, the removed neoforge implementation line explained in place); it reads the core version from core.lock |
