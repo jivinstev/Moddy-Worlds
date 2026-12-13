@@ -2968,14 +2968,34 @@
     ],
     "extra": {},
     "final": true,
+    "finished": "2026-12-13T20:50:04Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.8:ledger",
     "kind": "tool",
     "lock": false,
+    "note": "0 status update(s), pushed; 8 fix(es) for the default branch (the close lists them); refused: 2 finding(s) not ledgered: the fork has no .port/KNOWN-ISSUES.json; they are in the jobs' summaries",
     "phase": "overhead",
-    "result": {},
-    "status": "pending",
+    "result": {
+     "added": [],
+     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.8_ledger.log",
+     "refused": [
+      "2 finding(s) not ledgered: the fork has no .port/KNOWN-ISSUES.json; they are in the jobs' summaries"
+     ],
+     "unmerged": [],
+     "upstream": [
+      "- f802d4ff48 Port CI (arena): regenerate the workflow at kit 110, keeping the core pin 1.0.28 (1.21.8): applies to the authors' main as it is -- offer it to the authors (the round never pushes to their repository)",
+      "- 04dd065259 Port CI (isle): regenerate the workflow at kit 110, keeping the core pin 1.0.28 (1.21.8): applies to the authors' main as it is -- offer it to the authors (the round never pushes to their repository)",
+      "- b92eb6acf3 Re-pin jivinstev/ModdyTheWishWatch@moddingfromamod-1.0.28-mc1.21.10 at 1.21.10 (keep-current round) (1.21.10): version-specific (a file it touches differs on main), kept at its version",
+      "- 4d7a5eb4f3 neoforge-1.21.10: cascade decisions 1eb57aa85870, 7eb2c1a11947 cleared (content: already carried by the 1.0.28 re-pin) (1.21.10): version-specific (a file it touches differs on main), kept at its version",
+      "- 085735891b 1.21.10: re-check of the fix commits b92eb6a and 4d7a5eb (core re-pin to 1.0.28-mc1.21.10, REMERGE cleared) (1.21.10): version-specific (a file it touches differs on main), kept at its version",
+      "- 86959bb117 Re-pin jivinstev/ModdyTheWishWatch@moddingfromamod-1.0.28-mc1.21.11 at 1.21.11 (keep-current round) (1.21.11): version-specific (a file it touches differs on main), kept at its version",
+      "- 942f4c7451 neoforge-1.21.11: cascade decisions 1eb57aa85870, 7eb2c1a11947 cleared (content: already carried by the 1.0.28 re-pin) (1.21.11): version-specific (a file it touches differs on main), kept at its version",
+      "- 9200fb6dfa Re-check for 1.21.11 (keep-current round): 0 not-ok rows (core.lock re-pinned to 1.0.28) (1.21.11): version-specific (a file it touches differs on main), kept at its version"
+     ]
+    },
+    "started": "2026-12-13T20:49:44Z",
+    "status": "ok",
     "step": "ledger",
     "version": "1.21.8"
    },
@@ -2983,16 +3003,20 @@
     "arg": "",
     "deps": [],
     "dirs": [],
+    "dispatched": "2026-12-13T20:49:44Z",
     "extra": {},
     "fixes": 0,
     "fork": "",
+    "host": "vm",
     "id": "round:review",
     "kind": "agent",
     "lock": false,
     "phase": "overhead",
+    "pstart": "732398",
     "result": {},
     "review": true,
-    "status": "pending",
+    "started": "2026-12-13T20:49:44Z",
+    "status": "running",
     "step": "promote-review",
     "version": ""
    },
@@ -3024,5 +3048,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:49:42Z"
+ "updated_at": "2026-12-13T20:50:04Z"
 }
