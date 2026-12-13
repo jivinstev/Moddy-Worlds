@@ -58,7 +58,10 @@ effect give @s minecraft:resistance 900 4 true
 # after the count he is taken back into the arena, while the wave is still on
 @expect actionbar Back in the arena within 6s
 @wait 5t
-@assert execute if entity @s[x=-1,y=63,z=14,dx=3,dy=3,dz=2]
+# in the arena (its inside, x and z -15 to 15, and the gateway at z 16; the prep room starts at z 17), not only the
+# few blocks inside the gate he is moved to: 2026-12-10 a wave's monster at the gate knocked him out of those within
+# the 5 ticks, while he stood in the arena (it passed alone; the knock-back depends on where the wave stands)
+@assert execute if entity @s[x=-15,y=63,z=-15,dx=30,dy=4,dz=30]
 @repeat 60 until execute if entity @e[tag=moddyarena_wave]
 @wait 5t
 @end-repeat
