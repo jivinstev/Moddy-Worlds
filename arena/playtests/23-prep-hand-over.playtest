@@ -212,6 +212,9 @@ moddy apprentice a cat
 
 @step in a battle a fire of the kept creature costs one of the wave's hotbar wishes
 teleport @s 2.5 64 18.5 180 0
+# the client must have the new place before it aims, and the aim before the click: a click that came first missed the
+# start button, and the watch in his hand opened the wish box instead (core main ab48ffb run)
+@wait 1s
 @aim pos 3.5 65.5 17.1
 @wait 10t
 @key key.use
