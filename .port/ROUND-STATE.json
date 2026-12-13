@@ -1649,15 +1649,22 @@
      "jivinstev/Moddy-Worlds#1.21.11"
     ],
     "extra": {},
+    "finished": "2026-12-13T19:53:18Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.11:pr",
     "kind": "tool",
     "lock": false,
-    "note": "runs again: Moddy-Worlds@1.21.11_freeze+fix may have changed the code it gated",
+    "note": "#125 (keep-current/2026-12-13-1.21.11 -> neoforge-1.21.11)",
     "phase": "overhead",
-    "result": {},
-    "status": "pending",
+    "result": {
+     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.11_pr.log",
+     "pr": 125,
+     "sha": "911e7db497f976b0104cdd897e1c49ad3ea82281",
+     "work": "keep-current/2026-12-13-1.21.11"
+    },
+    "started": "2026-12-13T19:53:14Z",
+    "status": "ok",
     "step": "pr",
     "version": "1.21.11"
    },
@@ -2674,5 +2681,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T19:53:11Z"
+ "updated_at": "2026-12-13T19:53:18Z"
 }
