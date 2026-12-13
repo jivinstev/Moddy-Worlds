@@ -5,6 +5,9 @@
 
 @step arrive
 @expect chat Welcome to Moddy Arena within 90s
+# the world must have finished loading before the gate is used: on a busy Windows runner the level screen was
+# still up when the right-click came (26.3), and the click was lost, so the gate stayed shut
+@expect screen none within 60s
 @wait 2s
 
 @step into the arena
