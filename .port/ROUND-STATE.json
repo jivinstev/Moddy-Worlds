@@ -2135,17 +2135,14 @@
     ],
     "dispatched": "2026-12-13T20:33:34Z",
     "extra": {},
-    "finished": "2026-12-13T20:33:32Z",
+    "finished": "2026-12-13T20:44:17Z",
     "fixes": 1,
     "fork": "jivinstev/Moddy-Worlds",
-    "host": "vm",
     "id": "Moddy-Worlds@26.1.2:release",
     "kind": "tool",
     "lock": false,
-    "note": "Moddy-Worlds@26.1.2_release+fix: re-run of the identical tree",
+    "note": "the merge's push run on neoforge-26.1.2 is red (Port CI isle (NeoForge 26.1.2.130 (Minecraft 26.1.2)) push success https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159888200; Port CI arena (NeoForge 26.1.2.130 (Minecraft 26.1.2)) push failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159888294): it blocks the pre-releases' promotion",
     "phase": "overhead",
-    "pid": 28208,
-    "pstart": "732398",
     "rerun_after_fail": "the release run on neoforge-26.1.2 (port-ci-arena.yml): Port CI arena (NeoForge 26.1.2.130 (Minecraft 26.1.2)) workflow_dispatch failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159892631",
     "result": {
      "adopted:arena": {
@@ -2164,7 +2161,7 @@
      "released_sha:isle": "f9a7f9a31dd641a6a7ff782e82626b7410a33119"
     },
     "started": "2026-12-13T20:39:07Z",
-    "status": "running",
+    "status": "failed",
     "step": "release",
     "version": "26.1.2"
    },
@@ -2546,10 +2543,15 @@
     "pstart": "732398",
     "result": {
      "after_merge:arena": [],
+     "after_merge:isle": [],
      "dispatched_at:arena": "2026-12-13T20:38:02Z",
+     "dispatched_at:isle": "2026-12-13T20:43:10Z",
      "dispatching_at:arena": "2026-12-13T20:38:02Z",
+     "dispatching_at:isle": "2026-12-13T20:43:10Z",
      "from_run:arena": null,
-     "released_sha:arena": "b55cd1c7e8c6f723975ad5b34a68780c468082e8"
+     "from_run:isle": null,
+     "released_sha:arena": "b55cd1c7e8c6f723975ad5b34a68780c468082e8",
+     "released_sha:isle": "b55cd1c7e8c6f723975ad5b34a68780c468082e8"
     },
     "started": "2026-12-13T20:37:59Z",
     "status": "running",
@@ -2872,13 +2874,17 @@
     "extra": {},
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
+    "host": "vm",
     "id": "Moddy-Worlds@26.3:ci",
     "kind": "tool",
     "lock": false,
     "note": "runs again: Moddy-Worlds@26.3_freeze+fix may have changed the code it gated",
     "phase": "overhead",
+    "pid": 28208,
+    "pstart": "732398",
     "result": {},
-    "status": "pending",
+    "started": "2026-12-13T20:40:52Z",
+    "status": "running",
     "step": "ci",
     "version": "26.3"
    },
@@ -2986,5 +2992,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:40:50Z"
+ "updated_at": "2026-12-13T20:44:17Z"
 }
