@@ -949,17 +949,22 @@
      "from": "neoforge-1.21.8",
      "to": "26.3"
     },
+    "finished": "2026-12-13T10:17:30Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
-    "host": "vm",
     "id": "Moddy-Worlds@1.21.10:decisions",
     "kind": "agent",
     "lock": false,
+    "note": "ok",
     "phase": "upstream",
-    "pstart": "5073511",
-    "result": {},
+    "result": {
+     "blocking": [],
+     "commits": [],
+     "fixed": [],
+     "summary": "/home/user/round-worlds/round/summaries/Moddy-Worlds@1.21.10_decisions.md"
+    },
     "started": "2026-12-13T10:15:46Z",
-    "status": "running",
+    "status": "ok",
     "step": "decisions",
     "version": "1.21.10"
    },
@@ -2378,5 +2383,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T10:16:07Z"
+ "updated_at": "2026-12-13T10:17:30Z"
 }
