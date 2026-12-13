@@ -1184,13 +1184,14 @@
      "jivinstev/Moddy-Worlds#1.21.10"
     ],
     "extra": {},
-    "finished": "2026-12-13T11:05:35Z",
+    "finished": "2026-12-13T18:24:02Z",
     "fixes": 0,
+    "flaky_retry": "e option to get the stack trace. > Run with --info or --debug option to get more log output. | Residue: .port/1.21.10/RESIDUE.md | Choices (ask the person; do not pick one silently): |   - read build/mc1.21.10/fork-port/measure-arena.log; fix what keeps javac from attributing | fork-port: summary in /home/user/round-worlds/worlds/build/fork-branches/1.21.10/build/mc1.21.10/fork-port/fork-port.json",
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.10:gates",
     "kind": "tool",
     "lock": true,
-    "note": "runs again: Moddy-Worlds@1.21.10_ci+fix may have changed the code it gated",
+    "note": "runs once more (standing answer: flaky on retry): fork-port.py exit 10: ng failure: > Configure project : FAILURE: Build failed with an exception. * What went wrong: A problem occurred evaluating script. > Uncaught exception while processing replacement of dependency net.neoforged:neoforge using handler net.neoforged.gradle.common.extensions.dependency.replacement.Handler_Decorated@6d4d8534: Failed to download the file from: https://piston-meta.mojang.com/mc/game/version_manifest.json to: /root/.gradle/caches/minecraft/./launcher_metadata.json > Run with --stacktrace option to get the stack trace. > Run with --info or --debug option to get more log output. | Residue: .port/1.21.10/RESIDUE.md | Choices (ask the person; do not pick one silently): |   - read build/mc1.21.10/fork-port/measure-arena.log; fix what keeps javac from attributing | fork-port: summary in /home/user/round-worlds/worlds/build/fork-branches/1.21.10/build/mc1.21.10/fork-port/fork-port.json",
     "phase": "overhead",
     "result": {
      "ci_record": true,
@@ -1199,7 +1200,14 @@
      "head_after": "9cdebbf6626c8d8b4a4f765435af7f8f702045b9",
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_gates.log"
     },
-    "started": "2026-12-13T11:02:27Z",
+    "standing_calls": [
+     {
+      "answer": "flaky_on_retry",
+      "at": "2026-12-13T18:24:02Z",
+      "what": "Moddy-Worlds@1.21.10:gates failed (mc1.21.10/fork-port/measure-arena.log; fix what keeps javac from attributing | fork-port: summary in /home/user/round-worlds/worlds/build/fork-branches/1.21.10/build/mc1.21.10/fork-port/fork-port.json): run once more, no fixer"
+     }
+    ],
+    "started": "2026-12-13T18:23:32Z",
     "status": "pending",
     "step": "gates",
     "version": "1.21.10"
@@ -2536,5 +2544,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T18:23:29Z"
+ "updated_at": "2026-12-13T18:24:02Z"
 }
