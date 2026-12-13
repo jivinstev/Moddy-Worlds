@@ -1975,14 +1975,19 @@
     "extra": {
      "libraries": []
     },
+    "finished": "2026-12-13T20:03:41Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.1.2:freeze",
     "kind": "tool",
     "lock": false,
+    "note": "fork-branches.py exit 2: $ /usr/local/bin/python3 /home/user/mc-mod-version-upgrade/tools/fork-branches.py freeze --repo /home/user/round-worlds/worlds/build/fork-branches/26.1.2 --target 26.1.2 --untaken-ok /home/user/round-worlds/round/frozen.json | fork-branches: freeze: no authors' branch to record: pass --upstream <remote>/<branch> (no single branch of the clone's `upstream` remote is carried by HEAD)",
     "phase": "overhead",
-    "result": {},
-    "status": "pending",
+    "result": {
+     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.1.2_freeze.log"
+    },
+    "started": "2026-12-13T20:03:41Z",
+    "status": "failed",
     "step": "freeze",
     "version": "26.1.2"
    },
@@ -2753,5 +2758,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:03:38Z"
+ "updated_at": "2026-12-13T20:03:41Z"
 }
