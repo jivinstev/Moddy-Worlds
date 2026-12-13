@@ -2724,7 +2724,7 @@
     "id": "Moddy-Worlds@26.3:gates",
     "kind": "tool",
     "lock": true,
-    "note": "build and Gate A/B green; Gate C is the PR's CI (the gate of record)",
+    "note": "runs again: Moddy-Worlds@26.3_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "ci_record": true,
@@ -2734,7 +2734,7 @@
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.3_gates.log"
     },
     "started": "2026-12-13T20:35:12Z",
-    "status": "ok",
+    "status": "pending",
     "step": "gates",
     "version": "26.3"
    },
@@ -2746,22 +2746,23 @@
     "dirs": [
      "jivinstev/Moddy-Worlds#26.3"
     ],
+    "dispatched": "2026-12-13T20:36:27Z",
     "extra": {
      "libraries": []
     },
     "finished": "2026-12-13T20:36:25Z",
-    "fixes": 0,
+    "fixes": 1,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.3:freeze",
     "kind": "tool",
     "lock": false,
-    "note": "fork-branches.py exit 2: $ /usr/local/bin/python3 /home/user/mc-mod-version-upgrade/tools/fork-branches.py freeze --repo /home/user/round-worlds/worlds/build/fork-branches/26.3 --target 26.3 --untaken-ok /home/user/round-worlds/round/frozen.json | fork-branches: freeze: no authors' branch to record: pass --upstream <remote>/<branch> (no single branch of the clone's `upstream` remote is carried by HEAD)",
+    "note": "runs again: Moddy-Worlds@26.3_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.3_freeze.log"
     },
-    "started": "2026-12-13T20:36:24Z",
-    "status": "failed",
+    "started": "2026-12-13T20:36:27Z",
+    "status": "pending",
     "step": "freeze",
     "version": "26.3"
    },
@@ -2803,6 +2804,7 @@
     "id": "Moddy-Worlds@26.3:pr",
     "kind": "tool",
     "lock": false,
+    "note": "runs again: Moddy-Worlds@26.3_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {},
     "status": "pending",
@@ -2823,6 +2825,7 @@
     "id": "Moddy-Worlds@26.3:ci",
     "kind": "tool",
     "lock": false,
+    "note": "runs again: Moddy-Worlds@26.3_freeze+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {},
     "status": "pending",
@@ -2933,5 +2936,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:36:25Z"
+ "updated_at": "2026-12-13T20:36:47Z"
 }
