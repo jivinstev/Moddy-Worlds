@@ -2749,25 +2749,25 @@
      "jivinstev/Moddy-Worlds#26.3"
     ],
     "extra": {},
-    "finished": "2026-12-13T20:37:59Z",
+    "finished": "2026-12-13T20:40:43Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.3:gates",
     "kind": "tool",
     "lock": true,
-    "note": "runs again: code committed after the gated commit 94b3d4e4b406 (.port/1.21.11/REMERGE.json, .port/1.21.11/branch.properties, .port/26.1.2/branch.properties, .port/26.2/branch.properties): the gates run again before the push; tools/leak-rules.txt came up from the version below: its review is checked again first",
+    "note": "build and Gate A/B green (reused from 40e2c858a8e6); Gate C is the PR's CI (the gate of record)",
     "phase": "overhead",
     "result": {
      "ci_record": true,
-     "gated_at": 1797194209.9188979,
-     "gated_head": "94b3d4e4b4067b525f5b11f1bfa5b4dc8cb6efb4",
-     "head_after": "16741373116052d50a55932c95688d4bcc9b193c",
+     "gated_at": 1797194443.52024,
+     "gated_head": "31676deb46ab8ed9a5d578c843d0e01e167ec54d",
+     "head_after": "31676deb46ab8ed9a5d578c843d0e01e167ec54d",
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.3_gates.log",
      "regated_for": "40e2c858a8e6659118703db1d756b2f70e37bafb",
      "regated_from": "94b3d4e4b4067b525f5b11f1bfa5b4dc8cb6efb4"
     },
-    "started": "2026-12-13T20:36:49Z",
-    "status": "pending",
+    "started": "2026-12-13T20:40:43Z",
+    "status": "ok",
     "step": "gates",
     "version": "26.3"
    },
@@ -2983,5 +2983,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:40:41Z"
+ "updated_at": "2026-12-13T20:40:43Z"
 }
