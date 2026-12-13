@@ -2899,14 +2899,21 @@
      "jivinstev/Moddy-Worlds#26.3"
     ],
     "extra": {},
+    "finished": "2026-12-13T20:45:02Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.3:merge",
     "kind": "tool",
     "lock": false,
+    "note": "#128 merged (7c8762f91569)",
     "phase": "overhead",
-    "result": {},
-    "status": "pending",
+    "result": {
+     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.3_merge.log",
+     "merge_sha": "7c8762f91569ca5ba80d039ca816302d3a8b62eb",
+     "merged_at": "2026-12-13T20:45:02Z"
+    },
+    "started": "2026-12-13T20:44:58Z",
+    "status": "ok",
     "step": "merge",
     "version": "26.3"
    },
@@ -2994,5 +3001,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:44:55Z"
+ "updated_at": "2026-12-13T20:45:02Z"
 }
