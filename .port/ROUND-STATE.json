@@ -1864,27 +1864,25 @@
     ],
     "dispatched": "2026-12-13T20:17:34Z",
     "extra": {},
-    "finished": "2026-12-13T19:47:18Z",
+    "finished": "2026-12-13T20:18:57Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
-    "host": "vm",
     "id": "Moddy-Worlds@26.1.2:review",
     "kind": "agent",
     "lock": false,
-    "note": "runs again: code committed after the gated commit aa2b5d78fbe2 (.port/1.21.11/REMERGE.json, .port/1.21.11/branch.properties, tools/leak-rules.txt): the gates run again before the push; tools/leak-rules.txt came up from the version below: its review is checked again first",
+    "note": "ok",
     "phase": "review",
-    "pstart": "732398",
     "result": {
      "blocking": [],
      "commits": [
-      "18c00e7"
+      "b838d65"
      ],
      "fixed": [],
-     "not_ok": 2,
+     "not_ok": 0,
      "summary": "/home/user/round-worlds/round/summaries/Moddy-Worlds@26.1.2_review.md"
     },
     "started": "2026-12-13T20:17:34Z",
-    "status": "running",
+    "status": "ok",
     "step": "review",
     "version": "26.1.2"
    },
@@ -1898,13 +1896,13 @@
     ],
     "dispatched": "2026-12-13T19:47:20Z",
     "extra": {},
-    "finished": "2026-12-13T19:58:41Z",
+    "finished": "2026-12-13T20:18:57Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.1.2:fix",
     "kind": "agent",
     "lock": false,
-    "note": "runs again: code committed after the gated commit aa2b5d78fbe2 (.port/1.21.11/REMERGE.json, .port/1.21.11/branch.properties, tools/leak-rules.txt): the gates run again before the push; tools/leak-rules.txt came up from the version below: its review is checked again first",
+    "note": "the review left no not-ok row",
     "phase": "review",
     "result": {
      "blocking": [],
@@ -1916,7 +1914,7 @@
      "summary": "/home/user/round-worlds/round/summaries/Moddy-Worlds@26.1.2_fix.md"
     },
     "started": "2026-12-13T19:47:20Z",
-    "status": "pending",
+    "status": "skipped",
     "step": "fix",
     "version": "26.1.2"
    },
@@ -1930,13 +1928,13 @@
     ],
     "dispatched": "2026-12-13T19:58:43Z",
     "extra": {},
-    "finished": "2026-12-13T19:59:39Z",
+    "finished": "2026-12-13T20:18:57Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.1.2:recheck",
     "kind": "agent",
     "lock": false,
-    "note": "runs again: code committed after the gated commit aa2b5d78fbe2 (.port/1.21.11/REMERGE.json, .port/1.21.11/branch.properties, tools/leak-rules.txt): the gates run again before the push; tools/leak-rules.txt came up from the version below: its review is checked again first",
+    "note": "the review left no not-ok row",
     "phase": "review",
     "result": {
      "blocking": [],
@@ -1948,7 +1946,7 @@
      "summary": "/home/user/round-worlds/round/summaries/Moddy-Worlds@26.1.2_recheck.md"
     },
     "started": "2026-12-13T19:58:43Z",
-    "status": "pending",
+    "status": "skipped",
     "step": "recheck",
     "version": "26.1.2"
    },
@@ -2795,5 +2793,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:17:54Z"
+ "updated_at": "2026-12-13T20:18:57Z"
 }
