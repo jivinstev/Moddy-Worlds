@@ -16,6 +16,9 @@
 @step he reads it
 # in survival, so the inventory key opens his own inventory
 gamemode survival
+# the client must be in survival before the key, or it opens the creative inventory (a Windows runner
+# answered the command a second after it was sent, and the click found no guide)
+@expect chat /Survival Mode/ within 10s
 @key key.inventory
 @expect screen Inventory within 5s
 @click item "Arena Guide" shift
