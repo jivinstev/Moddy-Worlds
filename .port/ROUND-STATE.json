@@ -1191,7 +1191,7 @@
     "id": "Moddy-Worlds@1.21.10:gates",
     "kind": "tool",
     "lock": true,
-    "note": "build and Gate A/B green; Gate C is the PR's CI (the gate of record), records 5023b6dbad67",
+    "note": "runs again: Moddy-Worlds@1.21.10_pr+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "ci_record": true,
@@ -1214,7 +1214,7 @@
      }
     ],
     "started": "2026-12-13T18:29:03Z",
-    "status": "ok",
+    "status": "pending",
     "step": "gates",
     "version": "1.21.10"
    },
@@ -1236,13 +1236,13 @@
     "id": "Moddy-Worlds@1.21.10:freeze",
     "kind": "tool",
     "lock": false,
-    "note": "freeze moved (unchanged)",
+    "note": "runs again: Moddy-Worlds@1.21.10_pr+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_freeze.log"
     },
     "started": "2026-12-13T18:32:29Z",
-    "status": "ok",
+    "status": "pending",
     "step": "freeze",
     "version": "1.21.10"
    },
@@ -1258,12 +1258,11 @@
     "extra": {},
     "finished": "2026-12-13T18:33:18Z",
     "fixes": 2,
-    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.10:pr",
     "kind": "tool",
     "lock": false,
-    "note": "Moddy-Worlds@1.21.10_pr+fix: failed: Cause: the push to keep-current/2026-12-13-1.21.10 was a non-fast-forward. That PR branch already held 84f9a75,",
+    "note": "runs again: Moddy-Worlds@1.21.10_pr+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_pr.log",
@@ -1272,7 +1271,7 @@
      "work": "keep-current/2026-12-13-1.21.10"
     },
     "started": "2026-12-13T18:33:20Z",
-    "status": "running",
+    "status": "pending",
     "step": "pr",
     "version": "1.21.10"
    },
@@ -1292,7 +1291,7 @@
     "id": "Moddy-Worlds@1.21.10:ci",
     "kind": "tool",
     "lock": false,
-    "note": "runs again: Moddy-Worlds@1.21.10_ci+fix may have changed the code it gated",
+    "note": "runs again: Moddy-Worlds@1.21.10_pr+fix may have changed the code it gated",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_ci.log"
@@ -2552,5 +2551,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T19:18:49Z"
+ "updated_at": "2026-12-13T19:20:52Z"
 }
