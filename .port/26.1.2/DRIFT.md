@@ -1,0 +1,1 @@
+- 2026-12-13 26.1.2: pushed after the frozen plan /home/user/round-worlds/frozen.json (plan issue #465) saw 0d715d09c27d (taken): waits for next week's plan: the authors' origin/main has 4 commit(s) since the freeze that this checkout does not carry (buildout frozen at a166507a54d1, origin/main now at fb8291095e2b)
