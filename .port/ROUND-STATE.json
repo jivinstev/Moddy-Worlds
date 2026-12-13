@@ -2137,13 +2137,13 @@
     "extra": {},
     "finished": "2026-12-13T20:33:32Z",
     "fixes": 1,
-    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.1.2:release",
     "kind": "tool",
     "lock": false,
-    "note": "the release run on neoforge-26.1.2 (port-ci-arena.yml): Port CI arena (NeoForge 26.1.2.130 (Minecraft 26.1.2)) workflow_dispatch failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159892631",
+    "note": "Moddy-Worlds@26.1.2_release+fix: re-run of the identical tree",
     "phase": "overhead",
+    "rerun_after_fail": "the release run on neoforge-26.1.2 (port-ci-arena.yml): Port CI arena (NeoForge 26.1.2.130 (Minecraft 26.1.2)) workflow_dispatch failure https://github.com/jivinstev/Moddy-Worlds/actions/runs/49159892631",
     "result": {
      "after_merge:arena": [],
      "from_run:arena": null,
@@ -2151,7 +2151,7 @@
      "released_sha:arena": "f9a7f9a31dd641a6a7ff782e82626b7410a33119"
     },
     "started": "2026-12-13T20:33:34Z",
-    "status": "running",
+    "status": "pending",
     "step": "release",
     "version": "26.1.2"
    },
@@ -2531,7 +2531,13 @@
     "phase": "overhead",
     "pid": 28208,
     "pstart": "732398",
-    "result": {},
+    "result": {
+     "after_merge:arena": [],
+     "dispatched_at:arena": "2026-12-13T20:38:02Z",
+     "dispatching_at:arena": "2026-12-13T20:38:02Z",
+     "from_run:arena": null,
+     "released_sha:arena": "b55cd1c7e8c6f723975ad5b34a68780c468082e8"
+    },
     "started": "2026-12-13T20:37:59Z",
     "status": "running",
     "step": "release",
@@ -2793,12 +2799,18 @@
     },
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
+    "host": "vm",
     "id": "Moddy-Worlds@26.3:resync",
     "kind": "tool",
     "lock": false,
     "phase": "upstream",
-    "result": {},
-    "status": "pending",
+    "pid": 28208,
+    "pstart": "732398",
+    "result": {
+     "pre_merge": "16741373116052d50a55932c95688d4bcc9b193c"
+    },
+    "started": "2026-12-13T20:38:05Z",
+    "status": "running",
     "step": "resync",
     "version": "26.3"
    },
@@ -2948,5 +2960,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:38:02Z"
+ "updated_at": "2026-12-13T20:39:05Z"
 }
