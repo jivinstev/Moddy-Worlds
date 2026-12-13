@@ -2083,13 +2083,17 @@
     "extra": {},
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
+    "host": "vm",
     "id": "Moddy-Worlds@26.1.2:ci",
     "kind": "tool",
     "lock": false,
     "note": "runs again: Moddy-Worlds@26.1.2_freeze+fix may have changed the code it gated",
     "phase": "overhead",
+    "pid": 28208,
+    "pstart": "732398",
     "result": {},
-    "status": "pending",
+    "started": "2026-12-13T20:19:09Z",
+    "status": "running",
     "step": "ci",
     "version": "26.1.2"
    },
@@ -2263,17 +2267,25 @@
     ],
     "dispatched": "2026-12-13T20:01:28Z",
     "extra": {},
+    "finished": "2026-12-13T20:21:09Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
-    "host": "vm",
     "id": "Moddy-Worlds@26.2:fix",
     "kind": "agent",
     "lock": false,
+    "note": "ok",
     "phase": "review",
-    "pstart": "732398",
-    "result": {},
+    "result": {
+     "blocking": [],
+     "commits": [
+      "7480bdc"
+     ],
+     "fixed": [],
+     "not_ok": 0,
+     "summary": "/home/user/round-worlds/round/summaries/Moddy-Worlds@26.2_fix.md"
+    },
     "started": "2026-12-13T20:01:28Z",
-    "status": "running",
+    "status": "ok",
     "step": "fix",
     "version": "26.2"
    },
@@ -2796,5 +2808,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:19:07Z"
+ "updated_at": "2026-12-13T20:21:09Z"
 }
