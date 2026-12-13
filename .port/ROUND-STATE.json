@@ -1256,14 +1256,13 @@
     ],
     "dispatched": "2026-12-13T18:32:35Z",
     "extra": {},
-    "finished": "2026-12-13T18:32:33Z",
+    "finished": "2026-12-13T18:33:18Z",
     "fixes": 1,
-    "fixing": true,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@1.21.10:pr",
     "kind": "tool",
     "lock": false,
-    "note": "push neoforge-1.21.10 -> keep-current/2026-12-13-1.21.10: ttps://github.com/jivinstev/Moddy-Worlds'\nhint: Updates were rejected because a pushed branch tip is behind its remote\nhint: counterpart. If you want to integrate the remote changes, use 'git pull'\nhint: before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+    "note": "Moddy-Worlds@1.21.10_pr+fix: failed: Cause: the push to keep-current/2026-12-13-1.21.10 was a non-fast-forward. That PR branch already held 84f9a75,",
     "phase": "overhead",
     "result": {
      "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@1.21.10_pr.log",
@@ -1272,7 +1271,7 @@
      "work": "keep-current/2026-12-13-1.21.10"
     },
     "started": "2026-12-13T18:32:35Z",
-    "status": "running",
+    "status": "failed",
     "step": "pr",
     "version": "1.21.10"
    },
@@ -2552,5 +2551,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T18:32:55Z"
+ "updated_at": "2026-12-13T18:33:18Z"
 }
