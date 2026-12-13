@@ -14,7 +14,8 @@
         "isle/playtests/10-ladder-crafter.playtest"
       ],
       "versions": [
-        "1.21.8"
+        "1.21.8",
+        "26.2"
       ],
       "tags": [
         "isle-"
@@ -62,7 +63,8 @@
         ]
       ],
       "versions": [
-        "1.21.8"
+        "1.21.8",
+        "26.3"
       ],
       "tags": [
         "arena-"

@@ -225,7 +225,11 @@ teleport @s 0.5 64 19.5 180 0
 # the wave took him into the arena: the house lands ahead of him there
 @aim look 180 12
 @key key.hotbar.5
-@wait 5t
+# until the server has the slot change: a client catching up after a lag runs its ticks in a burst, so a tick
+# wait could end before the key reached the server
+@repeat 40 until execute if items entity @s weapon.mainhand minecraft:paper
+@wait 1t
+@end-repeat
 @assert execute if items entity @s weapon.mainhand minecraft:paper
 @key key.use
 # its own name: "is ready" alone also matches "Everyone is ready!" from the READY a moment before
