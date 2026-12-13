@@ -13,15 +13,15 @@ reviewer may add `missing` (a file that should exist) and `shared` (a shared hel
 the reviewing agent, distinct from the fixer; `commit` is the commit reviewed (`git rev-parse --short HEAD`).
 tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never changes a verdict.
 
-- reviewer: fresh agent session_01Cvm3m3LFuhrRQdwXHnq1iy, not the fixer
+- reviewer: fresh re-check agent (keep-current round job Moddy-Worlds@26.1.2_recheck), neither the reviewer nor the fixer
 - date: 2026-12-13
-- commit: 32a9333
+- commit: 386085a
 
 | kind | file | verdict | note |
 |---|---|---|---|
-| changed | arena/core.lock | not-ok | the cascade decision 1eb57aa85870 (32a9333) set it to moddingfromamod-1.0.28-mc26.1.2, asset moddingfromamod-1.0.28+mc26.1.2.jar, sha256 1c9be75b..., which equals the release asset's digest (checked over the API; the round's core, a pre-release). But it is no longer generated from its source: .port/26.1.2/branch.properties (port_jar/substitute/library), .port/26.1.2/DEPS.md and the Port CI workflows' mavenLocal pin (port-ci-arena.yml, port-ci-isle.yml) still name moddingfromamod-1.0.26-mc26.1.2 (sha256 f9a39af5...), and tools/core-pins.py --check is red ("core.lock is not .port/26.1.2/branch.properties's pin"). The decision itself expects the version's layer-deps re-pin to follow. Fix as 1.21.10/1.21.11 did: layer-deps.py resolve --port-release jivinstev/ModdyTheWishWatch@moddingfromamod-1.0.28-mc26.1.2, fork-branches.py ci --run, core-pins.py --write (--check green) |
+| changed | arena/core.lock | ok | re-checked at 386085a: core_tag moddingfromamod-1.0.28-mc26.1.2, asset moddingfromamod-1.0.28+mc26.1.2.jar, sha256 1c9be75b... (equals the downloaded asset's digest); generated again from its source: .port/26.1.2/branch.properties (substitute, port_jar), DEPS.md and both Port CI workflows' mavenLocal pin now name 1.0.28-mc26.1.2 with that sha256, and tools/core-pins.py --check is green. The branch.properties library.* freeze record still says 1.0.26; that is the freeze step's to move (as 1.21.10/1.21.11 did), not this file's |
 | changed | arena/gradle.properties | ok | only the version keys differ from the parent: minecraft 26.1.2, range [26.1.2,26.1.3), NeoForge 26.1.2.130, java 25 (26.1 needs Java 25), level_pack_format 101.1 (the 26.1 BPR02 packs' format); all equal branch.properties prop.*; mod_version is the parent's (from main) |
-| changed | isle/core.lock | not-ok | identical to arena/core.lock and the same finding (decision 7eb2c1a11947): 1.0.28-mc26.1.2 with the asset's correct sha256 1c9be75b..., but branch.properties, DEPS.md and the Port CI --dep-jar still pin 1.0.26-mc26.1.2 and core-pins.py --check is red; one re-pin fixes both rows |
+| changed | isle/core.lock | ok | re-checked at 386085a: identical to arena/core.lock (1.0.28-mc26.1.2, sha256 1c9be75b...); branch.properties, DEPS.md and port-ci-isle.yml's --dep-jar pin match it and core-pins.py --check is green |
 | changed | isle/datapacks.lock.json | ok | the three BPR02 SkyBlock packs on their 26.1 builds (standard_skyblock 2.1.6, sky_void_additions 1.5.2, skyblock_advancements 1.0.12), mc 26.1-26.1.2, pack format 101.1 = level_pack_format; licence, copyright, project, source, folder and purpose unchanged from the parent; unchanged since the last review |
 | changed | isle/gradle.properties | ok | only the version keys differ from the parent, as arena: 26.1.2, NeoForge 26.1.2.130, java 25, level_pack_format 101.1; mod_version is the parent's |
 | changed | tools/leak-rules.txt | ok | unchanged since the last review: a [neoforge-versions] section allowing the 26.x four-part NeoForge versions by exact anchored text (the IPv4 rule misreads them); narrow, no rule weakened |
