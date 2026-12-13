@@ -2440,20 +2440,23 @@
      "jivinstev/Moddy-Worlds#26.2"
     ],
     "extra": {},
-    "finished": "2026-12-13T20:31:51Z",
+    "finished": "2026-12-13T20:33:44Z",
     "fixes": 0,
     "fork": "jivinstev/Moddy-Worlds",
     "id": "Moddy-Worlds@26.2:pr",
     "kind": "tool",
     "lock": false,
-    "note": "code committed after the gated commit 2e012985e55a (.port/1.21.11/REMERGE.json, .port/1.21.11/branch.properties, .port/26.1.2/branch.properties, tools/leak-rules.txt): the gates run again before the push; tools/leak-rules.txt came up from the version below: its review is checked again first",
+    "note": "#127 (keep-current/2026-12-13-26.2 -> neoforge-26.2)",
     "phase": "overhead",
     "resets": 1,
     "result": {
-     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.2_pr.log"
+     "log": "/home/user/round-worlds/round/logs/Moddy-Worlds@26.2_pr.log",
+     "pr": 127,
+     "sha": "fcaa12a5814b92636c2bea54225e27d187c39a36",
+     "work": "keep-current/2026-12-13-26.2"
     },
-    "started": "2026-12-13T20:31:50Z",
-    "status": "pending",
+    "started": "2026-12-13T20:33:40Z",
+    "status": "ok",
     "step": "pr",
     "version": "26.2"
    },
@@ -2892,5 +2895,5 @@
   "round_start": "2026-12-13T09:19:08Z",
   "schema": 1
  },
- "updated_at": "2026-12-13T20:33:38Z"
+ "updated_at": "2026-12-13T20:33:44Z"
 }
