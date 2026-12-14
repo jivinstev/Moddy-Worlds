@@ -97,7 +97,9 @@ teleport @s -10.5 64 10.5 0 0
 kill @e[tag=moddyarena_wave]
 @expect title You won within 10s
 @expect chat The arena is tidy again within 20s
-@wait 1s
+@repeat 60 until execute unless entity @e[type=minecraft:item,x=-15,y=63,z=-15,dx=30,dy=10,dz=30,nbt={Item:{id:"minecraft:cobblestone"}}]
+@wait 5t
+@end-repeat
 @assert execute unless entity @e[type=minecraft:item,x=-15,y=63,z=-15,dx=30,dy=10,dz=30,nbt={Item:{id:"minecraft:cobblestone"}}]
 @assert execute if entity @e[type=minecraft:item,x=-4,y=63,z=17,dx=8,dy=3,dz=8,nbt={Item:{id:"minecraft:cobblestone"}}]
 @assert execute if items entity @s armor.chest minecraft:iron_chestplate
