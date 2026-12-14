@@ -611,7 +611,7 @@ public final class IslandService implements Bases {
         }
         ServerLevel level = server.overworld();
         IslandGrid g = registry.grid();
-        int view = server.getPlayerList().getViewDistance();
+        int view = warmView();
         for (int[] c : registry.upcoming(WARM_CELLS)) {
             Island next = new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L);
             BlockPos at = stand(next);
@@ -625,6 +625,19 @@ public final class IslandService implements Bases {
         }
     }
 
+    /** The view to warm: the server's, or a GameTest's smaller one ({@link #warmViewForTest}). */
+    private int warmView() {
+        int v = warmViewOverride;
+        return v > 0 ? v : server.getPlayerList().getViewDistance();
+    }
+
+    private volatile int warmViewOverride;
+
+    /** For a GameTest: warm a view of {@code chunks} (0 = the server's), so a test world generates a few, not ~2,000. */
+    void warmViewForTest(int chunks) {
+        warmViewOverride = chunks;
+    }
+
     /** For a GameTest: is every chunk of the next arrival's view SENDABLE now (the warm cells' whole point)? */
     boolean nextArrivalViewSendable() {
         ServerLevel level = server.overworld();
@@ -632,7 +645,7 @@ public final class IslandService implements Bases {
         for (int[] c : registry.upcoming(1)) {
             Island next = new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L);
             BlockPos at = stand(next);
-            int[] span = IslandWait.warmSpan(at.getX() >> 4, at.getZ() >> 4, server.getPlayerList().getViewDistance());
+            int[] span = IslandWait.warmSpan(at.getX() >> 4, at.getZ() >> 4, warmView());
             for (int cx = span[0]; cx <= span[2]; cx++) {
                 for (int cz = span[1]; cz <= span[3]; cz++) {
                     if (level.getChunkSource().chunkMap.getChunkToSend(
