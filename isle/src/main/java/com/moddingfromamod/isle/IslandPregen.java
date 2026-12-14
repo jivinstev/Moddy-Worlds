@@ -447,6 +447,13 @@ public final class IslandPregen {
                 ? java.time.Instant.ofEpochMilli(plan.lastProgressMs()).toString() : null);
         s.addProperty("regionMiB", regionMiB());
         s.addProperty("estMiBPerCell", Math.round(IslandPregenRadius.estimatedMiBPerCell(plan.radius())));
+        // what rested and erased islands have given back to the disk (IslandFreeDisk, at each stop)
+        JsonObject free = IslandFreeDisk.last(server.getWorldPath(LevelResource.ROOT));
+        if (free != null) {
+            s.addProperty("freedAt", free.has("at") ? free.get("at").getAsString() : null);
+            s.addProperty("freedMiB", free.has("totalBytes") ? free.get("totalBytes").getAsLong() / (1024 * 1024) : 0L);
+            s.addProperty("freedRegions", free.has("totalRegions") ? free.get("totalRegions").getAsLong() : 0L);
+        }
         return s;
     }
 

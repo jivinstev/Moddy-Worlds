@@ -2,8 +2,10 @@ package com.moddingfromamod.isle;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import com.moddingfromamod.marshal.PlayerKind;
@@ -302,15 +304,35 @@ public final class IslandService implements Bases {
      * first told the spawn and then a place 1,000+ blocks away: a second "Loading terrain" (live 2026-12-14). Anyone
      * else (a returning child, one coming back after a rest, a cell not warm yet) is left to {@link #arrive} at login,
      * as before. He has no connection here: nothing is said to him and no chunk is loaded.
+     *
+     * <p>Two RETURNS are put right here too for the same reason: a child whose island RESTED gets his fresh
+     * one exactly as a new child does (his "welcome back" is said at login, {@link #arrive}), and a child who logged
+     * out on the shared ARRIVAL island is put on his own island (its blocks are on disk; the game loads them as it
+     * would wherever he had logged out). Any other returning child is left where he logged out.
      */
     public void beforeFirstPosition(ServerPlayer p) {
         if (!PlayerKind.isChild(p.getUUID())) {
             return;
         }
         ServerLevel level = server.overworld();
-        if (p.level() != level || registry.islandOf(p.getUUID()) != null || registry.everRetired(p.getUUID())) {
+        if (p.level() != level) {
             return;
         }
+        Island held = registry.islandOf(p.getUUID());
+        if (held != null) {
+            int[] c = registry.grid().cellOf(p.getX(), p.getZ());
+            if (c[0] == 0 && c[1] == 0 && !IslandRegistry.isService(held)) {
+                BlockPos at = stand(held);
+                p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
+                synchronized (snappedHome) {
+                    snappedHome.add(p.getUUID());
+                }
+                LOGGER.info("{} logged out on the arrival island; put onto his own (cell {}, {}) before his client "
+                        + "was told where he is", p.getScoreboardName(), held.cellX(), held.cellZ());
+            }
+            return;
+        }
+        boolean rested = registry.everRetired(p.getUUID());
         if (waitForPack && !packReady()) {
             return;
         }
@@ -335,9 +357,20 @@ public final class IslandService implements Bases {
         BlockPos at = stand(island);
         com.moddingfromamod.compat.Respawn.set(p, Level.OVERWORLD, at, 0f, true, false);
         p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
-        LOGGER.info("{} gets island #{} at {} (cell {}, {}), placed and put onto before his client was told where he is",
-                p.getScoreboardName(), registry.childCount(), origin(island), island.cellX(), island.cellZ());
+        if (rested) {
+            synchronized (greetRested) {
+                greetRested.add(p.getUUID());
+            }
+        }
+        LOGGER.info("{} gets {}island #{} at {} (cell {}, {}), placed and put onto before his client was told where he is",
+                p.getScoreboardName(), rested ? "a fresh (his last rested) " : "", registry.childCount(),
+                origin(island), island.cellX(), island.cellZ());
     }
+
+    /** Rested children given a fresh island before login, to be told why at login ({@link #arrive}). */
+    private final Set<UUID> greetRested = new HashSet<>();
+    /** Children moved off the arrival island before login, whose home spot is made safe at login. */
+    private final Set<UUID> snappedHome = new HashSet<>();
 
     /** {@link #arrive}; {@code sayRested} false for a fresh start he asked for (#2179), which has its own words. */
     private Island arrive(ServerPlayer p, boolean sayRested) {
@@ -346,9 +379,28 @@ public final class IslandService implements Bases {
         }
         long now = System.currentTimeMillis();
         boolean rested = sayRested && registry.islandOf(p.getUUID()) == null && registry.everRetired(p.getUUID());
+        boolean greet;
+        synchronized (greetRested) {
+            greet = greetRested.remove(p.getUUID());      // his fresh island was given before login
+        }
+        boolean snapped;
+        synchronized (snappedHome) {
+            snapped = snappedHome.remove(p.getUUID());
+        }
         IslandRegistry.Claim claim = registry.claim(p.getUUID(), now);
         Island island = claim.island();
         registry.seen(p.getUUID(), now);                 // #1785 step 7: the reclaim's clock
+        if (greet && sayRested) {
+            p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                    IslandReclaim.welcomeBack(reclaimDays())).withStyle(net.minecraft.ChatFormatting.AQUA));
+        }
+        if (snapped && !claim.isNew()) {
+            // put on his home spot before login, without reading it; now it is loaded, make it safe (a few
+            // blocks at most, so no second "Loading terrain")
+            store.save(registry);
+            moveHome(p, island);
+            return island;
+        }
         if (rested && claim.isNew()) {
             p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                     IslandReclaim.welcomeBack(reclaimDays())).withStyle(net.minecraft.ChatFormatting.AQUA));
