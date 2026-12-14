@@ -58,7 +58,26 @@ public final class IslandWait {
     /** An island is escalated only after it has waited this long (5 s): a quiet server never pays it. */
     public static final int ESCALATE_AFTER_TICKS = 100;
 
+    /**
+     * The warm cells' ticket radius: 1, so a warm chunk sits at loading level 32, where Minecraft counts it SENDABLE
+     * ({@code ChunkHolder.getChunkToSend} is the block-ticking future). A LOADING-only ticket simulates nothing: what
+     * ticks is chosen by the simulation tickets. At 33 (radius 0, the first warm cells) a chunk was loaded but not yet
+     * sendable, and only the island's own few chunks were warm, so a child placed at login still waited for the ~330
+     * chunks of his view: 15 s with not one chunk sent, then 5.5 a second (measured live 2026-12-14, 23 s in all).
+     */
+    public static final int WARM_TICKET_DISTANCE = 1;
+
     private IslandWait() {
+    }
+
+    /**
+     * The chunks to keep warm for an island arrival centred on chunk {@code (cx, cz)}: every chunk his client will be
+     * sent, the square of the server's {@code viewDistance} round it (a client's view is a circle inside it). Returns
+     * {@code {minChunkX, minChunkZ, maxChunkX, maxChunkZ}}, inclusive; a view distance under 2 still warms 2.
+     */
+    public static int[] warmSpan(int cx, int cz, int viewDistance) {
+        int r = Math.max(2, viewDistance);
+        return new int[]{cx - r, cz - r, cx + r, cz + r};
     }
 
     /**

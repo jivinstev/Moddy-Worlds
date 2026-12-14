@@ -66,8 +66,9 @@ public final class IslandService implements Bases {
             new net.minecraft.server.level.TicketType(IslandWait.TICKET_LIFESPAN_TICKS, false,
                     net.minecraft.server.level.TicketType.TicketUse.LOADING_AND_SIMULATION);
     /**
-     * Arriving straight onto his island: the next {@link #WARM_CELLS} unclaimed cells keep their island's
-     * chunks loaded (LOADING only: nothing in them ticks), renewed every {@link #WARM_EVERY_TICKS}. Then a new
+     * Arriving straight onto his island: the next {@link #WARM_CELLS} unclaimed cells keep every chunk of the
+     * arrival's VIEW loaded and sendable ({@link IslandWait#warmSpan}, {@link IslandWait#WARM_TICKET_DISTANCE};
+     * LOADING only: nothing in them ticks), renewed every {@link #WARM_EVERY_TICKS}. Then a new
      * child's island is placed and he is moved onto it in his LOGIN tick, before any chunk is sent, so his
      * client loads one place once. Without it he loaded the arrival island, then (a few ticks later, once his
      * island stood) his island 1,000+ blocks away: two "Loading terrain" screens, measured live 2026-12-14.
@@ -292,6 +293,50 @@ public final class IslandService implements Bases {
      */
     public Island arrive(ServerPlayer p) {
         return arrive(p, true);
+    }
+
+    /**
+     * The core's {@code WorldModule.beforeFirstPosition}: a NEW child whose island cell is warm (its chunks loaded, the
+     * pack run) is given that island, it is placed, and he is put on it inside {@code placeNewPlayer}, before his
+     * client is told where he is. So his client loads his island once. Moved later, in his login tick, his client was
+     * first told the spawn and then a place 1,000+ blocks away: a second "Loading terrain" (live 2026-12-14). Anyone
+     * else (a returning child, one coming back after a rest, a cell not warm yet) is left to {@link #arrive} at login,
+     * as before. He has no connection here: nothing is said to him and no chunk is loaded.
+     */
+    public void beforeFirstPosition(ServerPlayer p) {
+        if (!PlayerKind.isChild(p.getUUID())) {
+            return;
+        }
+        ServerLevel level = server.overworld();
+        if (p.level() != level || registry.islandOf(p.getUUID()) != null || registry.everRetired(p.getUUID())) {
+            return;
+        }
+        if (waitForPack && !packReady()) {
+            return;
+        }
+        List<int[]> next = registry.upcoming(1);
+        if (next.isEmpty()) {
+            return;
+        }
+        IslandGrid g = registry.grid();
+        int[] c = next.get(0);
+        if (!chunksReady(level, new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L))) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        IslandRegistry.Claim claim = registry.claim(p.getUUID(), now);   // the cell just asked about: claim is upcoming(1)
+        Island island = claim.island();
+        registry.seen(p.getUUID(), now);
+        store.save(registry);
+        if (!chunksReady(level, island)) {
+            return;                         // never expected (claim takes upcoming(1)); arrive() at login waits for it
+        }
+        place(level, island, 0);
+        BlockPos at = stand(island);
+        com.moddingfromamod.compat.Respawn.set(p, Level.OVERWORLD, at, 0f, true, false);
+        p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
+        LOGGER.info("{} gets island #{} at {} (cell {}, {}), placed and put onto before his client was told where he is",
+                p.getScoreboardName(), registry.childCount(), origin(island), island.cellX(), island.cellZ());
     }
 
     /** {@link #arrive}; {@code sayRested} false for a fresh start he asked for (#2179), which has its own words. */
@@ -566,16 +611,51 @@ public final class IslandService implements Bases {
         }
         ServerLevel level = server.overworld();
         IslandGrid g = registry.grid();
+        int view = warmView();
         for (int[] c : registry.upcoming(WARM_CELLS)) {
             Island next = new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L);
-            int[] span = span(level, next);
+            BlockPos at = stand(next);
+            int[] span = IslandWait.warmSpan(at.getX() >> 4, at.getZ() >> 4, view);
             for (int cx = span[0]; cx <= span[2]; cx++) {
                 for (int cz = span[1]; cz <= span[3]; cz++) {
                     level.getChunkSource().addTicketWithRadius(WARM_TICKET,
-                            new net.minecraft.world.level.ChunkPos(cx, cz), IslandWait.TICKET_DISTANCE);
+                            new net.minecraft.world.level.ChunkPos(cx, cz), IslandWait.WARM_TICKET_DISTANCE);
                 }
             }
         }
+    }
+
+    /** The view to warm: the server's, or a GameTest's smaller one ({@link #warmViewForTest}). */
+    private int warmView() {
+        int v = warmViewOverride;
+        return v > 0 ? v : server.getPlayerList().getViewDistance();
+    }
+
+    private volatile int warmViewOverride;
+
+    /** For a GameTest: warm a view of {@code chunks} (0 = the server's), so a test world generates a few, not ~2,000. */
+    void warmViewForTest(int chunks) {
+        warmViewOverride = chunks;
+    }
+
+    /** For a GameTest: is every chunk of the next arrival's view SENDABLE now (the warm cells' whole point)? */
+    boolean nextArrivalViewSendable() {
+        ServerLevel level = server.overworld();
+        IslandGrid g = registry.grid();
+        for (int[] c : registry.upcoming(1)) {
+            Island next = new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L);
+            BlockPos at = stand(next);
+            int[] span = IslandWait.warmSpan(at.getX() >> 4, at.getZ() >> 4, warmView());
+            for (int cx = span[0]; cx <= span[2]; cx++) {
+                for (int cz = span[1]; cz <= span[3]; cz++) {
+                    if (level.getChunkSource().chunkMap.getChunkToSend(
+                            net.minecraft.world.level.ChunkPos.asLong(cx, cz)) == null) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     /** For a GameTest: warm the next cells now rather than at the next {@link #WARM_EVERY_TICKS}. */
