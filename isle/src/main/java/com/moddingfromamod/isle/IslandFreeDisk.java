@@ -24,7 +24,8 @@ import java.util.List;
 
 /**
  * <b>Gives a rested or erased island's terrain back to the disk</b> ({@link IslandFree} decides). It runs when the
- * server STOPS, which an Isle house does every time it sleeps: the plan is made while the world is still up
+ * server process STOPS (a restart for an update, say; a host that only pauses the machine never stops it, so the
+ * work waits for the next real stop, which the 30-day rule leaves plenty of room for): the plan is made while the world is still up
  * ({@link #plan}, at {@code ServerStoppingEvent}: the islands, the cells ahead, the world's regions), and the files
  * are read and deleted once every level is closed ({@link #run}, at {@code ServerStoppedEvent}), so no region file is
  * open while it goes. A crash skips it; the next clean stop does it. Only the overworld's {@code region/},
