@@ -129,6 +129,24 @@ class TheForbiddenList(unittest.TestCase):
     def tearDown(self):
         self.fx.tmp.cleanup()
 
+    def test_names_from_the_environment_are_whole_word_rules_and_never_echoed(self):
+        import os
+        old = os.environ.get("FORBIDDEN_NAMES")
+        os.environ["FORBIDDEN_NAMES"] = "Zorbax, " + ROBIN + "\n"
+        try:
+            f = LS["Forbidden"]()
+            self.assertEqual(LS["env_names"](f), 2)
+            hit = self.fx.file("a.md", "made for " + ROBIN.lower() + "'s birthday")
+            miss = self.fx.file("b.md", ROBIN + "son and zorbaxes")
+            found = LS["scan"]([hit, miss], f, root=self.fx.root)
+            self.assertEqual([(r, c) for r, _n, c, _w in found], [("a.md", "name")])
+            self.assertNotIn(ROBIN.lower(), " ".join(w for *_x, w in found).lower())
+        finally:
+            if old is None:
+                os.environ.pop("FORBIDDEN_NAMES", None)
+            else:
+                os.environ["FORBIDDEN_NAMES"] = old
+
     def test_a_term_matches_whole_words_case_insensitively(self):
         lst = "[names]\n" + ROBIN + "\n"
         hit = self.fx.file("a.java", 'new Player("' + ROBIN.upper() + '");')
