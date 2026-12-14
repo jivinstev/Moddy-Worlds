@@ -25,6 +25,8 @@ effect give @s minecraft:strength 1500 3 true
 @step a sword from the Apprentice, made in the prep room
 moddy apprentice a fire sword
 @expect screen Container within 10s
+# a page is drawn again once its tiles are judged; a click on the first drawing is lost (core)
+@wait 10t
 @click slot 0
 @expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
 @repeat 60 until execute if items entity @s hotbar.2 *
@@ -39,8 +41,12 @@ teleport @s 0.5 64 14.5 180 12
 @wait 1s
 moddy apprentice a stone well
 @expect screen Container within 10s
+# a page is drawn again once its tiles are judged; a click on the first drawing is lost (core)
+@wait 10t
 @click slot 0
-@expect chat /is ready/ within 90s
+# the well's own line: "/is ready/" alone also matched the sword's "Your Fire Sword is ready!", said a moment into
+# this step, and a click lost on the page's first drawing then went unnoticed (a full run, 2026-12-14)
+@expect chat well is ready within 90s
 @repeat 120 until execute unless blocks -4 64 -4 4 67 13 -4 200 -4 all
 @wait 5t
 @end-repeat
