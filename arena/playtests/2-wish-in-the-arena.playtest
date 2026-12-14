@@ -33,7 +33,9 @@ moddy apprentice a cozy house
 @step he presses the top tile and it lands
 @click slot 0
 @expect chat /is ready/ within 90s
-@wait 3s
+@repeat 120 until execute unless blocks -15 64 -15 15 67 8 -15 200 -15 all
+@wait 5t
+@end-repeat
 # the arena ahead of him is no longer empty air (compared with the empty sky at y 200): the house stands in it
 @assert execute unless blocks -15 64 -15 15 67 8 -15 200 -15 all
 @aim look 180 25

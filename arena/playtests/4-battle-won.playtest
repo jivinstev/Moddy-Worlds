@@ -27,7 +27,9 @@ moddy apprentice a fire sword
 @expect screen Container within 10s
 @click slot 0
 @expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
-@wait 2s
+@repeat 60 until execute if items entity @s hotbar.2 *
+@wait 5t
+@end-repeat
 @assert execute if items entity @s hotbar.2 *
 
 @step a stone well in the arena, made standing in the arena
@@ -39,7 +41,9 @@ moddy apprentice a stone well
 @expect screen Container within 10s
 @click slot 0
 @expect chat /is ready/ within 90s
-@wait 3s
+@repeat 120 until execute unless blocks -4 64 -4 4 67 13 -4 200 -4 all
+@wait 5t
+@end-repeat
 @assert execute unless blocks -4 64 -4 4 67 13 -4 200 -4 all
 @shot well-in-the-arena
 teleport @s 0.5 64 21.5 180 0
@@ -76,15 +80,10 @@ teleport @s 0.5 64 21.5 180 0
 @wait 5t
 @end-repeat
 @wait 3s
-# a monster can fall between the loop's check and an aim at it (a dying mob is not aimed at): `if-present` lets that
-# aim pass, and the next run's check sees it gone
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
-@aim entity {it} if-present
-@key key.forward hold 6t
-@aim entity {it} if-present
-@key key.mouse.left
-@wait 12t
-@end-repeat
+# the carrier's @fight beats every monster of the wave with what is in his hand (the sword): nearest first, walking
+# up to reach, swinging at full charge, a jump and a step aside when walking makes no headway. A wave of six took more
+# than a hand-written loop's budget on 26.3 (#129); @fight's budget is the time the whole wave may take
+@fight @e[tag=moddyarena_wave] within 60s
 @expect chat Wave 1 cleared within 10s
 
 @step wave 2: more husks
@@ -99,13 +98,7 @@ teleport @s 0.5 64 21.5 180 0
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
-@aim entity {it} if-present
-@key key.forward hold 6t
-@aim entity {it} if-present
-@key key.mouse.left
-@wait 12t
-@end-repeat
+@fight @e[tag=moddyarena_wave] within 60s
 @expect chat Wave 2 cleared within 10s
 
 @step wave 3: husks and pillagers
@@ -121,13 +114,7 @@ teleport @s 0.5 64 21.5 180 0
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
-@aim entity {it} if-present
-@key key.forward hold 6t
-@aim entity {it} if-present
-@key key.mouse.left
-@wait 12t
-@end-repeat
+@fight @e[tag=moddyarena_wave] within 90s
 @expect chat Wave 3 cleared within 10s
 
 @step wave 4: husks, pillagers, a witch and a vindicator
@@ -146,13 +133,7 @@ teleport @s 0.5 64 21.5 180 0
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 60 until execute unless entity {it}
-@aim entity {it} if-present
-@key key.forward hold 6t
-@aim entity {it} if-present
-@key key.mouse.left
-@wait 12t
-@end-repeat
+@fight @e[tag=moddyarena_wave] within 120s
 @expect chat Wave 4 cleared within 10s
 
 @step the last wave: a boss, Rumble the Ravager, and its escort; and the win
@@ -169,20 +150,16 @@ teleport @s 0.5 64 21.5 180 0
 @wait 5t
 @end-repeat
 @wait 3s
-@repeat each @e[tag=moddyarena_wave] max 150 until execute unless entity {it}
-@aim entity {it} if-present
-@key key.forward hold 6t
-@aim entity {it} if-present
-@key key.mouse.left
-@wait 12t
-@end-repeat
+@fight @e[tag=moddyarena_wave] within 180s
 @expect title You won within 10s
 @expect chat You won the battle within 5s
 @shot won
 
 @step the arena is tidied
 @expect chat The arena is tidy again within 15s
-@wait 1s
+@repeat 60 until execute unless entity @e[type=!minecraft:player,tag=!moddyarena_panel,tag=!moddyarena_champions,x=-17,y=60,z=-17,dx=34,dy=40,dz=34]
+@wait 5t
+@end-repeat
 @assert execute unless entity @e[type=!minecraft:player,tag=!moddyarena_panel,tag=!moddyarena_champions,x=-17,y=60,z=-17,dx=34,dy=40,dz=34]
 # the arena's inside is empty air again (compared with the empty sky at y 200), the well gone
 @assert execute if blocks -15 64 -15 15 67 15 -15 200 -15 all
