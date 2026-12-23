@@ -701,7 +701,7 @@ public final class IslandService implements Bases {
             for (int cx = span[0]; cx <= span[2]; cx++) {
                 for (int cz = span[1]; cz <= span[3]; cz++) {
                     if (level.getChunkSource().chunkMap.getChunkToSend(
-                            net.minecraft.world.level.ChunkPos.asLong(cx, cz)) == null) {
+                            net.minecraft.world.level.ChunkPos.pack(cx, cz)) == null) {
                         return false;
                     }
                 }
