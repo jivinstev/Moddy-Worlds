@@ -218,10 +218,13 @@ public final class IslandPregen {
             public int playerChunksWaiting() {
                 int n = 0;
                 for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-                    var source = p.level().getChunkSource();
+                    var map = ((net.minecraft.server.level.ServerLevel) p.level()).getChunkSource().chunkMap;
                     int[] count = {0};
+                    // Not yet SENDABLE, not merely not loaded: a loaded chunk is sent only once it is at the
+                    // block-ticking level, and the client waits for that (live 2026-12-14: 15 s of a child's view
+                    // loaded but unsent while pre-generation, seeing nothing "unloaded", kept on).
                     p.getChunkTrackingView().forEach(pos -> {
-                        if (source.getChunkNow(pos.x(), pos.z()) == null) {
+                        if (map.getChunkToSend(pos.pack()) == null) {
                             count[0]++;
                         }
                     });
@@ -319,6 +322,12 @@ public final class IslandPregen {
             if (shed > 0) {
                 LOGGER.info("[pregen] someone is on or joining: back to the gentle rate, let go of {} chunk(s) in flight",
                         shed);
+            }
+        }
+        if (waiting > 0 || arrivals) {
+            int shed = plan.shed(PregenThrottle.keep(alone, waiting, arrivals), world);
+            if (shed > 0) {
+                LOGGER.info("[pregen] a player's view or an island is filling: let go of {} chunk(s) in flight", shed);
             }
         }
         yieldWhy = PregenThrottle.yieldReason(last, waiting, arrivals);
@@ -438,6 +447,13 @@ public final class IslandPregen {
                 ? java.time.Instant.ofEpochMilli(plan.lastProgressMs()).toString() : null);
         s.addProperty("regionMiB", regionMiB());
         s.addProperty("estMiBPerCell", Math.round(IslandPregenRadius.estimatedMiBPerCell(plan.radius())));
+        // what rested and erased islands have given back to the disk (IslandFreeDisk, at each stop)
+        JsonObject free = IslandFreeDisk.last(server.getWorldPath(LevelResource.ROOT));
+        if (free != null) {
+            s.addProperty("freedAt", free.has("at") ? free.get("at").getAsString() : null);
+            s.addProperty("freedMiB", free.has("totalBytes") ? free.get("totalBytes").getAsLong() / (1024 * 1024) : 0L);
+            s.addProperty("freedRegions", free.has("totalRegions") ? free.get("totalRegions").getAsLong() : 0L);
+        }
         return s;
     }
 
