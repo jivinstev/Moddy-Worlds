@@ -43,7 +43,9 @@ moddy apprentice a stone well
 @shot prep-room-apprentice-page
 @click slot 0
 @expect chat /is ready/ within 90s
-@wait 3s
+@repeat 120 until execute unless blocks -4 64 -4 4 67 13 -4 200 -4 all
+@wait 5t
+@end-repeat
 # the arena ahead of him is no longer empty air (compared with the empty sky at y 200): the well stands in it
 @assert execute unless blocks -4 64 -4 4 67 13 -4 200 -4 all
 @shot made-in-the-arena
@@ -59,7 +61,9 @@ moddy apprentice a fire sword
 @expect screen Container within 10s
 @click slot 0
 @expect chat /Fire Sword( [0-9]+)? is in your Wish Bag now/ within 60s
-@wait 3s
+@repeat 60 until execute if items entity @s hotbar.2 *
+@wait 5t
+@end-repeat
 @assert execute if items entity @s hotbar.2 *
 teleport @s 0.5 64 21.5 180 0
 @wait 1s
@@ -151,7 +155,9 @@ moddy wishes
 @assert execute if items entity @s weapon.mainhand minecraft:paper
 @key key.use
 @expect chat /Fire Sword( [0-9]+)? is in slot 3/ within 60s
-@wait 1s
+@repeat 60 until execute if items entity @s hotbar.2 *
+@wait 5t
+@end-repeat
 @assert execute if items entity @s hotbar.2 *
 @shot fired-from-the-hotbar
 

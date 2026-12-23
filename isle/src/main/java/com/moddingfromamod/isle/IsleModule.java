@@ -64,6 +64,18 @@ public final class IsleModule implements WorldModule {
         }
     }
 
+    /**
+     * The core's {@code WorldModule.beforeFirstPosition} (no {@code @Override}, so this also builds against a core
+     * that has not got it yet, where it is simply never called): a new child is put on his island before his client is
+     * told where he is ({@link IslandService#beforeFirstPosition}).
+     */
+    public void beforeFirstPosition(ServerPlayer player) {
+        IslandService s = service;
+        if (s != null) {
+            s.beforeFirstPosition(player);
+        }
+    }
+
     /** #1785 step 7: a leave counts as "seen" for the reclaim of an idle Crafter's island. */
     @Override
     public void onLogout(ServerPlayer player) {

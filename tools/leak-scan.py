@@ -12,6 +12,8 @@ loaded on top of the built-in ones.
     python3 tools/leak-scan.py --show                # print what matched (default: masked)
     python3 tools/leak-scan.py PATH...               # scan just these files
     python3 tools/leak-scan.py --dir DIR             # every file under DIR
+    python3 tools/leak-scan.py --staged              # what the index adds (the pre-commit hook)
+    python3 tools/leak-scan.py --message FILE        # a commit message (the commit-msg hook)
     python3 tools/leak-scan.py --commits REV...      # what these commits ADD: added lines, file names and messages
                                                      # (git rev-list REV..., e.g. TIP --not --remotes);
                                                      # the pre-push hook (tools/git-hooks/)
@@ -101,6 +103,10 @@ class Rule:
         self.category, self.kind, self.pattern, self.label, self.check = category, kind, pattern, label, check
 
 
+#: What labels a NeoForge version, whose 26.x numbers have four parts (the Minecraft version, then a build): the number after it is a version.
+_VERSION_LABEL = re.compile(r"(?:neo_?version\s*[=:]\s*|neoforge[ -:@]\s*v?)$", re.I)
+
+
 def _routable_ipv4(m):
     """A real address someone could reach: not loopback, private, link-local, documentation or a
     version number that happens to have four parts (those are skipped by the lookarounds)."""
@@ -108,6 +114,8 @@ def _routable_ipv4(m):
         ip = ipaddress.IPv4Address(m.group(0))
     except ValueError:
         return False
+    if _VERSION_LABEL.search(m.string[max(0, m.start() - 40):m.start()]):
+        return False                    # NeoForge numbers 26.x by four parts: neo_version=26.1.2.130
     doc = any(ip in ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24",
                                                       "100.64.0.0/10"))   # + carrier-grade NAT
     if str(ip) in ("1.2.3.4", "4.3.2.1", "8.8.8.8", "1.1.1.1"):          # the placeholders everyone types
@@ -269,6 +277,21 @@ def find_forbidden_list(explicit):
     return None
 
 
+#: Names kept out of every public repository, the list itself included: they live in the environment (our cloud
+#: environment's variables, or your shell), never in a file a commit could carry. Comma- or newline-separated, each
+#: matched as a whole word in any case. A finding names the entry by number, never the name.
+NAMES_VAR = "FORBIDDEN_NAMES"
+
+
+def env_names(forbidden):
+    """Add $FORBIDDEN_NAMES to FORBIDDEN as whole-word rules; returns how many."""
+    names = [n.strip() for n in re.split(r"[,\n]", os.environ.get(NAMES_VAR, "")) if n.strip()]
+    for k, name in enumerate(names, 1):
+        forbidden.rules.append(Rule("name", "re", re.compile(r"(?<![A-Za-z0-9])" + r"\s+".join(re.escape(w) for w in name.split())
+                                                             + r"(?![A-Za-z0-9])", re.I), f"${NAMES_VAR} #{k}"))
+    return len(names)
+
+
 # ── the scan ─────────────────────────────────────────────────────────────────────────────────
 
 def mask(text):
@@ -278,6 +301,9 @@ def mask(text):
 
 #: Licence and notice files credit upstream authors by address; that is attribution, not a leak.
 #: A third-party licence or notice names its authors: an email there is attribution. third_party/ holds only those (#2311).
+#: Upstream text kept verbatim (a bundled component's licence and notices): its authors' names are their credits, so
+#: the $FORBIDDEN_NAMES rules skip it. Our own THIRD_PARTY.md rows are still scanned.
+_UPSTREAM_TEXT = re.compile(r"(^|/)third_party/")
 _ATTRIBUTION = re.compile(r"(^|/)(NOTICE|THIRD_PARTY|LICEN[CS]E|AUTHORS|CREDITS)[^/]*$|\.NOTICE\.txt$|(^|/)third_party/", re.I)
 
 
@@ -310,6 +336,8 @@ def scan(paths, forbidden=None, root=ROOT, show=False):
                 if r.category in excepted:
                     continue
                 if r.category == "email" and r in BUILTIN and _ATTRIBUTION.search(rel):
+                    continue
+                if r.category == "name" and _UPSTREAM_TEXT.search(rel):
                     continue
                 for m in r.pattern.finditer(line):
                     if r.check and not r.check(m):
@@ -361,6 +389,40 @@ def commit_added(repo, sha):
     return out
 
 
+
+def _added_from_diff(diff):
+    added, cur = {}, None
+    for line in diff.decode("utf-8", "replace").splitlines():
+        if line.startswith("+++ "):
+            cur = line[6:] if line.startswith("+++ b/") else None
+            if cur is not None:
+                added.setdefault(cur, [])
+        elif line.startswith("Binary files ") and " and b/" in line:
+            added.setdefault(line.rsplit(" and b/", 1)[1].rsplit(" differ", 1)[0], [])
+        elif cur is not None and line.startswith("+"):
+            added[cur].append(line[1:])
+    return {p: "\n".join(v) + ("\n" if v else "") for p, v in added.items()}
+
+
+def _scan_texts(files, forbidden, show, prefix=""):
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        work = pathlib.Path(tmp)
+        for rel, text in files.items():
+            dst = work / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(text, encoding="utf-8")
+        return [(prefix + rel, n, cat, what) for rel, n, cat, what in scan(sorted(files), forbidden, root=work, show=show)]
+
+
+def scan_staged(forbidden=None, repo=ROOT, show=False):
+    """Findings for what the index ADDS (added lines and new file names), for the pre-commit hook."""
+    diff = _git(repo, "diff", "--cached", "--no-color", "--no-renames", "--no-ext-diff", "--no-textconv", "-U0",
+                "--diff-filter=ACMRT")
+    files = _added_from_diff(diff)
+    return files, _scan_texts(files, forbidden, show)
+
+
 def scan_commits(revs, forbidden=None, repo=ROOT, show=False):
     """Findings for what the commits `git rev-list REVS` ADD, each path prefixed with its short sha. Every commit is
     scanned on its own, so a leak added and then deleted again is still found: the history would carry it."""
@@ -388,6 +450,9 @@ def main(argv=None):
     ap.add_argument("--forbidden", help="the private forbidden list (see the format above)")
     ap.add_argument("--show", action="store_true", help="print what matched (never a phrase)")
     ap.add_argument("--summary", action="store_true", help="counts by category and file only")
+    ap.add_argument("--staged", action="store_true", help="what the index adds (the pre-commit hook)")
+    ap.add_argument("--message", metavar="FILE",
+                    help="a commit message file (the commit-msg hook): scanned as COMMIT_MESSAGE")
     ap.add_argument("--dir", help="scan every file under this directory (a materialised public tree)")
     ap.add_argument("--commits", action="store_true",
                     help="the positional arguments are `git rev-list` arguments: scan what those commits add")
@@ -397,6 +462,7 @@ def main(argv=None):
     try:
         listed = find_forbidden_list(args.forbidden)
         forbidden = Forbidden.load(listed) if listed else Forbidden()
+        named = env_names(forbidden)
         if REPO_RULES.exists():
             forbidden.merge(Forbidden.load(REPO_RULES))
     except FileNotFoundError as e:
@@ -407,7 +473,19 @@ def main(argv=None):
         print(f"leak-scan: {e}", file=sys.stderr)
         return 2
 
-    if args.commits:
+    if args.message:
+        text = pathlib.Path(args.message).read_text(encoding="utf-8", errors="replace")
+        text = text.split("\n# ------------------------ >8 ------------------------", 1)[0]   # commit -v's diff
+        text = "\n".join(l for l in text.splitlines() if not l.startswith("#")) + "\n"
+        files = {"COMMIT_MESSAGE": text}
+        findings = _scan_texts(files, forbidden, args.show)
+    elif args.staged:
+        try:
+            files, findings = scan_staged(forbidden, repo=args.repo, show=args.show)
+        except subprocess.CalledProcessError as e:
+            print(f"leak-scan: git failed: {e.stderr.decode(errors='replace').strip()}", file=sys.stderr)
+            return 2
+    elif args.commits:
         if not args.paths:
             print("leak-scan: --commits needs rev-list arguments, e.g. -- TIP --not --remotes", file=sys.stderr)
             return 2
@@ -431,6 +509,8 @@ def main(argv=None):
     where = ("built-in rules + tools/leak-rules.txt" if not listed else
              f"built-in rules + tools/leak-rules.txt + the forbidden list ({len(forbidden.rules)} terms, "
              f"{len(forbidden.phrases)} phrases, {len(forbidden.paths)} paths in all)")
+    if named:
+        where += f", {named} name(s) from ${NAMES_VAR}"
     if args.summary:
         by = {}
         for rel, _n, cat, _w in findings:
