@@ -8,6 +8,9 @@
 #                    Then tools/licence-scan.py: no third-party code or text under a licence off the allow-list, in the
 #                    tree or any commit, and every foreign copyright registered in THIRD_PARTY.md (CONTRIBUTING.md).
 #
+#   playtest-lint    MMVU's tools/playtest-lint.py over every playtest (arena/playtests, isle/playtests, playtests/):
+#                    the carrier's grammar, checked without Minecraft (#129)
+#
 #   worlds           which worlds the change touches (tools/changed-worlds.py: a world's own folder builds that world;
 #                    shared/, tools/, .github/ or the Gradle wrapper build them all; a manual run builds them all)
 #   world            for each of them: its Gradle `build` -- the core core.lock pins (shared/level.gradle downloads it
@@ -82,6 +85,24 @@ jobs:
         run: |
           python3 tools/licence-scan.py --tree
           python3 tools/licence-scan.py --range -- HEAD
+
+  playtest-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # MMVU as tools/play.sh and tools/cloud-setup.sh take it: its default branch, the grammar the carrier that runs the
+      # playtests reads. The lint needs no Minecraft (standard library only).
+      - name: Fetch MMVU (the playtest carrier's linter)
+        run: |
+          for i in 1 2 3; do
+            git clone -q --depth 1 https://github.com/jivinstev/mc-mod-version-upgrade "$RUNNER_TEMP/mmvu" && break
+            rm -rf "$RUNNER_TEMP/mmvu"; sleep $((i * 10))
+          done
+          [ -f "$RUNNER_TEMP/mmvu/tools/playtest-lint.py" ]
+          echo "MMVU at $(git -C "$RUNNER_TEMP/mmvu" rev-parse HEAD)"
+      - name: Lint every playtest (arena, isle, and the worlds-together ones)
+        run: python3 "$RUNNER_TEMP/mmvu/tools/playtest-lint.py" arena/playtests/*.playtest isle/playtests/*.playtest playtests/*.playtest
 
   worlds:
     runs-on: ubuntu-latest

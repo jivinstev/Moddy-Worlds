@@ -61,7 +61,9 @@ moddy wishes
 @expect chat /It's here/ within 300s
 # the wish's last words: until they are said, the next wish waits for this one to settle
 @expect chat /wishes left/ within 60s
-@wait 3s
+@repeat 60 until execute if items entity @s container.* minecraft:oak_planks
+@wait 5t
+@end-repeat
 @assert execute if items entity @s container.* minecraft:oak_planks
 moddy wishes
 @expect chat Your wishes: 8/10 within 10s
@@ -110,7 +112,9 @@ wish two cows
 @expect chat /It's here/ within 300s
 # the wish's last words: until they are said, the next wish waits for this one to settle
 @expect chat /wishes left/ within 60s
-@wait 3s
+@repeat 60 until execute if entity @e[type=minecraft:cow,distance=..24]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:cow,distance=..24]
 moddy wishes
 @expect chat Your wishes: 6/10 within 10s
