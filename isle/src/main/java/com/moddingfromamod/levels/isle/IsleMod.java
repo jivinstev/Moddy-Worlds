@@ -34,6 +34,24 @@ public final class IsleMod {
                 ModList.get().getModContainerById(ModdingFromAModMod.MODID)
                         .map(c -> c.getModInfo().getVersion().toString()).orElse("MISSING"));
         LevelPacks.register(modBus, IsleWorld.LEVEL);
+        // a rested or erased island's terrain goes back to the disk when the server stops — planned
+        // while the world is up, done once every region file is closed (IslandFreeDisk)
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> {
+                    try {
+                        com.moddingfromamod.isle.IslandFreeDisk.plan(e.getServer());
+                    } catch (RuntimeException ex) {
+                        LOG.warn("[free] could not plan: {}", ex.toString());
+                    }
+                });
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> {
+                    try {
+                        com.moddingfromamod.isle.IslandFreeDisk.runPending(System.currentTimeMillis());
+                    } catch (RuntimeException ex) {
+                        LOG.warn("[free] could not run: {}", ex.toString());
+                    }
+                });
         if (FMLEnvironment.dist.isClient()) {
             LevelWorldType.register(IsleWorld.LEVEL);
         }
