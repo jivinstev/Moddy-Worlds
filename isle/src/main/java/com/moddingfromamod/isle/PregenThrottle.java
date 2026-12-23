@@ -8,8 +8,8 @@ package com.moddingfromamod.isle;
  * <ul>
  *   <li>a tick already over {@link #BUDGET_MS} — the main thread is where a FULL chunk is finished and
  *       where a slow tick is felt, so nothing new is asked for into a tick that has no room;</li>
- *   <li>any player (a child or the camera) with chunks of his view not yet loaded — his chunks always
- *       come first;</li>
+ *   <li>any player (a child or the camera) with chunks of his view not yet SENDABLE — his chunks always
+ *       come first, and what pre-generation has in flight is let go ({@link #keep(boolean, int, boolean)});</li>
  *   <li>any island arrival still waiting ({@link IslandService}): its own chunks are the ones that matter.</li>
  * </ul>
  * Otherwise it keeps at most {@link #MAX_IN_FLIGHT} chunks asked for at once, adding at most
@@ -66,6 +66,18 @@ public final class PregenThrottle {
         int cap = alone ? FAST_MAX_IN_FLIGHT : MAX_IN_FLIGHT;
         int perTick = alone ? FAST_MAX_NEW_PER_TICK : MAX_NEW_PER_TICK;
         return Math.max(0, Math.min(perTick, cap - inFlight));
+    }
+
+    /**
+     * How many in-flight chunks may stay asked for while a player's view or an island arrival is filling: NONE, so his
+     * chunks never queue behind ours (live 2026-12-14: pre-generation ran at 5.2 chunks a second beside a child's
+     * view filling at 5.5). Otherwise {@link #keep(boolean)}.
+     */
+    public static int keep(boolean alone, int playerChunksWaiting, boolean arrivalsWaiting) {
+        if (playerChunksWaiting > 0 || arrivalsWaiting) {
+            return 0;
+        }
+        return keep(alone);
     }
 
     /** How many in-flight chunks may stay asked for: all of them alone, else at most the gentle limit. */

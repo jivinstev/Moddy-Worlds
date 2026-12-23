@@ -31,6 +31,6 @@ if [ -n "$have" ] && [ "$have" != "$want" ]; then
     echo "git-hooks: core.hooksPath is already '$have' in $top; left alone. Point it at $want by hand." >&2
     exit 1
 fi
-chmod +x "$top/$want/pre-commit" "$top/$want/pre-push"
+chmod +x "$top/$want/pre-commit" "$top/$want/pre-push" "$top/$want/commit-msg"
 git -C "$top" config core.hooksPath "$want"
-echo "git-hooks: secret, leak and licence checks on in $top (pre-commit + pre-push)$(git -C "$top" config --get moddy.forbidden >/dev/null && echo ', with a forbidden list')"
+echo "git-hooks: secret, leak and licence checks on in $top (pre-commit, commit-msg + pre-push)$(git -C "$top" config --get moddy.forbidden >/dev/null && echo ', with a forbidden list')"
