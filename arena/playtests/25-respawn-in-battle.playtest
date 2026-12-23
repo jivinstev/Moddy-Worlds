@@ -45,7 +45,9 @@ kill @s
 @wait 2s
 kill @s
 @expect chat no lives left within 10s
-@wait 1s
+@repeat 60 until execute if entity @s[x=-4,y=63,z=17,dx=8,dy=3,dz=8]
+@wait 5t
+@end-repeat
 @assert execute if entity @s[x=-4,y=63,z=17,dx=8,dy=3,dz=8]
 @expect chat The arena is tidy again within 30s
 

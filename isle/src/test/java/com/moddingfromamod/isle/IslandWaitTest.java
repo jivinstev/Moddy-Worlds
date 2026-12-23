@@ -65,4 +65,12 @@ class IslandWaitTest {
                 "a quiet server, whose island comes in a second or two, never pays for it");
         assertTrue(IslandWait.PLACEMENTS_PER_TICK >= 1, "a budget of nothing places nothing");
     }
+
+    /** The warm square is the arrival's whole view, round his island; never smaller than 2. */
+    @Test
+    void warmSpanIsTheArrivalsWholeView() {
+        assertArrayEquals(new int[]{54, 54, 74, 74}, IslandWait.warmSpan(64, 64, 10), "view 10: 21 x 21 chunks");
+        assertArrayEquals(new int[]{-2, -3, 2, 1}, IslandWait.warmSpan(0, -1, 0), "a tiny view still warms 2");
+        assertEquals(1, IslandWait.WARM_TICKET_DISTANCE, "level 32: sendable; 0 (level 33) is loaded but never sent");
+    }
 }

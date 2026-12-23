@@ -194,7 +194,9 @@ kill @e[tag=moddyarena_wave]
 kill @e[tag=moddyarena_wave]
 @expect chat Your run: Won all 5 in within 10s
 @expect chat The arena is tidy again within 20s
-@wait 2s
+@repeat 60 until execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_result_1,nbt={text:{text:"Won all 5"}}]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_result_1,nbt={text:{text:"Won all 5"}}]
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_name_1,nbt={text:{text:"Tester"}}]
 teleport @s 0.5 64 19.5 0 0
