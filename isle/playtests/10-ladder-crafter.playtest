@@ -62,16 +62,27 @@ moddy apprentice some bone meal
 # SHORTCUT: stands at the middle of his tree corner (walking there is not what the step tests)
 tp @s -1023.5 66 -1020.5 0 0
 @key key.hotbar.9
+# each block is held until it is gone, not for a fixed time: oak by hand takes about 60 ticks, and an aim that settles
+# late or a slow tick left a log standing after one 80-tick hold (#129). Letting go loses the progress, so each try
+# is a whole hold again
+@repeat 3 until execute if block -1025 66 -1020 minecraft:air
 @aim pos -1024.5 66.5 -1019.5
 @key key.attack hold 80t
+@end-repeat
+@repeat 3 until execute if block -1025 67 -1020 minecraft:air
 @aim pos -1024.5 67.5 -1019.5
 @key key.attack hold 80t
+@end-repeat
 # SHORTCUT: stands where the trunk stood (walking there is not what the step tests), to chop the rest looking up
 tp @s -1024.5 66 -1019.5 0 0
+@repeat 3 until execute if block -1025 68 -1020 minecraft:air
 @aim pos -1024.5 68.5 -1019.5
 @key key.attack hold 80t
+@end-repeat
+@repeat 3 until execute if block -1025 69 -1020 minecraft:air
 @aim pos -1024.5 69.5 -1019.5
 @key key.attack hold 80t
+@end-repeat
 @repeat 10 until execute if items entity @s container.* minecraft:oak_log
 @wait 1s
 @end-repeat
@@ -183,16 +194,26 @@ moddy apprentice a water wand
 @assert execute if items entity @s container.* minecraft:lava_bucket
 @assert execute if items entity @s container.* minecraft:ice
 # the guide: a trench of four in the island's top (row z -1024), a hole under its second block
+@repeat 3 until execute if block -1024 65 -1024 minecraft:air
 @aim pos -1023.5 65.5 -1023.5
 @key key.attack hold 30t
+@end-repeat
+@repeat 3 until execute if block -1023 65 -1024 minecraft:air
 @aim pos -1022.5 65.5 -1023.5
 @key key.attack hold 30t
+@end-repeat
+@repeat 3 until execute if block -1022 65 -1024 minecraft:air
 @aim pos -1021.5 65.5 -1023.5
 @key key.attack hold 30t
+@end-repeat
+@repeat 3 until execute if block -1021 65 -1024 minecraft:air
 @aim pos -1020.5 65.5 -1023.5
 @key key.attack hold 30t
+@end-repeat
+@repeat 3 until execute if block -1023 64 -1024 minecraft:air
 @aim pos -1022.5 64.5 -1023.5
 @key key.attack hold 30t
+@end-repeat
 @assert execute if blocks -1024 65 -1024 -1021 65 -1024 -1024 200 -1024 all
 @assert execute if block -1023 64 -1024 minecraft:air
 # water: the ice put down at the trench's end and broken
@@ -206,8 +227,10 @@ moddy apprentice a water wand
 @key key.use
 @wait 5t
 @assert execute if block -1024 65 -1024 minecraft:ice
+@repeat 3 until execute if block -1024 65 -1024 minecraft:water
 @aim pos -1023.5 65.5 -1023.5
 @key key.attack hold 30t
+@end-repeat
 @wait 1s
 @assert execute if block -1024 65 -1024 minecraft:water
 # lava: the bucket poured into the trench's other end
@@ -694,8 +717,10 @@ fill -1022 60 -1024 -1020 60 -1022 minecraft:cobblestone
 tp @s -1020.5 61 -1023.5 0 -90
 @wait 10t
 @key key.hotbar.3
+@repeat 3 until execute if block -1021 63 -1024 minecraft:air
 @aim pos -1020.5 63.5 -1023.5
 @key key.attack hold 30t
+@end-repeat
 @assert execute if block -1021 63 -1024 minecraft:air
 @key key.inventory
 @click slot 44 shift

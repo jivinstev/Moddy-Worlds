@@ -50,7 +50,9 @@ moddy apprentice a cat
 @expect screen Container within 10s
 @click slot 0
 @expect chat /is ready/ within 90s
-@wait 3s
+@repeat 120 until execute if entity @e[tag=wishmob,tag=!moddy_world_wished,type=!minecraft:text_display,type=!minecraft:item_display,type=!minecraft:block_display,x=-16,y=60,z=-16,dx=32,dy=20,dz=32]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[tag=wishmob,tag=!moddy_world_wished,type=!minecraft:text_display,type=!minecraft:item_display,type=!minecraft:block_display,x=-16,y=60,z=-16,dx=32,dy=20,dz=32]
 @shot his-cat
 
@@ -102,7 +104,9 @@ effect give @e[tag=moddyarena_wave] minecraft:weakness 600 255 true
 @expect chat Your Hump is a Tank! It will make the monsters chase it. within 5s
 # and his own cat, by the name the game gives it
 @expect chat /Your (?!Rex |Puff |Hump ).+ is a (Fighter|Healer|Tank)!/ within 5s
-@wait 1s
+@repeat 60 until execute if entity @e[type=minecraft:wolf,tag=moddyarena_fighter]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:wolf,tag=moddyarena_fighter]
 @assert execute if entity @e[type=minecraft:sheep,tag=moddyarena_healer]
 @assert execute if entity @e[type=minecraft:camel,tag=moddyarena_tank]
