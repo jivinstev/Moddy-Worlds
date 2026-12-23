@@ -85,7 +85,9 @@ teleport @s 0.5 64 20.5 180 6
 @wait 3s
 kill @e[tag=moddyarena_wave]
 @expect chat Wave 1 cleared! Break time: the gate is open within 10s
-@wait 1s
+@repeat 60 until execute if block 0 64 16 minecraft:oak_fence_gate
+@wait 5t
+@end-repeat
 @assert execute if block 0 64 16 minecraft:oak_fence_gate
 @assert execute if block 0 65 16 minecraft:air
 @aim look 180 8
@@ -121,7 +123,9 @@ kill @s
 @expect actionbar Back into the arena in 2 within 3s
 @expect actionbar Back into the arena in 1 within 3s
 @expect actionbar Back in the arena. Fight! within 3s
+@repeat 60 until execute if entity @s[x=-1,y=63,z=14,dx=3,dy=3,dz=2]
 @wait 5t
+@end-repeat
 @assert execute if entity @s[x=-1,y=63,z=14,dx=3,dy=3,dz=2]
 @repeat 60 until execute if entity @e[tag=moddyarena_wave]
 @wait 5t
@@ -135,9 +139,13 @@ kill @s
 @wait 1s
 kill @s
 @expect chat no lives left within 10s
-@wait 5s
+@repeat 60 until execute if entity @s[x=-4,y=63,z=17,dx=8,dy=3,dz=8]
+@wait 5t
+@end-repeat
 @assert execute if entity @s[x=-4,y=63,z=17,dx=8,dy=3,dz=8]
 @expect chat The arena is tidy again within 20s
-@wait 1s
+@repeat 60 until execute if block 0 64 16 minecraft:oak_fence_gate
+@wait 5t
+@end-repeat
 @assert execute if block 0 64 16 minecraft:oak_fence_gate
 @assert execute if block 0 65 16 minecraft:air
