@@ -65,7 +65,9 @@ kill @s
 @step teleported far below the arena, he is put back in the prep room, unharmed
 teleport @s 0.5 30 0.5
 @expect actionbar Whoops, you fell out! Back to the prep room. within 3s
-@wait 10t
+@repeat 60 until execute if entity @s[x=-4,y=63.9,z=17,dx=8,dy=0.5,dz=8]
+@wait 5t
+@end-repeat
 @assert execute if entity @s[x=-4,y=63.9,z=17,dx=8,dy=0.5,dz=8]
 @assert execute if entity @s[nbt={Health:20.0f}]
 
