@@ -114,7 +114,9 @@ kill @e[tag=moddyarena_wave]
 kill @e[tag=moddyarena_wave]
 @expect chat You won the battle within 10s
 @expect chat Your run: Won all 5 in within 3s
-@wait 2s
+@repeat 60 until execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_result_1,nbt={text:{text:"Won all 5"}}]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_result_1,nbt={text:{text:"Won all 5"}}]
 @assert execute unless entity @e[type=minecraft:item_display,tag=moddyarena_champions_face_2]
 @assert execute unless entity @e[type=minecraft:text_display,tag=moddyarena_champions_rank_2,nbt={text:{text:"2."}}]
@@ -152,7 +154,9 @@ teleport @s 0.5 64 18.5 180 0
 @aim pos -3.5 66.5 17.1
 @key key.use
 @expect actionbar Difficulty: Easy within 3s
-@wait 1s
+@repeat 60 until execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_settings,nbt={text:{text:"Easy, 5 waves"}}]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_settings,nbt={text:{text:"Easy, 5 waves"}}]
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_none,nbt={text:{text:"No champions here yet. Be the first!"}}]
 @assert execute unless entity @e[type=minecraft:item_display,tag=moddyarena_champions_face_1]
@@ -164,7 +168,9 @@ teleport @s 0.5 64 18.5 180 0
 @aim pos -0.5 66.5 17.1
 @key key.use
 @expect actionbar Difficulty: Normal within 3s
-@wait 1s
+@repeat 60 until execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_settings,nbt={text:{text:"Normal, 5 waves"}}]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_settings,nbt={text:{text:"Normal, 5 waves"}}]
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_champions_result_1,nbt={text:{text:"Won all 5"}}]
 @assert execute if entity @e[type=minecraft:item_display,tag=moddyarena_champions_face_1]
