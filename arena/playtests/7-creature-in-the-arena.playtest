@@ -30,7 +30,9 @@ moddy apprentice a cat
 @shot apprentice-page
 @click slot 0
 @expect chat /is ready/ within 90s
-@wait 3s
+@repeat 120 until execute if entity @e[type=!minecraft:player,tag=!moddyarena_panel,tag=!moddyarena_champions,x=-15,y=60,z=-15,dx=30,dy=12,dz=30]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=!minecraft:player,tag=!moddyarena_panel,tag=!moddyarena_champions,x=-15,y=60,z=-15,dx=30,dy=12,dz=30]
 @aim look 180 25
 @wait 1s

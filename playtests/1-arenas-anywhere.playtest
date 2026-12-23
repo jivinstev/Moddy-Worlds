@@ -20,7 +20,9 @@ moddy arena create north
 @expect chat /This builds the arena north here/ within 15s
 moddy arena create north confirm
 @expect chat /Built the arena north/ within 60s
-@wait 2s
+@repeat 120 until execute if block ~ ~-1 ~ minecraft:oak_planks
+@wait 5t
+@end-repeat
 @assert execute if block ~ ~-1 ~ minecraft:oak_planks
 @aim look 0 10
 @wait 10t
@@ -31,7 +33,9 @@ teleport @s ~300 ~ ~
 @wait 3s
 moddy arena create south confirm
 @expect chat /Built the arena south/ within 60s
-@wait 2s
+@repeat 120 until execute if block ~ ~-1 ~ minecraft:oak_planks
+@wait 5t
+@end-repeat
 @assert execute if block ~ ~-1 ~ minecraft:oak_planks
 moddy arena list
 @expect chat /north: prep room at/ within 10s

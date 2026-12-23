@@ -138,7 +138,9 @@ moddy apprentice a meteor
 @expect screen Container within 10s
 @click slot 0
 @expect chat /is on your hotbar/ within 60s
-@wait 1s
+@repeat 60 until execute if items entity @s hotbar.4 minecraft:paper
+@wait 5t
+@end-repeat
 @assert execute if items entity @s hotbar.4 minecraft:paper
 @key key.hotbar.9
 

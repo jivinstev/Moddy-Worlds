@@ -70,7 +70,9 @@ moddy builder
 @click button "Make it!"
 # the core puts the kept make on his hotbar and says so; the arena shows it on the spot for a moment first
 @expect chat /is on your hotbar/ within 120s
-@wait 3t
+@repeat 30 until execute if entity @e[type=minecraft:item,tag=moddyarena_handover]
+@wait 1t
+@end-repeat
 @assert execute if entity @e[type=minecraft:item,tag=moddyarena_handover]
 # a burst of frames through the moment (it shows 1.5 seconds, then flies to him): the film of the hand-over. Eight
 # frames, so the line below is still on his action bar when it is looked for (it shows 3 seconds; fourteen frames
@@ -159,7 +161,9 @@ moddy apprentice a cat
 @wait 10t
 @click slot 0
 @expect actionbar /is ready! Slot 5\. Use it in the arena\./ within 120s
+@repeat 60 until execute if items entity @s hotbar.4 minecraft:paper
 @wait 5t
+@end-repeat
 @assert execute if items entity @s hotbar.4 minecraft:paper
 @assert execute unless entity @e[tag=wishmob,tag=!moddy_world_wished]
 @shot apprentice-cat
@@ -171,7 +175,9 @@ moddy apprentice a fire sword
 @wait 10t
 @click slot 0
 @expect actionbar /is ready! It is in your inventory\./ within 120s
+@repeat 60 until execute if items entity @s hotbar.5 #minecraft:swords
 @wait 5t
+@end-repeat
 @assert execute if items entity @s hotbar.5 #minecraft:swords
 @shot apprentice-sword
 
@@ -185,7 +191,9 @@ moddy apprentice a cat
 @wait 10t
 @click slot 0
 @expect chat /is ready/ within 120s
-@wait 2s
+@repeat 120 until execute if entity @e[tag=wishmob,tag=!moddy_world_wished,x=-15,y=60,z=-15,dx=30,dy=20,dz=30]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[tag=wishmob,tag=!moddy_world_wished,x=-15,y=60,z=-15,dx=30,dy=20,dz=30]
 @assert execute unless items entity @s hotbar.6 *
 @shot landed-in-the-arena
@@ -229,6 +237,8 @@ teleport @s 2.5 64 18.5 180 0
 @key key.use
 @expect bossbar Your wishes this wave: 4 of 5 within 10s
 @expect chat /is ready/ within 90s
-@wait 2s
+@repeat 120 until execute if entity @e[tag=wishmob,tag=!moddy_world_wished]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[tag=wishmob,tag=!moddy_world_wished]
 @shot fired-in-the-battle

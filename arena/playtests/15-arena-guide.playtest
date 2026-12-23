@@ -9,7 +9,9 @@
 @step arrive: the guide is in his bag
 @expect chat Welcome to Moddy Arena within 90s
 @expect chat Here is your Arena Guide book within 20s
-@wait 2s
+@repeat 60 until execute if items entity @s inventory.* minecraft:written_book
+@wait 5t
+@end-repeat
 @assert execute if items entity @s inventory.* minecraft:written_book
 @assert execute unless items entity @s hotbar.* minecraft:written_book
 
