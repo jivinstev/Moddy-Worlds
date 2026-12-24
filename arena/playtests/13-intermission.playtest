@@ -42,7 +42,9 @@ moddy apprentice a cozy house
 @expect screen Container within 10s
 @click slot 0
 @expect chat /is ready/ within 90s
-@wait 3s
+@repeat 120 until execute unless blocks -15 64 -15 15 67 15 -15 200 -15 all
+@wait 5t
+@end-repeat
 @assert execute unless blocks -15 64 -15 15 67 15 -15 200 -15 all
 @shot a-house-in-the-arena
 # back in the prep room, the gate shut behind him
@@ -80,7 +82,9 @@ teleport @s 0.5 64 21.5 180 0
 @key key.use
 @expect chat A battle is starting within 5s
 @expect title Wave 1 of 10 within 15s
-@wait 1s
+@repeat 60 until execute if entity @e[type=minecraft:text_display,tag=moddyarena_panel_start_label,nbt={text:{text:"START BATTLE"}}]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_panel_start_label,nbt={text:{text:"START BATTLE"}}]
 
 @step wave 1 is cleared: a break with its timer, READY on the board, and the arena mended
@@ -127,7 +131,9 @@ teleport @s 0.5 64 19.5 180 0
 @expect chat Everyone is ready! The next wave comes in 3 seconds. within 3s
 @expect bossbar /Wave 2 of 10 in [1-3] seconds?/ within 2s
 @expect title Wave 2 of 10 within 5s
-@wait 1s
+@repeat 60 until execute if entity @e[type=minecraft:text_display,tag=moddyarena_panel_start_label,nbt={text:{text:"START BATTLE"}}]
+@wait 5t
+@end-repeat
 @assert execute if entity @e[type=minecraft:text_display,tag=moddyarena_panel_start_label,nbt={text:{text:"START BATTLE"}}]
 # the wave took him in again, and the gate is shut
 @assert execute if entity @s[x=-1,y=63,z=14,dx=3,dy=3,dz=2]
@@ -234,6 +240,8 @@ teleport @s 0.5 64 19.5 180 0
 @key key.use
 # its own name: "is ready" alone also matches "Everyone is ready!" from the READY a moment before
 @expect chat /Your Cozy House is ready/ within 90s
-@wait 3s
+@repeat 120 until execute unless blocks -15 64 -15 15 67 15 -15 200 -15 all
+@wait 5t
+@end-repeat
 @assert execute unless blocks -15 64 -15 15 67 15 -15 200 -15 all
 @shot the-house-from-the-hotbar

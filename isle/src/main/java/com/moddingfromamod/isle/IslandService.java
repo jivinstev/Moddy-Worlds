@@ -2,8 +2,10 @@ package com.moddingfromamod.isle;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import com.moddingfromamod.marshal.PlayerKind;
@@ -65,6 +67,20 @@ public final class IslandService implements Bases {
     private static final net.minecraft.server.level.TicketType ISLAND_TICKET =
             new net.minecraft.server.level.TicketType(IslandWait.TICKET_LIFESPAN_TICKS,
                     net.minecraft.server.level.TicketType.FLAG_LOADING | net.minecraft.server.level.TicketType.FLAG_SIMULATION);
+    /**
+     * Arriving straight onto his island: the next {@link #WARM_CELLS} unclaimed cells keep every chunk of the
+     * arrival's VIEW loaded and sendable ({@link IslandWait#warmSpan}, {@link IslandWait#WARM_TICKET_DISTANCE};
+     * LOADING only: nothing in them ticks), renewed every {@link #WARM_EVERY_TICKS}. Then a new
+     * child's island is placed and he is moved onto it in his LOGIN tick, before any chunk is sent, so his
+     * client loads one place once. Without it he loaded the arrival island, then (a few ticks later, once his
+     * island stood) his island 1,000+ blocks away: two "Loading terrain" screens, measured live 2026-12-14.
+     * The cells are pre-generated (#2542), so keeping them loaded reads them from disk, off the server thread.
+     */
+    static final int WARM_CELLS = 2;
+    static final int WARM_EVERY_TICKS = 100;
+    private static final net.minecraft.server.level.TicketType WARM_TICKET =
+            new net.minecraft.server.level.TicketType(IslandWait.TICKET_LIFESPAN_TICKS,
+                    net.minecraft.server.level.TicketType.FLAG_LOADING);
     private static final Identifier PACK_LOAD =
             Identifier.fromNamespaceAndPath("skyvoid_worldgen", "v2.0/load");
 
@@ -281,6 +297,81 @@ public final class IslandService implements Bases {
         return arrive(p, true);
     }
 
+    /**
+     * The core's {@code WorldModule.beforeFirstPosition}: a NEW child whose island cell is warm (its chunks loaded, the
+     * pack run) is given that island, it is placed, and he is put on it inside {@code placeNewPlayer}, before his
+     * client is told where he is. So his client loads his island once. Moved later, in his login tick, his client was
+     * first told the spawn and then a place 1,000+ blocks away: a second "Loading terrain" (live 2026-12-14). Anyone
+     * else (a returning child, one coming back after a rest, a cell not warm yet) is left to {@link #arrive} at login,
+     * as before. He has no connection here: nothing is said to him and no chunk is loaded.
+     *
+     * <p>Two RETURNS are put right here too for the same reason: a child whose island RESTED gets his fresh
+     * one exactly as a new child does (his "welcome back" is said at login, {@link #arrive}), and a child who logged
+     * out on the shared ARRIVAL island is put on his own island (its blocks are on disk; the game loads them as it
+     * would wherever he had logged out). Any other returning child is left where he logged out.
+     */
+    public void beforeFirstPosition(ServerPlayer p) {
+        if (!PlayerKind.isChild(p.getUUID())) {
+            return;
+        }
+        ServerLevel level = server.overworld();
+        if (p.level() != level) {
+            return;
+        }
+        Island held = registry.islandOf(p.getUUID());
+        if (held != null) {
+            int[] c = registry.grid().cellOf(p.getX(), p.getZ());
+            if (c[0] == 0 && c[1] == 0 && !IslandRegistry.isService(held)) {
+                BlockPos at = stand(held);
+                p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
+                synchronized (snappedHome) {
+                    snappedHome.add(p.getUUID());
+                }
+                LOGGER.info("{} logged out on the arrival island; put onto his own (cell {}, {}) before his client "
+                        + "was told where he is", p.getScoreboardName(), held.cellX(), held.cellZ());
+            }
+            return;
+        }
+        boolean rested = registry.everRetired(p.getUUID());
+        if (waitForPack && !packReady()) {
+            return;
+        }
+        List<int[]> next = registry.upcoming(1);
+        if (next.isEmpty()) {
+            return;
+        }
+        IslandGrid g = registry.grid();
+        int[] c = next.get(0);
+        if (!chunksReady(level, new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L))) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        IslandRegistry.Claim claim = registry.claim(p.getUUID(), now);   // the cell just asked about: claim is upcoming(1)
+        Island island = claim.island();
+        registry.seen(p.getUUID(), now);
+        store.save(registry);
+        if (!chunksReady(level, island)) {
+            return;                         // never expected (claim takes upcoming(1)); arrive() at login waits for it
+        }
+        place(level, island, 0);
+        BlockPos at = stand(island);
+        com.moddingfromamod.compat.Respawn.set(p, Level.OVERWORLD, at, 0f, true, false);
+        p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
+        if (rested) {
+            synchronized (greetRested) {
+                greetRested.add(p.getUUID());
+            }
+        }
+        LOGGER.info("{} gets {}island #{} at {} (cell {}, {}), placed and put onto before his client was told where he is",
+                p.getScoreboardName(), rested ? "a fresh (his last rested) " : "", registry.childCount(),
+                origin(island), island.cellX(), island.cellZ());
+    }
+
+    /** Rested children given a fresh island before login, to be told why at login ({@link #arrive}). */
+    private final Set<UUID> greetRested = new HashSet<>();
+    /** Children moved off the arrival island before login, whose home spot is made safe at login. */
+    private final Set<UUID> snappedHome = new HashSet<>();
+
     /** {@link #arrive}; {@code sayRested} false for a fresh start he asked for (#2179), which has its own words. */
     private Island arrive(ServerPlayer p, boolean sayRested) {
         if (!PlayerKind.isChild(p.getUUID())) {
@@ -288,9 +379,28 @@ public final class IslandService implements Bases {
         }
         long now = System.currentTimeMillis();
         boolean rested = sayRested && registry.islandOf(p.getUUID()) == null && registry.everRetired(p.getUUID());
+        boolean greet;
+        synchronized (greetRested) {
+            greet = greetRested.remove(p.getUUID());      // his fresh island was given before login
+        }
+        boolean snapped;
+        synchronized (snappedHome) {
+            snapped = snappedHome.remove(p.getUUID());
+        }
         IslandRegistry.Claim claim = registry.claim(p.getUUID(), now);
         Island island = claim.island();
         registry.seen(p.getUUID(), now);                 // #1785 step 7: the reclaim's clock
+        if (greet && sayRested) {
+            p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                    IslandReclaim.welcomeBack(reclaimDays())).withStyle(net.minecraft.ChatFormatting.AQUA));
+        }
+        if (snapped && !claim.isNew()) {
+            // put on his home spot before login, without reading it; now it is loaded, make it safe (a few
+            // blocks at most, so no second "Loading terrain")
+            store.save(registry);
+            moveHome(p, island);
+            return island;
+        }
         if (rested && claim.isNew()) {
             p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                     IslandReclaim.welcomeBack(reclaimDays())).withStyle(net.minecraft.ChatFormatting.AQUA));
@@ -306,6 +416,18 @@ public final class IslandService implements Bases {
             return island;
         }
         store.save(registry);
+        // Straight onto his island when its chunks are already loaded (the warm cells, see WARM_CELLS) and
+        // the pack has run: placed now (no chunk loads or generates inline: chunksReady asks without loading)
+        // and he is moved there in this, his login tick, so his client loads only his island.
+        ServerLevel level = server.overworld();
+        if ((!waitForPack || packReady()) && chunksReady(level, island)) {
+            place(level, island, 0);
+            com.moddingfromamod.compat.Respawn.set(p, Level.OVERWORLD, stand(island), 0f, true, false);
+            moveHome(p, island);
+            LOGGER.info("{} gets island #{} at {} (cell {}, {}), placed and moved onto at login", p.getScoreboardName(),
+                    registry.childCount(), origin(island), island.cellX(), island.cellZ());
+            return island;
+        }
         // His respawn point moves to his island WHEN HE DOES (moveHome), not now: until the island
         // stands, a respawn there would put him in the void — and reading that spot loads its chunk.
         requestChunks(island);
@@ -377,6 +499,9 @@ public final class IslandService implements Bases {
         if (!reclaimedOnce || server.getTickCount() % RECLAIM_EVERY_TICKS == 0) {
             reclaimedOnce = true;
             reclaimIdle(System.currentTimeMillis(), com.moddingfromamod.world.WorldCrafters.current().open());
+        }
+        if (server.getTickCount() % WARM_EVERY_TICKS == 0) {
+            warmUpcoming();
         }
         List<Pending> due = new ArrayList<>();
         List<UUID> nudge = new ArrayList<>();
@@ -526,6 +651,78 @@ public final class IslandService implements Bases {
         int sx = templateSize == null ? 16 : templateSize.getX();
         int sz = templateSize == null ? 16 : templateSize.getZ();
         return IslandWait.chunkSpan(corner.getX(), corner.getZ(), sx, sz);
+    }
+
+    /**
+     * Keep the next arrivals' island chunks loaded ({@link #WARM_CELLS}). Also asks {@link #packReady} now and
+     * then, so its settle clock has started before the first arrival after a boot (it starts on the first ask).
+     */
+    private void warmUpcoming() {
+        if (waitForPack) {
+            packReady();
+        }
+        ServerLevel level = server.overworld();
+        IslandGrid g = registry.grid();
+        int view = warmView();
+        for (int[] c : registry.upcoming(WARM_CELLS)) {
+            Island next = new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L);
+            BlockPos at = stand(next);
+            int[] span = IslandWait.warmSpan(at.getX() >> 4, at.getZ() >> 4, view);
+            for (int cx = span[0]; cx <= span[2]; cx++) {
+                for (int cz = span[1]; cz <= span[3]; cz++) {
+                    level.getChunkSource().addTicketWithRadius(WARM_TICKET,
+                            new net.minecraft.world.level.ChunkPos(cx, cz), IslandWait.WARM_TICKET_DISTANCE);
+                }
+            }
+        }
+    }
+
+    /** The view to warm: the server's, or a GameTest's smaller one ({@link #warmViewForTest}). */
+    private int warmView() {
+        int v = warmViewOverride;
+        return v > 0 ? v : server.getPlayerList().getViewDistance();
+    }
+
+    private volatile int warmViewOverride;
+
+    /** For a GameTest: warm a view of {@code chunks} (0 = the server's), so a test world generates a few, not ~2,000. */
+    void warmViewForTest(int chunks) {
+        warmViewOverride = chunks;
+    }
+
+    /** For a GameTest: is every chunk of the next arrival's view SENDABLE now (the warm cells' whole point)? */
+    boolean nextArrivalViewSendable() {
+        ServerLevel level = server.overworld();
+        IslandGrid g = registry.grid();
+        for (int[] c : registry.upcoming(1)) {
+            Island next = new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L);
+            BlockPos at = stand(next);
+            int[] span = IslandWait.warmSpan(at.getX() >> 4, at.getZ() >> 4, warmView());
+            for (int cx = span[0]; cx <= span[2]; cx++) {
+                for (int cz = span[1]; cz <= span[3]; cz++) {
+                    if (level.getChunkSource().chunkMap.getChunkToSend(
+                            net.minecraft.world.level.ChunkPos.pack(cx, cz)) == null) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    /** For a GameTest: warm the next cells now rather than at the next {@link #WARM_EVERY_TICKS}. */
+    void warmForTest() {
+        warmUpcoming();
+    }
+
+    /** For a GameTest: are the next arrival's island chunks loaded, so he would be placed at login? */
+    boolean nextArrivalWarm() {
+        IslandGrid g = registry.grid();
+        for (int[] c : registry.upcoming(1)) {
+            return chunksReady(server.overworld(),
+                    new Island(new UUID(0L, 0L), c[0], c[1], g.originX(c[0]), g.y(), g.originZ(c[1]), 0L));
+        }
+        return false;
     }
 
     /** The pack has placed the spawn island and run its tp @a, a few ticks ago. */
