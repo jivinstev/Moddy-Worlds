@@ -414,6 +414,9 @@ class IslandPregenTest {
         assertEquals(PregenThrottle.MAX_IN_FLIGHT, plan.inFlight(), "a joining child's chunks wait behind at most the gentle 8");
         assertEquals(PregenThrottle.MAX_IN_FLIGHT, w.askedAt.size(), "the let-go tickets are really released");
         assertEquals(0, plan.shed(PregenThrottle.keep(true), w), "alone keeps everything");
+        assertEquals(0, PregenThrottle.keep(false, 1, false), "a view filling: everything in flight is let go");
+        assertEquals(0, PregenThrottle.keep(true, 0, true), "an island arrival filling: likewise, even alone");
+        assertEquals(PregenThrottle.keep(false), PregenThrottle.keep(false, 0, false), "nobody waiting: as before");
         // gentle now: nothing new while the 8 are in flight
         w.now++;
         assertEquals(0, plan.tick(up, PregenThrottle.admit(1, 0, false, plan.inFlight(), false), w, w.now).requested());
