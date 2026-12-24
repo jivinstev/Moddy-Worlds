@@ -1,0 +1,27 @@
+{
+  "issues": [
+    {
+      "files": [
+        ".port/1.21.10/INVENTORY-CHECK.json",
+        ".port/INVENTORY.json"
+      ],
+      "id": "KI-1",
+      "lowest": "1.21.10",
+      "notes": "found by the round at 1.21.10 (fix)",
+      "override": null,
+      "rubric": {
+        "failure": "cosmetic",
+        "reach": "latent",
+        "visibility": "invisible",
+        "workaround": true
+      },
+      "severity": "S4",
+      "source": "review",
+      "status": {
+        "1.21.10": "open"
+      },
+      "title": "Behaviour inventory misses shared/ hooks and multi-line addListener lambdas (layer-inventory.py tool limit)"
+    }
+  ],
+  "schema": 1
+}
