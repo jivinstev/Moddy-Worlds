@@ -6,4 +6,4 @@
 # an integrate always carries one. CORE_PIN=release builds against it here too. Moved forward by a daily job: core_commit to core main's newest commit, then the
 # worlds' builds and playtests.
 core_repo=jivinstev/ModdyTheWishWatch
-core_commit=7e57f941713e08b2a92cc0c9869c442375197c9a
+core_commit=d3e9b92350822cece1fdf80e736b37a3ce6720d3
