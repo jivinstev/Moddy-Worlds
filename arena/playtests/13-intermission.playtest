@@ -100,6 +100,9 @@ summon minecraft:cat 6 64 10 {PersistenceRequired:1b}
 @wait 5t
 @end-repeat
 @wait 3s
+# the house in the arena has a garden, and a crop of it that breaks during the wave leaves its own two items
+# (2026-12-26): they are cleared first, so what lies there after the kill is what the monsters dropped
+execute as @e[type=minecraft:item,x=-17,y=60,z=-17,dx=34,dy=20,dz=34] run kill @s
 kill @e[tag=moddyarena_wave]
 @expect chat Wave 1 cleared! Break time: the gate is open, and the next wave comes in 15 seconds. within 10s
 # a wave's monsters, the shadow champion among them, drop nothing: no loot and no experience on the floor
