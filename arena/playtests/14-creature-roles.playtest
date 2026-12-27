@@ -176,7 +176,16 @@ kill @e[tag=moddyarena_wave]
 @shot in-the-break-no-roles
 
 @step in the next wave the roles come back, and he is not told again
+# in the break the gate stands open, and any of his creatures may walk out through it: the sheep once did, spent wave 2
+# in the prep room and had no role there. So here it is always outside when the wave starts...
+teleport @e[type=minecraft:sheep,tag=standin] 3.5 64 22.5
 @expect title Wave 2 of 5 within 20s
+# ...and is put back, with any other that walked out, once the gate has shut: iron bars for the wave (SHORTCUT)
+@repeat 60 until execute if block 0 64 16 minecraft:iron_bars
+@wait 5t
+@end-repeat
+@assert execute if block 0 64 16 minecraft:iron_bars
+teleport @e[tag=standin,x=-32,y=56,z=17,dx=64,dy=24,dz=32] -3 64 12
 # SHORTCUT: as in wave 1, and the monsters are held where they appeared, so they leave the healer's test alone
 @repeat 60 until execute if entity @e[tag=moddyarena_wave]
 @wait 5t
