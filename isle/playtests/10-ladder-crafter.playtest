@@ -591,7 +591,10 @@ summon minecraft:zombie -1021.5 66 -1022.5 {NoAI:1b,Tags:["ladder_mob"],equipmen
 @shot zombie-beaten
 # the lightning sword's strike can set the grass and the tree beside his table alight (2026-12-08: he stood in that fire
 # and the click on his furnace in goal 15 missed); a player puts it out before the next goal, so the test does too
-fill -1030 64 -1030 -1014 74 -1014 minecraft:air replace minecraft:fire
+# (`fill` with nothing to put out is a failed command, so one fire is lit first, on netherrack off his island's corner)
+setblock -1030 79 -1030 minecraft:netherrack
+setblock -1030 80 -1030 minecraft:fire
+fill -1030 60 -1030 -1014 80 -1014 minecraft:air replace minecraft:fire
 
 @step 15 Acquire Hardware: raw iron smelted in his furnace
 # his hotbar into his inventory, so the make lands in a free hotbar slot (a full hotbar sends it to the Wish Bag)
@@ -748,11 +751,17 @@ tp @s -1019.5 61 -1023.5 90 45
 @shot dripstone-and-cauldron
 # SHORTCUT: lava drips into the cauldron on random ticks, about 20 minutes on average; the game's tick speed is raised
 # until it fills, then put back
+# (and any fire is put out every second: the generator's lava lit the tree of goal 7 at that speed, and goal 18's cows
+# arrived in the flames, 2026-12-31, #50)
 gamerule randomTickSpeed 400
 @repeat 120 until execute if block -1021 61 -1024 minecraft:lava_cauldron
+setblock -1030 80 -1030 minecraft:fire
+fill -1030 60 -1030 -1014 80 -1014 minecraft:air replace minecraft:fire
 @wait 1s
 @end-repeat
 gamerule randomTickSpeed 3
+setblock -1030 80 -1030 minecraft:fire
+fill -1030 60 -1030 -1014 80 -1014 minecraft:air replace minecraft:fire
 @assert execute if block -1021 61 -1024 minecraft:lava_cauldron
 @key key.inventory
 @click slot 44 shift
@@ -793,10 +802,13 @@ moddy apprentice two cows
 @expect screen Container within 10s
 @click slot 0
 @expect chat /wishes left/ within 90s
-@repeat 20 until execute if entity @e[type=minecraft:cow,distance=..12,limit=2]
+# TWO cows, counted: `if entity @e[...,limit=2]` is true of one cow already
+scoreboard objectives add cows dummy
+@repeat 20 until execute if score @s cows matches 2
+execute store result score @s cows if entity @e[type=minecraft:cow,distance=..12]
 @wait 1s
 @end-repeat
-@assert execute if entity @e[type=minecraft:cow,distance=..12]
+@assert execute if score @s cows matches 2
 @shot two-cows
 # The Apprentice's cows are friendly, and since core d2cb01a a friendly creature a wish makes comes to him with hearts
 # (the core's trust cue: leaps toward him, then holds still, about 10 s for two). Fed while it still ran (2026-12-11),
@@ -820,15 +832,23 @@ tp @s -1023.5 66 -1022.5 0 20
 @key key.inventory
 @key key.hotbar.9
 @assert execute if items entity @s weapon.mainhand minecraft:wheat
+# setup: the farther cow is 15 blocks off, in a glass pen, as one that wandered was on 2026-12-26 (#50): the feeding
+# below must still find it. Left to chance, a cow that far off came about once in four runs.
+fill -1025 66 -1009 -1023 69 -1007 minecraft:glass hollow
+tp @e[type=minecraft:cow,distance=..24,sort=furthest,limit=1] -1023.5 67 -1007.5
+@wait 5t
+@assert execute if entity @e[type=minecraft:cow,distance=13..17]
 # each grown cow not yet in love, nearest first, is fed by hand
 # SHORTCUT: the cow he feeds next is led onto his own spot (ground, and nothing between it and his eyes), and a cow
 # already fed is led two blocks on, out of the way of his click (walking up to a cow is not what this goal tests;
 # feeding it by hand is). Walking there was not reliable: 2026-12-08 the two cows stood one behind the other and a step
 # forward only pressed him into the fed one; 2026-12-10 the second cow stood 8 to 12 blocks off, past this loop's reach.
 # Not the grass in front of him: the tree goal 7 grew stands there, and its leaves (a new shape every run) took his click.
-@repeat 12 until execute unless entity @e[type=minecraft:cow,distance=..12,nbt={InLove:0,Age:0}]
+# The loop ends when no cow is left to feed anywhere on or round his island, not when none is within 12 blocks: a cow
+# that had wandered past that was taken for a fed one, and there was no calf (2026-12-26, #50).
+@repeat 12 until execute unless entity @e[type=minecraft:cow,distance=..64,nbt={InLove:0,Age:0}]
 execute at @s rotated ~ 0 as @e[type=minecraft:cow,distance=..12,nbt=!{InLove:0}] run tp @s ^ ^ ^2
-execute at @s as @e[type=minecraft:cow,distance=..12,sort=nearest,limit=1,nbt={InLove:0,Age:0}] run tp @s ~ ~ ~
+execute at @s as @e[type=minecraft:cow,distance=..64,sort=nearest,limit=1,nbt={InLove:0,Age:0}] run tp @s ~ ~ ~
 @wait 5t
 @aim entity @e[type=minecraft:cow,distance=..12,sort=nearest,limit=1,nbt={InLove:0,Age:0}] if-present
 @key key.use
