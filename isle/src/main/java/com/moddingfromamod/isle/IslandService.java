@@ -958,8 +958,8 @@ public final class IslandService implements Bases {
 
     /**
      * Rest every idle CRAFTER's island (IslandReclaim). Only where the world's door is open to Wish
-     * Crafters: on a world where everyone is on the list, nothing here ever rests. Never a Magician's, an
-     * operator's or anyone online. Returns how many rested. Public so a GameTest drives the tick's path.
+     * Crafters: on a world where everyone is on the list, nothing here ever rests. Never a listed player's, an
+     * operator's, anyone's online, or one a server plug-in keeps ({@code BaseKeeper}). Returns how many rested. Public so a GameTest drives the tick's path.
      */
     public int reclaimIdle(long nowMs, boolean open) {
         if (!open) {
@@ -968,7 +968,8 @@ public final class IslandService implements Bases {
         var list = server.getPlayerList();
         java.util.function.Predicate<UUID> keep = id -> {
             var profile = new com.mojang.authlib.GameProfile(id, "");
-            return list.getPlayer(id) != null || list.getWhiteList().isWhiteListed(profile) || list.isOp(profile);
+            return list.getPlayer(id) != null || list.getWhiteList().isWhiteListed(profile) || list.isOp(profile)
+                    || com.moddingfromamod.world.BaseKeeper.anyone(server, id);
         };
         int n = 0;
         for (UUID owner : IslandReclaim.due(registry.all(), registry.seen(), keep, nowMs, reclaimDays())) {
