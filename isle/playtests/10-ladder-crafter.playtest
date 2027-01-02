@@ -846,24 +846,25 @@ fill -1026 66 -1023 -1026 68 -1021 minecraft:glass replace minecraft:air
 fill -1022 66 -1023 -1022 68 -1021 minecraft:glass replace minecraft:air
 # each grown cow not yet in love, nearest first, is fed by hand
 # SHORTCUT: the cow he feeds next is led onto his own spot (ground, and nothing between it and his eyes), and a cow
-# already fed is led two blocks on, out of the way of his click (walking up to a cow is not what this goal tests;
-# feeding it by hand is). Walking there was not reliable: 2026-12-08 the two cows stood one behind the other and a step
+# already fed is led to the grass two blocks south of him, out of the way of his click (walking up to a cow is not what
+# this goal tests; feeding it by hand is). Walking there was not reliable: 2026-12-08 the two cows stood one behind the other and a step
 # forward only pressed him into the fed one; 2026-12-10 the second cow stood 8 to 12 blocks off, past this loop's reach.
 # Not the grass in front of him: the tree goal 7 grew stands there, and its leaves (a new shape every run) took his click.
 # The loop ends when no cow is left to feed anywhere on or round his island, not when none is within 12 blocks: a cow
 # that had wandered past that was taken for a fed one, and there was no calf (2026-12-26, #50).
+# setup: the fed cow goes to a fixed spot, not two blocks ahead of wherever he looks. He faces the drop as each pass begins,
+# and each cow is shoved toward it once it is fed, in every run: a cow that nothing keeps on the island is always lost
 @repeat 12 until execute unless entity @e[type=minecraft:cow,distance=..64,nbt={InLove:0,Age:0}]
-execute at @s rotated ~ 0 as @e[type=minecraft:cow,distance=..12,nbt=!{InLove:0}] run tp @s ^ ^ ^2
+tp @s ~ ~ ~ 90 20
+execute as @e[type=minecraft:cow,distance=..12,nbt=!{InLove:0}] run tp @s -1023.5 66 -1020.5
 execute at @s as @e[type=minecraft:cow,distance=..64,sort=nearest,limit=1,nbt={InLove:0,Age:0}] run tp @s ~ ~ ~
 @wait 5t
 @aim entity @e[type=minecraft:cow,distance=..12,sort=nearest,limit=1,nbt={InLove:0,Age:0}] if-present
 @key key.use
+@wait 5t
+execute as @e[type=minecraft:cow,distance=..12] run data merge entity @s {Motion:[-0.8d,0.25d,0.0d]}
 @wait 1s
 @end-repeat
-# setup: each cow is shoved toward the drop once, in every run: with nothing to stop it, it always goes over (left to
-# chance it was rare), and then there is no second cow
-execute as @e[type=minecraft:cow,distance=..12] run data merge entity @s {Motion:[-0.8d,0.25d,0.0d]}
-@wait 2s
 execute store result score @s cows if entity @e[type=minecraft:cow,distance=..12]
 @assert execute if score @s cows matches 2..
 @repeat 20 until execute if entity @s[advancements={skyvoid_advancements:overworld/passive_animals=true}]
