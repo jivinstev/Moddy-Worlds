@@ -838,6 +838,12 @@ fill -1025 66 -1009 -1023 69 -1007 minecraft:glass hollow
 tp @e[type=minecraft:cow,distance=..24,sort=furthest,limit=1] -1023.5 67 -1007.5
 @wait 5t
 @assert execute if entity @e[type=minecraft:cow,distance=13..17]
+# setup: glass round his end of the island. It is three blocks wide there, with a drop on both sides, and the cows he feeds
+# stand on his own spot and push one another about: a fed one went over the edge, and there was no calf (2027-01-02, #50)
+fill -1026 66 -1024 -1022 68 -1024 minecraft:glass replace minecraft:air
+fill -1026 66 -1020 -1022 68 -1020 minecraft:glass replace minecraft:air
+fill -1026 66 -1023 -1026 68 -1021 minecraft:glass replace minecraft:air
+fill -1022 66 -1023 -1022 68 -1021 minecraft:glass replace minecraft:air
 # each grown cow not yet in love, nearest first, is fed by hand
 # SHORTCUT: the cow he feeds next is led onto his own spot (ground, and nothing between it and his eyes), and a cow
 # already fed is led two blocks on, out of the way of his click (walking up to a cow is not what this goal tests;
@@ -854,6 +860,12 @@ execute at @s as @e[type=minecraft:cow,distance=..64,sort=nearest,limit=1,nbt={I
 @key key.use
 @wait 1s
 @end-repeat
+# setup: each cow is shoved toward the drop once, in every run: with nothing to stop it, it always goes over (left to
+# chance it was rare), and then there is no second cow
+execute as @e[type=minecraft:cow,distance=..12] run data merge entity @s {Motion:[-0.8d,0.25d,0.0d]}
+@wait 2s
+execute store result score @s cows if entity @e[type=minecraft:cow,distance=..12]
+@assert execute if score @s cows matches 2..
 @repeat 20 until execute if entity @s[advancements={skyvoid_advancements:overworld/passive_animals=true}]
 @wait 1s
 @end-repeat
